@@ -13,12 +13,14 @@ class EnquiryController extends Controller
 {
     /**
      * Save an enquiry from any of the site's contact forms and email it to the shop.
+     * An enquiry sent while signed in is saved to the customer's account.
      */
     public function store(StoreEnquiryRequest $request): JsonResponse
     {
         $contact = $request->validated('contact');
 
         $enquiry = Enquiry::create([
+            'customer_id' => $request->user('customer')?->id,
             'subject' => $request->validated('subject'),
             'name' => $contact['name'],
             'phone' => $contact['phone'],

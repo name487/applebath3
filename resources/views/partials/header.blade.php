@@ -57,6 +57,15 @@
                 <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4" />
                     </svg></button>
+                @auth('customer')
+                    <a class="icon-btn account-btn" href="{{ route('account.dashboard') }}" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
+                        </svg><span class="account-name">{{ Str::before(auth('customer')->user()->name, ' ') }}</span></a>
+                @else
+                    <a class="icon-btn account-btn" href="{{ route('login') }}" aria-label="Sign in" title="Sign in or create an account"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
+                        </svg></a>
+                @endauth
                 <a class="icon-btn" href="{{ route('wishlist') }}" aria-label="Wishlist"><svg viewBox="0 0 24 24"
                         aria-hidden="true">
                         <path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.4 12 20 12 20Z" />

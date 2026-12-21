@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['partials.header', 'partials.footer'], function ($view): void {
+        View::composer(['partials.header', 'partials.footer', 'account.*'], function ($view): void {
             $catalogue = Catalogue::payload();
 
             $view->with([

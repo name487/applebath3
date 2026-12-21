@@ -3,16 +3,22 @@
 namespace App\Http\Controllers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
     /**
      * Show the checkout page with the installation days a customer can pick.
+     *
+     * A signed-in customer finds the form filled in from their account.
      */
-    public function show(): View
+    public function show(Request $request): View
     {
-        return view('pages.checkout', ['installationDays' => $this->installationDays()]);
+        return view('pages.checkout', [
+            'installationDays' => $this->installationDays(),
+            'customerDetails' => $request->user('customer')?->checkoutDetails() ?? [],
+        ]);
     }
 
     /**

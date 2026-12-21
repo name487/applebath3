@@ -1641,3 +1641,7 @@ body, .header { background: var(--acrylic); }
 .shape input:focus-visible + span, .pills input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .info-card.contain img { aspect-ratio: 3 / 4; object-fit: contain; background: var(--steam); }
 .info-card.contain a { display: block; }
+/* account link in the header: first name beside the icon on wide screens */
+.account-btn { align-items: center; gap: 6px; }
+.account-name { font-size: .85rem; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .account-name { display: none; } }

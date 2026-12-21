@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers\Account;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class LoginController extends Controller
+{
+    /**
+     * Show the customer sign-in form.
+     */
+    public function create(): View
+    {
+        return view('account.login');
+    }
+
+    /**
+     * Sign a customer in.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        if (! Auth::guard('customer')->attempt($credentials, $request->boolean('remember'))) {
+            throw ValidationException::withMessages([
+                'email' => 'The email or password is not correct.',
+            ]);
+        }
+
+        $request->session()->regenerate();
+        $request->user('customer')->claimGuestHistory();
+
+        return redirect()->intended(route('account.dashboard'));
+    }
+
+    /**
+     * Sign the customer out.
+     */
+    public function destroy(Request $request): RedirectResponse
+    {
+        Auth::guard('customer')->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
+    }
+}

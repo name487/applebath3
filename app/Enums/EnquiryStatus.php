@@ -15,4 +15,16 @@ enum EnquiryStatus: string
     {
         return ucfirst($this->value);
     }
+
+    /**
+     * The label shown to the customer in their account.
+     */
+    public function customerLabel(): string
+    {
+        return match ($this) {
+            self::New => 'Received',
+            self::Contacted => 'We replied',
+            self::Closed => 'Closed',
+        };
+    }
 }

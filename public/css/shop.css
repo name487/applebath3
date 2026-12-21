@@ -122,3 +122,5 @@ body { --edge: var(--line); }
 
 /* sections shown or hidden by the cart / wishlist scripts */
 [hidden] { display: none !important; }
+.account-hint { margin-bottom: 20px; padding: 12px 16px; border: 1px dashed var(--line); border-radius: var(--radius); background: #fff; }
+.account-hint a { color: var(--kota); text-decoration: underline; }

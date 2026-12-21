@@ -17,6 +17,7 @@ class OrderController extends Controller
      *
      * Product names, images and the bill are taken from the catalogue, not the browser.
      * Each unit price was checked against the product's listed prices during validation.
+     * An order placed while signed in is saved to the customer's account.
      */
     public function store(StoreOrderRequest $request): JsonResponse
     {
@@ -35,6 +36,7 @@ class OrderController extends Controller
         $bill = OrderBill::calculate($items, $request->validated('bill.code'));
 
         $order = Order::create([
+            'customer_id' => $request->user('customer')?->id,
             'reference' => Order::newReference(),
             'name' => $details['name'],
             'phone' => $details['phone'],

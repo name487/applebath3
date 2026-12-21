@@ -28,71 +28,40 @@
         </div>
         <section class="block">
             <div class="wrap" id="area">
+                @guest('customer')
+                    <p class="account-hint"><a href="{{ route('login') }}">Sign in</a> or <a href="{{ route('register') }}">create an account</a> to fill in your details and follow your orders. You can also order as a guest.</p>
+                @endguest
                 <form id="form" class="checkout">
                     <div>
                         <h2>Billing &amp; Delivery Details</h2>
                         <div class="row2">
                             <div class="field"><label for="f-name">Full name <b>*</b></label><input id="f-name"
-                                    name="name" type="text" required autocomplete="name" maxlength="80"></div>
+                                    name="name" value="{{ $customerDetails['name'] ?? '' }}" type="text" required autocomplete="name" maxlength="80"></div>
                             <div class="field"><label for="f-company">Company name <span>(optional)</span></label><input
-                                    id="f-company" name="company" type="text" autocomplete="organization"
+                                    id="f-company" name="company" value="{{ $customerDetails['company'] ?? '' }}" type="text" autocomplete="organization"
                                     maxlength="100"></div>
                             <div class="field"><label for="f-phone">Phone <b>*</b></label><input id="f-phone"
-                                    name="phone" type="tel" required autocomplete="tel" pattern="\+?[0-9 \-]{10,16}"
+                                    name="phone" value="{{ $customerDetails['phone'] ?? '' }}" type="tel" required autocomplete="tel" pattern="\+?[0-9 \-]{10,16}"
                                     title="Enter a valid phone number"></div>
                             <div class="field"><label for="f-email">Email address <b>*</b></label><input id="f-email"
-                                    name="email" type="email" required autocomplete="email" maxlength="100"></div>
+                                    name="email" value="{{ $customerDetails['email'] ?? '' }}" type="email" required autocomplete="email" maxlength="100"></div>
                             <div class="field full"><label for="f-address">Street address <b>*</b></label><input
-                                    id="f-address" name="address" type="text" required autocomplete="street-address"
+                                    id="f-address" name="address" value="{{ $customerDetails['address'] ?? '' }}" type="text" required autocomplete="street-address"
                                     maxlength="200"></div>
                             <div class="field"><label for="f-city">Town / City <b>*</b></label><input id="f-city"
-                                    name="city" type="text" required autocomplete="address-level2" maxlength="60"></div>
+                                    name="city" value="{{ $customerDetails['city'] ?? '' }}" type="text" required autocomplete="address-level2" maxlength="60"></div>
                             <div class="field"><label for="f-state">State <b>*</b></label><select id="f-state"
                                     name="state" required autocomplete="address-level1">
                                     <option value="">Select a state</option>
-                                    <option>Andhra Pradesh</option>
-                                    <option>Arunachal Pradesh</option>
-                                    <option>Assam</option>
-                                    <option>Bihar</option>
-                                    <option>Chhattisgarh</option>
-                                    <option>Goa</option>
-                                    <option>Gujarat</option>
-                                    <option>Haryana</option>
-                                    <option>Himachal Pradesh</option>
-                                    <option>Jharkhand</option>
-                                    <option>Karnataka</option>
-                                    <option>Kerala</option>
-                                    <option>Madhya Pradesh</option>
-                                    <option>Maharashtra</option>
-                                    <option>Manipur</option>
-                                    <option>Meghalaya</option>
-                                    <option>Mizoram</option>
-                                    <option>Nagaland</option>
-                                    <option>Odisha</option>
-                                    <option>Punjab</option>
-                                    <option>Rajasthan</option>
-                                    <option>Sikkim</option>
-                                    <option>Tamil Nadu</option>
-                                    <option>Telangana</option>
-                                    <option>Tripura</option>
-                                    <option>Uttar Pradesh</option>
-                                    <option>Uttarakhand</option>
-                                    <option>West Bengal</option>
-                                    <option>Andaman and Nicobar Islands</option>
-                                    <option>Chandigarh</option>
-                                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
-                                    <option>Delhi</option>
-                                    <option>Jammu and Kashmir</option>
-                                    <option>Ladakh</option>
-                                    <option>Lakshadweep</option>
-                                    <option>Puducherry</option>
-                                    <option>Outside India</option>
+                                    @foreach (config('shop.states') as $state)
+                                        <option @selected(($customerDetails['state'] ?? '') === $state)>{{ $state }}</option>
+                                    @endforeach
                                 </select></div>
                             <div class="field"><label for="f-pin">PIN / Postal code <b>*</b></label><input id="f-pin"
-                                    name="pin" type="text" required autocomplete="postal-code" inputmode="numeric"
+                                    name="pin" value="{{ $customerDetails['pin'] ?? '' }}" type="text" required autocomplete="postal-code" inputmode="numeric"
                                     pattern="[A-Za-z0-9 \-]{4,10}" title="Enter a valid PIN or postal code"></div>
                             <div class="field"><label for="f-gstin">GSTIN <span>(optional)</span></label><input
-                                    id="f-gstin" name="gstin" type="text" maxlength="15" pattern="[0-9A-Za-z]{15}"
+                                    id="f-gstin" name="gstin" value="{{ $customerDetails['gstin'] ?? '' }}" type="text" maxlength="15" pattern="[0-9A-Za-z]{15}"
                                     title="GSTIN has 15 letters and digits"></div>
                             <div class="field"><label for="f-floor">Floor</label><input id="f-floor" name="floor"
                                     type="text" maxlength="30"></div>
@@ -199,7 +168,8 @@
             var n = form.elements[k];
             if (n) {
                 if (n.type === 'checkbox') n.checked = true;
-                else n.value = saved[k];
+                /* details saved in the customer's account come first */
+                else if (!n.value) n.value = saved[k];
             }
         });
         var photos = document.getElementById('photos');

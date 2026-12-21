@@ -16,6 +16,7 @@ Built with Laravel 13 on PHP 8.3.
 - Guides: Find Your Fit, Hydrotherapy, Steam, Customize, Plumbing Guide, Product Care, Warranty
 - Company pages: About, Our Story, Projects, Certificates, News, For Professionals, Contact
 - Google Translate in the top bar
+- Customer accounts: sign up, sign in, forgotten password, email confirmation, order history with status, enquiries, saved delivery details that fill in checkout, change password, delete account
 - Admin panel: dashboard, orders and enquiries (search, status, team notes, CSV export), products with image upload, categories and sub-categories, coupons, company and tax settings, staff accounts
 
 ## Requirements
@@ -51,7 +52,7 @@ Set these in `.env`:
 | `APP_URL` | The site's public address |
 | `DB_CONNECTION` and `DB_*` | The database. `sqlite` uses `database/database.sqlite` |
 | `MAIL_MAILER` and `MAIL_*` | The mail server. With `log` (the default), emails are only written to `storage/logs/laravel.log` |
-| `MAIL_FROM_ADDRESS` | The address order and enquiry emails are sent from |
+| `MAIL_FROM_ADDRESS` | The address order, enquiry and account emails are sent from |
 | `SHOP_NOTIFY_EMAIL` | Where order requests and enquiries are emailed. Default: `info@applebath.com` |
 
 Installation-day settings and holidays are in `config/shop.php`. Checkout offers days starting 7 days ahead and skips Sundays and the listed holidays, so keep the holiday list up to date.
@@ -61,20 +62,22 @@ Installation-day settings and holidays are in `config/shop.php`. Checkout offers
 | Path | Contents |
 | --- | --- |
 | `routes/web.php` | Every page address, the form endpoints, the catalogue script and redirects from the old `.php` addresses |
+| `routes/account.php` | Customer sign-up, sign-in and account pages |
 | `routes/admin.php` | The admin panel |
 | `resources/views/pages/` | One Blade view per page |
 | `resources/views/partials/` | The shared header and footer (Products menu and contact details come from the database) |
+| `resources/views/account/` | Customer account pages |
 | `resources/views/admin/` | Admin panel screens |
 | `resources/views/mail/` | Order and enquiry email templates |
 | `app/Http/Controllers/` | Checkout page, order and enquiry endpoints, catalogue script |
 | `app/Http/Controllers/Admin/` | Admin panel |
 | `app/Http/Requests/` | Validation for orders, enquiries and the product form |
-| `app/Models/` | `Order`, `Enquiry`, `Product`, `Category`, `Subcategory`, `Coupon`, `Setting`, `User` |
+| `app/Models/` | `Order`, `Enquiry`, `Product`, `Category`, `Subcategory`, `Coupon`, `Setting`, `Customer` (shoppers), `User` (staff) |
 | `app/Support/Catalogue.php` | Builds the catalogue for the pages' JavaScript from the database, and caches it |
 | `app/Support/OrderBill.php` | Works out an order's subtotal, coupon, GST and total on the server |
 | `config/shop.php` | Notification email, installation days, holidays, product shapes and option sets |
 | `database/data/catalogue.json` | The catalogue imported by `php artisan db:seed` |
-| `public/css/` | Site and admin styles |
+| `public/css/` | Site, account and admin styles |
 | `public/js/config.js` | Hydromassage packages, steam generator models, colour choices |
 | `public/js/shop.js` | Bill and coupon helpers (GST and coupons come from the admin panel) |
 | `public/js/app.js` | Menu, search, product cards, wishlist, cart and form sending |
@@ -101,6 +104,7 @@ Running it again for the same email resets that account's password. More staff c
 | Dashboard | See new orders and enquiries and the latest of each |
 | Orders | Search, filter by status, read the full order, set the status (new, quoted, confirmed, delivered, cancelled), keep team notes, download CSV |
 | Enquiries | The same for every contact form, filtered by form |
+| Customers | Search customer accounts and see each customer's details, orders and enquiries |
 | Products | Add, edit, hide or delete products: name, category, type, prices, option sets, sizes, specifications, search words, images and size drawings, and extra sub-categories to appear in |
 | Categories | Edit the Products menu: categories and sub-categories, their order and images, and which shapes or options a sub-category lists |
 | Coupons | Percent or rupee coupons with a minimum order, switched on or off |
@@ -108,6 +112,26 @@ Running it again for the same email resets that account's password. More staff c
 | Staff and My account | Add or remove staff; change your own name, email and password |
 
 Changes show on the website straight away. The pages load the catalogue from `/catalogue-script`, which is rebuilt and cached whenever something is saved.
+
+## Customer accounts
+
+Shoppers can create an account at `/register` and sign in at `/login`. The person icon in the header leads there, or to **My Account** once signed in. Ordering as a guest still works.
+
+| Page | What the customer can do |
+| --- | --- |
+| Dashboard (`/account`) | See their order and enquiry counts, latest orders, details and delivery address |
+| My orders | List their orders and open one to see its products, bill, delivery details and progress (received, quotation sent, confirmed, delivered) |
+| My enquiries | See the messages they sent from the website's forms and whether the team replied |
+| My details | Change their name, email, phone, company, GSTIN and delivery address. Checkout is filled in from these. A new email has to be confirmed again |
+| Change password | Change the password using the current one |
+| Delete account | Remove the account with their password. Their orders stay with the shop |
+
+- **Forgotten password:** `/forgot-password` emails a link that is valid for 60 minutes.
+- **Email confirmation:** a link is emailed when the account is created. Once the email is confirmed, orders and enquiries sent earlier from that email are added to the account. Until then they are not shown, so nobody can see someone else's orders by signing up with their email.
+- Orders and enquiries sent while signed in are saved to the account straight away.
+- Customer accounts are separate from staff accounts. A customer cannot open the admin panel, and staff sign in at `/admin`.
+
+These emails need a working mail server (`MAIL_MAILER` in `.env`). With `log`, the links are written to `storage/logs/laravel.log`.
 
 ## Orders and enquiries
 
@@ -135,7 +159,7 @@ Option sets (A Series packages, faucet option, steam generator models) and colou
 php artisan test
 ```
 
-The tests in `tests/` check that every page renders, the old addresses redirect, checkout offers the right installation days, the imported catalogue matches the original website data, orders and enquiries are validated, priced, saved and emailed, and every admin screen works for staff and is closed to guests.
+The tests in `tests/` check that every page renders, the old addresses redirect, checkout offers the right installation days, the imported catalogue matches the original website data, orders and enquiries are validated, priced, saved and emailed, every admin screen works for staff and is closed to guests, and customers can sign up, sign in, reset and change their password, confirm their email and see only their own orders.
 
 Format PHP code with:
 

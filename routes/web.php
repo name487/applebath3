@@ -125,4 +125,5 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
     return redirect($query ? "{$target}?{$query}" : $target, 301);
 })->whereIn('page', array_keys($oldAddresses))->name('legacy');
 
+require __DIR__.'/account.php';
 require __DIR__.'/admin.php';

@@ -7,10 +7,11 @@ use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'reference', 'name', 'phone', 'email', 'company', 'address', 'city', 'state', 'pin', 'gstin',
+    'customer_id', 'reference', 'name', 'phone', 'email', 'company', 'address', 'city', 'state', 'pin', 'gstin',
     'details', 'items', 'bill', 'total', 'ip_address', 'status', 'admin_notes',
 ])]
 class Order extends Model
@@ -51,5 +52,15 @@ class Order extends Model
         } while (static::where('reference', $reference)->exists());
 
         return $reference;
+    }
+
+    /**
+     * The customer account this was sent from, if any.
+     *
+     * @return BelongsTo<Customer, $this>
+     */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
     }
 }

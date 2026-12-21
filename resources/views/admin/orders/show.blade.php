@@ -65,6 +65,7 @@
             <h2>Customer</h2>
             <dl class="facts">
                 <dt>Name</dt><dd>{{ $order->name }}</dd>
+                <dt>Account</dt><dd>@if ($order->customer)<a href="{{ route('admin.customers.show', $order->customer) }}">{{ $order->customer->name }}</a>@else Guest order @endif</dd>
                 <dt>Phone</dt><dd><a href="tel:{{ preg_replace('/[^+\d]/', '', $order->phone) }}">{{ $order->phone }}</a></dd>
                 <dt>Email</dt><dd><a href="mailto:{{ $order->email }}?subject={{ rawurlencode('Your order request '.$order->reference) }}">{{ $order->email }}</a></dd>
                 <dt>Address</dt><dd>{{ $order->address }}, {{ $order->city }}, {{ $order->state }} {{ $order->pin }}</dd>
