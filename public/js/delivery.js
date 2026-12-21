@@ -1,4 +1,4 @@
-/* Pincode box on the product page. Settings come from delivery.php */
+/* Pincode box on the product page. Settings come from window.DELIVERY */
 window.deliveryCheck = function (after) {
   var cfg = window.DELIVERY;
   if (!cfg || !cfg.show || !after) return;

@@ -1,0 +1,66 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Carbon;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class PageTest extends TestCase
+{
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function pages(): array
+    {
+        return collect([
+            '/', 'about', 'cart', 'certificates', 'checkout', 'contact', 'customize', 'find-your-fit', 'hydrotherapy',
+            'news', 'our-story', 'plumbing-guide', 'privacy-policy', 'product', 'product-care', 'products',
+            'professionals', 'projects', 'steam', 'terms-and-conditions', 'thank-you', 'video-demo', 'warranty', 'wishlist',
+        ])->mapWithKeys(fn (string $path): array => [$path => [$path]])->all();
+    }
+
+    #[DataProvider('pages')]
+    public function test_every_page_renders_with_the_shared_header_and_footer(string $path): void
+    {
+        $this->get($path)
+            ->assertOk()
+            ->assertSee('id="site-header"', false)
+            ->assertSee('id="site-footer"', false)
+            ->assertSee('name="csrf-token"', false)
+            ->assertDontSee('.php"', false);
+    }
+
+    public function test_old_php_addresses_redirect_permanently_and_keep_the_query_string(): void
+    {
+        $this->get('/products.php?cat=bathtubs&sub=drop-in')
+            ->assertMovedPermanently()
+            ->assertRedirect(url('products').'?cat=bathtubs&sub=drop-in');
+
+        $this->get('/about.php')->assertRedirect(url('about'));
+    }
+
+    public function test_unknown_php_addresses_are_not_found(): void
+    {
+        $this->get('/wp-login.php')->assertNotFound();
+    }
+
+    public function test_checkout_offers_working_days_after_the_lead_time(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-21 10:00', 'Asia/Kolkata'));
+        config(['shop.holidays' => ['2026-12-29']]);
+
+        $response = $this->get('checkout')->assertOk();
+
+        $response->assertSeeInOrder([
+            'value="Mon, 28 Dec 2026"',
+            'value="Wed, 30 Dec 2026"',
+            'value="Thu, 31 Dec 2026"',
+            'value="Fri, 1 Jan 2027"',
+            'value="Sat, 2 Jan 2027"',
+            'value="Mon, 4 Jan 2027"',
+        ], false);
+        $response->assertDontSee('value="Tue, 29 Dec 2026"', false);
+        $response->assertDontSee('value="Sun, 3 Jan 2027"', false);
+    }
+}
