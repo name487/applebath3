@@ -6,22 +6,11 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Home
-|--------------------------------------------------------------------------
-*/
+
 
 Route::view('/', 'pages.home')->name('home');
 
-/*
-|--------------------------------------------------------------------------
-| Shop
-|--------------------------------------------------------------------------
-|
-| /products?cat=bathtubs&sub=drop-in lists products, /product?id=rio shows one.
-|
-*/
+
 
 Route::view('/products', 'pages.products')->name('products');
 Route::view('/product', 'pages.product')->name('product');
