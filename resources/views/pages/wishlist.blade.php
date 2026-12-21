@@ -3,24 +3,25 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Wishlist | AVIVO</title>
     <meta name="description" content="Products you have saved.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="banner shop-banner">
             <div class="wrap">
                 <h1>Wishlist</h1>
-                <div class="crumbs"><a href="index.php">Home</a> / Wishlist</div>
+                <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Wishlist</div>
             </div>
         </div>
         <section class="block">
@@ -29,7 +30,7 @@
                 <!-- shown when nothing is saved -->
                 <div class="empty" id="wishEmpty">
                     Your wishlist is empty. Tap the heart on any product to save it here.<br>
-                    <a class="btn" href="products.php">Return to Shop</a>
+                    <a class="btn" href="{{ route('products') }}">Return to Shop</a>
                 </div>
 
                 <!-- shown when products are saved -->
@@ -48,7 +49,7 @@
                         <tbody id="wishRows"></tbody>
                     </table>
                     <div class="under">
-                        <a class="btn ghost" href="products.php">‹ Continue Shopping</a>
+                        <a class="btn ghost" href="{{ route('products') }}">‹ Continue Shopping</a>
                         <button type="button" class="link" id="clear">Clear wishlist</button>
                     </div>
                 </div>
@@ -56,12 +57,12 @@
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/shop.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/shop.js') }}"></script>
     <script>
     /* The page layout is written above in HTML. This script only fills in the saved product rows. */
     var esc = APP.esc;

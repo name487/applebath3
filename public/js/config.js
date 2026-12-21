@@ -1,4 +1,4 @@
-/* Company details and categories are in header.php */
+/* Company details and categories are in resources/views/partials/footer.blade.php */
 
 /* A Series hydrotherapy packages, from page 4 of the AVIVO catalogue */
 (function () {

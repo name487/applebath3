@@ -3,26 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shopping Cart | AVIVO</title>
     <meta name="description" content="Products in your cart.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="banner shop-banner">
             <div class="wrap">
                 <nav class="steps" aria-label="Order progress"><span class="on"><i>1</i>Shopping
                         Cart</span><em>→</em><span class=""><i>2</i>Checkout</span><em>→</em><span
                         class=""><i>3</i>Order Complete</span></nav>
-                <div class="crumbs"><a href="index.php">Home</a> / Shopping Cart</div>
+                <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Shopping Cart</div>
             </div>
         </div>
         <section class="block">
@@ -31,7 +32,7 @@
                 <!-- shown when nothing is in the cart -->
                 <div class="empty" id="cartEmpty">
                     Your cart is currently empty.<br>
-                    <a class="btn" href="products.php">Return to Shop</a>
+                    <a class="btn" href="{{ route('products') }}">Return to Shop</a>
                 </div>
 
                 <!-- shown when the cart has products -->
@@ -51,7 +52,7 @@
                             <tbody id="cartRows"></tbody>
                         </table>
                         <div class="under">
-                            <a class="btn ghost" href="products.php">‹ Continue Shopping</a>
+                            <a class="btn ghost" href="{{ route('products') }}">‹ Continue Shopping</a>
                             <button type="button" class="link" id="clear">Clear cart</button>
                         </div>
                     </div>
@@ -78,7 +79,7 @@
                         </p>
                         <p class="coupon-note" id="couponNote" role="status"></p>
 
-                        <a class="gold wide" href="checkout.php">Proceed to Checkout</a>
+                        <a class="gold wide" href="{{ route('checkout') }}">Proceed to Checkout</a>
                         <p class="hint">No payment is taken online. Final prices are confirmed in a written quotation.
                         </p>
                     </aside>
@@ -87,12 +88,12 @@
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/shop.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/shop.js') }}"></script>
     <script>
     /* The page layout is written above in HTML. This script only fills in the product rows and the totals. */
     var esc = APP.esc,

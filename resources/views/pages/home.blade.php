@@ -3,47 +3,48 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AVIVO | Acrylic Bathtubs, Whirlpool and Steam | Apple Thermo Sanitation Pvt Ltd</title>
     <meta name="description"
         content="Apple Thermo Sanitation Pvt Ltd, Mumbai: acrylic bathtubs, whirlpool systems, free standing bathtubs and steam generators.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="hero">
-            <div class="slide on"><img src="images/banners/hero-1.webp" alt="The Purest Form of Bathing Luxury">
+            <div class="slide on"><img src="{{ asset('images/banners/hero-1.webp') }}" alt="The Purest Form of Bathing Luxury">
                 <div class="wrap"><span>Avivo Bathtubs</span>
                     <h1>The Purest Form of Bathing Luxury</h1>
                     <p>Built-in, corner, round and free standing acrylic bathtubs.</p><a class="btn light"
-                        href="products.php?cat=bathtubs">Shop Now</a>
+                        href="{{ route('products') }}?cat=bathtubs">Shop Now</a>
                 </div>
             </div>
-            <div class="slide"><img src="images/banners/hero-4.webp" alt="Design Your Own Hydromassage" loading="lazy">
+            <div class="slide"><img src="{{ asset('images/banners/hero-4.webp') }}" alt="Design Your Own Hydromassage" loading="lazy">
                 <div class="wrap"><span>A Series Hydrotherapy</span>
                     <h2>Design Your Own Hydromassage</h2>
                     <p>Three packages: A1, A2 and A3.</p><a class="btn light"
-                        href="products.php?cat=bathtubs&sub=built-in">Shop Now</a>
+                        href="{{ route('products') }}?cat=bathtubs&sub=built-in">Shop Now</a>
                 </div>
             </div>
-            <div class="slide"><img src="images/banners/hero-3.webp" alt="Rich and Modern" loading="lazy">
+            <div class="slide"><img src="{{ asset('images/banners/hero-3.webp') }}" alt="Rich and Modern" loading="lazy">
                 <div class="wrap"><span>Free Standing</span>
                     <h2>Rich and Modern</h2>
                     <p>Quality for perfection, in 100% virgin acrylic.</p><a class="btn light"
-                        href="products.php?cat=bathtubs&sub=free-standing">Shop Now</a>
+                        href="{{ route('products') }}?cat=bathtubs&sub=free-standing">Shop Now</a>
                 </div>
             </div>
-            <div class="slide"><img src="images/banners/hero-2.webp" alt="Bathtubs for Signature Spaces" loading="lazy">
+            <div class="slide"><img src="{{ asset('images/banners/hero-2.webp') }}" alt="Bathtubs for Signature Spaces" loading="lazy">
                 <div class="wrap"><span>Corner and Round</span>
                     <h2>Bathtubs for Signature Spaces</h2>
                     <p>From 4 ft corner tubs to 6 ft round tubs.</p><a class="btn light"
-                        href="products.php?cat=bathtubs&sub=round">Shop Now</a>
+                        href="{{ route('products') }}?cat=bathtubs&sub=round">Shop Now</a>
                 </div>
             </div>
             <div class="dots" id="dots"></div>
@@ -57,7 +58,7 @@
 
         <section class="block">
             <div class="wrap split">
-                <img src="images/banners/about.webp" alt="Enjoying a relaxing bath" loading="lazy">
+                <img src="{{ asset('images/banners/about.webp') }}" alt="Enjoying a relaxing bath" loading="lazy">
                 <div>
                     <h2>AVIVO: Acrylic Bathtubs from Mumbai</h2>
                     <p>Apple Thermo was established three decades ago, specialising in manufacturing and designing
@@ -70,7 +71,7 @@
                         luxury products: acrylic bathtubs, steam multi-function rooms, shower panels, steam and sauna
                         bath
                         systems, whirlpool bath systems, customised swimming pools and health clubs.</p>
-                    <a class="btn" href="about.php">Read More</a>
+                    <a class="btn" href="{{ route('about') }}">Read More</a>
                 </div>
             </div>
         </section>
@@ -81,106 +82,106 @@
                     <h2>Shop by Category</h2>
                 </div>
                 <div class="tiles">
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=drop-in">
-                        <img src="images/avivo/cosmo.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=drop-in">
+                        <img src="{{ asset('images/avivo/cosmo.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Drop-in Acrylic Bathtubs</h3>
                             2 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=alcove">
-                        <img src="images/avivo/rio.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=alcove">
+                        <img src="{{ asset('images/avivo/rio.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Built-in (Alcove) Bathtubs</h3>
                             14 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=massage">
-                        <img src="images/avivo/rio.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=massage">
+                        <img src="{{ asset('images/avivo/rio.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Massage / Jacuzzi Bathtubs (A Series)</h3>
                             16 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=apron">
-                        <img src="images/avivo/ziva.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=apron">
+                        <img src="{{ asset('images/avivo/ziva.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Free Standing Apron Bathtubs</h3>
                             7 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=clawfoot">
-                        <img src="images/avivo/opal.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=clawfoot">
+                        <img src="{{ asset('images/avivo/opal.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Free Standing Clawfoot Bathtubs</h3>
                             3 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=full-loaded">
-                        <img src="images/categories/full-loaded.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=full-loaded">
+                        <img src="{{ asset('images/categories/full-loaded.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Full-loaded Jacuzzi Bathtubs</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=spa">
-                        <img src="images/categories/spa.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=spa">
+                        <img src="{{ asset('images/categories/spa.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Spa / Outdoor Spa Bathtubs</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=metal">
-                        <img src="images/copper/copper-slipper-plinth.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=metal">
+                        <img src="{{ asset('images/copper/copper-slipper-plinth.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Metal / Copper / SS Bathtubs</h3>
                             28 products
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=walk-in">
-                        <img src="images/categories/walk-in-tub.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=walk-in">
+                        <img src="{{ asset('images/categories/walk-in-tub.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Walk-in Bathtubs</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=bathtubs&amp;sub=accessories">
-                        <img src="images/categories/accessories.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=accessories">
+                        <img src="{{ asset('images/categories/accessories.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Bathtub Accessories</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=shower-trays">
-                        <img src="images/categories/shower-tray.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=shower-trays">
+                        <img src="{{ asset('images/categories/shower-tray.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Shower Trays</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=shower-enclosures">
-                        <img src="images/categories/shower-enclosure.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=shower-enclosures">
+                        <img src="{{ asset('images/categories/shower-enclosure.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Shower Enclosures / Cabins</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=steam-generators">
-                        <img src="images/avivo/steam-generator.webp" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=steam-generators">
+                        <img src="{{ asset('images/avivo/steam-generator.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Steam Bath Generator</h3>
                             1 product
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=steam-rooms">
-                        <img src="images/categories/steam-room.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=steam-rooms">
+                        <img src="{{ asset('images/categories/steam-room.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Steam Rooms / Cabins</h3>
                             Coming soon
                         </div>
                     </a>
-                    <a class="tile" href="products.php?cat=sauna-rooms">
-                        <img src="images/categories/sauna-room.jpg" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=sauna-rooms">
+                        <img src="{{ asset('images/categories/sauna-room.jpg') }}" alt="" loading="lazy">
                         <div>
                             <h3>Sauna Rooms</h3>
                             Coming soon
@@ -198,15 +199,15 @@
                 </div>
                 <div class="tabs" id="tabs"></div>
                 <div class="grid" id="featured"></div>
-                <div class="center"><a class="btn ghost" id="more" href="products.php">View All Products</a></div>
+                <div class="center"><a class="btn ghost" id="more" href="{{ route('products') }}">View All Products</a></div>
             </div>
         </section>
 
-        <section class="cta" style="background-image:url('images/banners/custom.webp')">
+        <section class="cta" style="background-image:url('{{ asset('images/banners/custom.webp') }}')">
             <div class="wrap">
                 <h2>Customize Your Own Bathtub</h2>
                 <p>Choose the size, series and massage features that suit your space.</p><a class="btn light"
-                    href="customize.php">Customize Now</a>
+                    href="{{ route('customize') }}">Customize Now</a>
             </div>
         </section>
 
@@ -251,8 +252,8 @@
                 </div>
                 <div class="info-grid">
                     <article class="info-card contain">
-                        <a href="images/certificates/iso-9001-certificate.pdf" target="_blank" rel="noopener"
-                            title="Open the certificate (PDF)"><img src="images/certificates/iso-9001.jpg"
+                        <a href="{{ asset('images/certificates/iso-9001-certificate.pdf') }}" target="_blank" rel="noopener"
+                            title="Open the certificate (PDF)"><img src="{{ asset('images/certificates/iso-9001.jpg') }}"
                                 alt="ISO 9001:2015 Quality Management System" loading="lazy"></a>
                         <div>
                             <h3>ISO 9001:2015 Quality Management System</h3>
@@ -261,7 +262,7 @@
                         </div>
                     </article>
                 </div>
-                <div class="center"><a class="btn ghost" href="certificates.php">View All Certificates</a></div>
+                <div class="center"><a class="btn ghost" href="{{ route('certificates') }}">View All Certificates</a></div>
             </div>
         </section>
 
@@ -272,28 +273,28 @@
                 </div>
                 <div class="info-grid">
                     <article class="info-card">
-                        <img src="images/banners/spa.webp" alt="Sample Project: Hotel" loading="lazy">
+                        <img src="{{ asset('images/banners/spa.webp') }}" alt="Sample Project: Hotel" loading="lazy">
                         <div>
                             <h3>Sample Project: Hotel</h3>
                             <p>Add the project name, city and the products supplied.</p>
                         </div>
                     </article>
                     <article class="info-card">
-                        <img src="images/banners/classic.webp" alt="Sample Project: Residence" loading="lazy">
+                        <img src="{{ asset('images/banners/classic.webp') }}" alt="Sample Project: Residence" loading="lazy">
                         <div>
                             <h3>Sample Project: Residence</h3>
                             <p>Add the project name, city and the products supplied.</p>
                         </div>
                     </article>
                     <article class="info-card">
-                        <img src="images/banners/pool.webp" alt="Sample Project: Health Club" loading="lazy">
+                        <img src="{{ asset('images/banners/pool.webp') }}" alt="Sample Project: Health Club" loading="lazy">
                         <div>
                             <h3>Sample Project: Health Club</h3>
                             <p>Add the project name, city and the products supplied.</p>
                         </div>
                     </article>
                 </div>
-                <div class="center"><a class="btn ghost" href="projects.php">View All Projects</a></div>
+                <div class="center"><a class="btn ghost" href="{{ route('projects') }}">View All Projects</a></div>
             </div>
         </section>
 
@@ -304,28 +305,28 @@
                 </div>
                 <div class="info-grid">
                     <article class="info-card">
-                        <img src="images/banners/chill.webp" alt="Sample News 1" loading="lazy">
+                        <img src="{{ asset('images/banners/chill.webp') }}" alt="Sample News 1" loading="lazy">
                         <div>
                             <h3>Sample News 1</h3>
                             <p>Add a short news item about the company or a new product.</p>
                         </div>
                     </article>
                     <article class="info-card">
-                        <img src="images/banners/star.webp" alt="Sample News 2" loading="lazy">
+                        <img src="{{ asset('images/banners/star.webp') }}" alt="Sample News 2" loading="lazy">
                         <div>
                             <h3>Sample News 2</h3>
                             <p>Add a short news item about an exhibition or event.</p>
                         </div>
                     </article>
                     <article class="info-card">
-                        <img src="images/banners/sauna.webp" alt="Sample News 3" loading="lazy">
+                        <img src="{{ asset('images/banners/sauna.webp') }}" alt="Sample News 3" loading="lazy">
                         <div>
                             <h3>Sample News 3</h3>
                             <p>Add a short news item about an offer or announcement.</p>
                         </div>
                     </article>
                 </div>
-                <div class="center"><a class="btn ghost" href="news.php">View All News</a></div>
+                <div class="center"><a class="btn ghost" href="{{ route('news') }}">View All News</a></div>
             </div>
         </section>
 
@@ -335,17 +336,17 @@
                     <h2>For Bulk and Project Orders</h2>
                     <p>Builders, architects, hotels, resorts and health clubs: share your requirement and quantities
                         with our
-                        sales team.</p><a class="btn" href="contact.php">Contact Sales</a>
+                        sales team.</p><a class="btn" href="{{ route('contact') }}">Contact Sales</a>
                 </div>
-                <img src="images/banners/wellness.webp" alt="Relaxing at a spa pool" loading="lazy">
+                <img src="{{ asset('images/banners/wellness.webp') }}" alt="Relaxing at a spa pool" loading="lazy">
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
     <script>
     var slides = document.querySelectorAll('.slide'),
         dots = document.getElementById('dots'),
@@ -382,7 +383,7 @@
 
     function feature(id) {
         document.getElementById('featured').innerHTML = picks[id].map(APP.byId).filter(Boolean).map(APP.card).join('');
-        document.getElementById('more').href = 'products.php?cat=bathtubs&sub=' + id;
+        document.getElementById('more').href = 'products?cat=bathtubs&sub=' + id;
         tabs.querySelectorAll('button').forEach(function(b) {
             b.classList.toggle('on', b.dataset.c === id);
         });

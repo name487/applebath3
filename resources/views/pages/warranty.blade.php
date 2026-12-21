@@ -3,30 +3,31 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Warranty | AVIVO</title>
     <meta name="description" content="Warranty on bathtubs and spas from Apple Thermo Sanitation Pvt Ltd.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="banner">
             <div class="wrap">
                 <h1>Warranty</h1>
-                <div class="crumbs"><a href="index.php">Home</a> / Warranty</div>
+                <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Warranty</div>
             </div>
         </div>
         <div class="wrap shop">
             <aside class="side">
-                <h4>Information</h4><a href="warranty.php" class="on" aria-current="page">Warranty</a><a
-                    href="product-care.php">Product Care</a><a href="privacy-policy.php">Privacy Policy</a><a
-                    href="terms-and-conditions.php">Terms &amp; Conditions</a>
+                <h4>Information</h4><a href="{{ route('warranty') }}" class="on" aria-current="page">Warranty</a><a
+                    href="{{ route('product-care') }}">Product Care</a><a href="{{ route('privacy-policy') }}">Privacy Policy</a><a
+                    href="{{ route('terms-and-conditions') }}">Terms &amp; Conditions</a>
             </aside>
 
             <article class="prose">
@@ -88,7 +89,7 @@
                     starts.</p>
                 <h2>Contact Us</h2>
                 <p>For warranty claims, write to <a href="mailto:info@applebath.com">info@applebath.com</a> or use our
-                    <a href="contact.php">contact form</a>.</p>
+                    <a href="{{ route('contact') }}">contact form</a>.</p>
                 <p><b>Sales Office:</b> Jamuna Vihar, Ground Floor, C.D. Barfiwala Road, Juhu Lane, Andheri (W), Mumbai
                     - 400
                     058</p>
@@ -98,11 +99,11 @@
             </article>
         </div>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
 </body>
 
 </html>

@@ -3,19 +3,20 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Products | AVIVO</title>
     <meta name="description"
         content="Browse Avivo built-in, corner, round and free standing bathtubs and steam generators.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="banner">
             <div class="wrap">
@@ -98,7 +99,7 @@
                     <div class="fitbox" data-tubs>
                         <h3>Not sure of the size?</h3>
                         <p>Enter your bathroom in feet and see only what fits.</p>
-                        <a class="btn ghost" href="find-your-fit.php">Find your fit</a>
+                        <a class="btn ghost" href="{{ route('find-your-fit') }}">Find your fit</a>
                     </div>
                 </div>
             </aside>
@@ -106,7 +107,7 @@
                 <div class="soon" id="soon" hidden>
                     <h2>Coming soon</h2>
                     <p>We are adding products to this category. Tell us what you need and our team will help.</p>
-                    <a class="btn view" href="contact.php">Enquire now</a>
+                    <a class="btn view" href="{{ route('contact') }}">Enquire now</a>
                 </div>
                 <div id="area">
                     <div class="toolbar">
@@ -125,11 +126,11 @@
             </div>
         </div>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
     <script>
     var q = new URLSearchParams(location.search),
         cat = q.get('cat'),
@@ -159,8 +160,8 @@
         term ? 'Search: ' + term : 'All Products';
     document.getElementById('heading').textContent = title;
     document.title = title + ' | AVIVO';
-    document.getElementById('crumbs').innerHTML = '<a href="index.php">Home</a> / ' + (C && (sub || tag) ?
-        '<a href="products.php?cat=' + C.id + '">' + C.name + '</a> / ' : '') + APP.esc(title);
+    document.getElementById('crumbs').innerHTML = '<a href="{{ route('home') }}">Home</a> / ' + (C && (sub || tag) ?
+        '<a href="{{ route('products') }}?cat=' + C.id + '">' + C.name + '</a> / ' : '') + APP.esc(title);
 
     var sort = '';
 

@@ -40,14 +40,14 @@
     if (!p.sizes.length) return subName(p.sub);
     return sizeText(p.sizes[0]) + (p.sizes.length > 1 ? ' + ' + (p.sizes.length - 1) + ' more' : '');
   }
-  function url(p) { return 'product.php?id=' + encodeURIComponent(p.id); }
+  function url(p) { return 'product?id=' + encodeURIComponent(p.id); }
 
   /* View Details + WhatsApp + Call. Until numbers are set in config.js the round buttons open the contact page. */
   var WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.300a8.500 8.500 0 1 1 3.100 3.100l-4.400 1.200Z"/><path class="fill" d="M9 7.800c.4-.2.8-.1 1 .3l.8 1.800c.1.300 0 .5-.4 1-.3.300-.3.500-.1.800a7 7 0 0 0 2.900 2.600c.3.100.5.100.7-.1l.8-1c.2-.300.5-.300.8-.200l1.700.8c.4.200.5.400.4.800-.2 1.200-1.300 2-2.400 2-1.500 0-3.600-.8-5.200-2.5C8.600 12.6 7.900 11.100 8 9.9c.1-1 .5-1.700 1-2.100Z"/></svg>';
   function contactButtons(p) {
     var text = p ? 'Hello, please share the price and details for ' + p.name + '.' : 'Hello, I would like to know more about your products.';
-    var wa = S.whatsapp ? 'href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener"' : 'href="contact.php"';
-    var call = S.phone ? 'href="tel:' + S.phone.replace(/[^+\d]/g, '') + '"' : 'href="contact.php"';
+    var wa = S.whatsapp ? 'href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener"' : 'href="contact"';
+    var call = S.phone ? 'href="tel:' + S.phone.replace(/[^+\d]/g, '') + '"' : 'href="contact"';
     var about = p ? ' about ' + esc(p.name) : '';
     return '<span class="reach"><a class="round wa" ' + wa + ' aria-label="WhatsApp us' + about + '" title="WhatsApp">' + WA + '</a>' +
       '<a class="round call" ' + call + ' aria-label="Call us' + about + '" title="Call">' + icon('phone') + '</a></span>';
@@ -90,7 +90,7 @@
     var found = cart.filter(function (i) { return i.id === id && i.options === opt; })[0];
     if (found) found.qty += qty || 1; else cart.push({ id: id, options: opt, qty: qty || 1, sel: sel });
     write('enquiry', cart);
-    toast((byId(id) || {}).name + ' added to your cart', 'cart.php', 'View cart');
+    toast((byId(id) || {}).name + ' added to your cart', 'cart', 'View cart');
   }
   function toggleWish(id) {
     var w = read('wishlist'), i = w.indexOf(id);
@@ -118,20 +118,59 @@
     if (S.whatsapp) window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(subject + '\n\n' + body), '_blank', 'noopener');
     else location.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
+  /* POST JSON to the Laravel app. Calls done(status, body); status 0 means the request never reached the server. */
+  function post(path, data, done) {
+    var token = document.querySelector('meta[name="csrf-token"]');
+    if (!window.fetch) { done(0, null); return; }
+    fetch(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.content : '' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      return r.json().then(function (b) { done(r.status, b); }, function () { done(r.status, null); });
+    }, function () { done(0, null); });
+  }
+  /* the first validation message from a 422 response */
+  function firstError(body) {
+    var errors = body && body.errors, k = errors && Object.keys(errors)[0];
+    return k ? errors[k][0] : (body && body.message) || '';
+  }
+  /* Save the enquiry on the server, which emails it to us. If the server cannot be reached,
+     fall back to WhatsApp or the visitor's email app. */
   function bindForm(form, subject, extra) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var lines = [];
-      new FormData(form).forEach(function (v, k) { if (String(v).trim()) lines.push(k + ': ' + v); });
+      var fields = {}, lines = [], note = form.querySelector('.form-note'), button = form.querySelector('[type="submit"]');
+      new FormData(form).forEach(function (v, k) {
+        v = String(v).trim();
+        if (!v) return;
+        fields[k] = fields[k] ? fields[k] + ', ' + v : v;
+        lines.push(k + ': ' + v);
+      });
       var more = extra ? extra() : '';
-      send(subject, lines.join('\n') + (more ? '\n\n' + more : ''));
-      var note = form.querySelector('.form-note');
-      if (note) note.textContent = (S.whatsapp ? 'WhatsApp' : 'Your email app') + ' has been opened with your message. Press send there to complete the enquiry. If nothing opened, write to ' + S.email + '.';
+      if (more) fields['Enquiry'] = more;
+      if (button) button.disabled = true;
+      if (note) note.textContent = 'Sending...';
+      post('enquiries', { subject: subject, page: location.pathname + location.search, fields: fields }, function (status, body) {
+        if (button) button.disabled = false;
+        if (status === 201) {
+          form.reset();
+          if (note) note.textContent = 'Thank you, we have received your message. Our team will contact you soon.';
+        } else if (status === 422) {
+          if (note) note.textContent = firstError(body) || 'Please check the form and try again.';
+        } else if (status === 429) {
+          if (note) note.textContent = 'Too many messages were sent. Please wait a minute and try again.';
+        } else {
+          send(subject, lines.join('\n') + (more ? '\n\n' + more : ''));
+          if (note) note.textContent = 'We could not send your message from the website, so ' + (S.whatsapp ? 'WhatsApp' : 'your email app') + ' has been opened with it. Press send there to complete the enquiry. If nothing opened, write to ' + S.email + '.';
+        }
+      });
     });
   }
 
   /* ---------- layout ---------- */
-  /* header and footer markup is in header.php and footer.php; this attaches the menu and search behaviour */
+  /* header and footer markup is in resources/views/partials; this attaches the menu and search behaviour */
   function layout() {
     document.getElementById('burger').onclick = function () { document.getElementById('nav').classList.toggle('open'); };
     /* phone menu: tapping a parent item opens or closes its list instead of leaving the page */
@@ -148,9 +187,9 @@
       var hit = P.filter(function (p) { return matches(p, q); });
       box.innerHTML = hit.length ? hit.slice(0, 8).map(function (p) {
         return '<a href="' + url(p) + '"><img src="' + p.images[0] + '" alt=""><span><b>' + esc(p.name) + '</b><small>' + esc(subName(p.sub)) + '</small></span></a>';
-      }).join('') + (hit.length > 8 ? '<a class="all" href="products.php?q=' + encodeURIComponent(q) + '">See all ' + hit.length + ' results</a>' : '') : '<p>No products found.</p>';
+      }).join('') + (hit.length > 8 ? '<a class="all" href="products?q=' + encodeURIComponent(q) + '">See all ' + hit.length + ' results</a>' : '') : '<p>No products found.</p>';
     };
-    document.getElementById('q').onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) location.href = 'products.php?q=' + encodeURIComponent(this.value.trim()); };
+    document.getElementById('q').onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) location.href = 'products?q=' + encodeURIComponent(this.value.trim()); };
     counts();
   }
 
@@ -186,5 +225,5 @@
   layout();
   window.addEventListener('pageshow', counts);
   window.addEventListener('storage', counts);
-  window.APP = { money: money, price: price, total: total, contactButtons: contactButtons, esc: esc, icon: icon, card: card, byId: byId, catOf: catOf, subName: subName, inSub: inSub, sizeText: sizeText, read: read, write: write, addToCart: addToCart, matches: matches, bindForm: bindForm, url: url };
+  window.APP = { money: money, price: price, total: total, contactButtons: contactButtons, esc: esc, icon: icon, card: card, byId: byId, catOf: catOf, subName: subName, inSub: inSub, sizeText: sizeText, read: read, write: write, addToCart: addToCart, matches: matches, bindForm: bindForm, url: url, post: post, firstError: firstError };
 })();

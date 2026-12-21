@@ -3,26 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product | AVIVO</title>
     <meta name="description" content="AVIVO product details.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/product.css') }}">
 </head>
 
 <body class="pdp">
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="wrap" id="view">
 
             <!-- shown when the product id in the address is unknown -->
             <div class="empty" id="notFound" hidden>
                 Product not found.<br>
-                <a class="btn" href="products.php">Browse products</a>
+                <a class="btn" href="{{ route('products') }}">Browse products</a>
             </div>
 
             <!-- the product: photos on the left, details on the right -->
@@ -38,11 +39,11 @@
 
                 <div class="summary">
                     <div class="pcrumbs">
-                        <div><a href="index.php">Home</a> / <a id="crumbCat" href="products.php"></a> / <b
+                        <div><a href="{{ route('home') }}">Home</a> / <a id="crumbCat" href="{{ route('products') }}"></a> / <b
                                 id="crumbName"></b></div>
                         <div class="pnav">
                             <a id="navPrev" href="#">‹</a>
-                            <a id="navAll" href="products.php"><svg viewBox="0 0 24 24">
+                            <a id="navAll" href="{{ route('products') }}"><svg viewBox="0 0 24 24">
                                     <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" />
                                 </svg></a>
                             <a id="navNext" href="#">›</a>
@@ -95,8 +96,8 @@
                         <button type="button" id="ask"></button>
                     </div>
 
-                    <p class="cats">Categories: <a id="catLink" href="products.php"></a><span id="subWrap" hidden>, <a
-                                id="subLink" href="products.php"></a></span></p>
+                    <p class="cats">Categories: <a id="catLink" href="{{ route('products') }}"></a><span id="subWrap" hidden>, <a
+                                id="subLink" href="{{ route('products') }}"></a></span></p>
 
                     <div class="share"><span>Share:</span>
                         <a id="shFacebook" target="_blank" rel="noopener" aria-label="Share on Facebook"
@@ -203,7 +204,7 @@
                     <li>2 years on components (consumables are chargeable)</li>
                 </ul>
                 <p id="warrantyOff">The warranty for this product is as stated in your quotation or invoice.</p>
-                <p><a href="warranty.php">Read the full warranty terms</a></p>
+                <p><a href="{{ route('warranty') }}">Read the full warranty terms</a></p>
             </div>
         </div>
 
@@ -225,11 +226,11 @@
             <button class="arrow r" id="ln" aria-label="Next">›</button>
         </div>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
     <script>
     /* Variation photos: put files in images/variations named <product>-<box>, e.g. rio-b.webp or rio-a1.jpg, then add
    them here */
@@ -315,14 +316,14 @@
         }
 
         /* ---------- names, prices, links ---------- */
-        $('crumbCat').href = 'products.php?cat=' + cat.id + (p.sub !== cat.id ? '&sub=' + p.sub : '');
+        $('crumbCat').href = 'products?cat=' + cat.id + (p.sub !== cat.id ? '&sub=' + p.sub : '');
         $('crumbCat').textContent = APP.subName(p.sub);
         $('crumbName').textContent = $('pName').textContent = p.name;
         $('navPrev').href = APP.url(prev);
         $('navPrev').title = 'Previous: ' + prev.name;
         $('navNext').href = APP.url(next);
         $('navNext').title = 'Next: ' + next.name;
-        $('navAll').href = 'products.php?cat=' + cat.id;
+        $('navAll').href = 'products?cat=' + cat.id;
         $('navAll').title = 'All ' + cat.name;
         $('priceTop').textContent = ranged ?
             APP.money(Math.min.apply(null, list)) + ' – ' + APP.money(Math.max.apply(null, list)) : APP.money(APP
@@ -334,10 +335,10 @@
         $('dim').hidden = !p.sizes.length;
         $('desc').textContent = $('descTab').textContent = desc;
         $('main').alt = p.name;
-        $('catLink').href = 'products.php?cat=' + cat.id;
+        $('catLink').href = 'products?cat=' + cat.id;
         $('catLink').textContent = cat.name;
         $('subWrap').hidden = p.sub === cat.id;
-        $('subLink').href = 'products.php?cat=' + cat.id + '&sub=' + p.sub;
+        $('subLink').href = 'products?cat=' + cat.id + '&sub=' + p.sub;
         $('subLink').textContent = APP.subName(p.sub);
         $('reach').outerHTML = APP.contactButtons(p);
         $('wishIcon').outerHTML = APP.icon('heart');

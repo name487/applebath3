@@ -37,7 +37,7 @@ window.SHOP = {
     return APP.read('enquiry').filter(function (i) { return i && APP.byId(i.id); }).map(function (i) { return { id: i.id, options: i.options || '', qty: SHOP.clamp(i.qty), sel: i.sel }; });
   },
   quantity: function (list) { return list.reduce(function (a, i) { return a + i.qty; }, 0); },
-  empty: function (message) { return '<div class="empty">' + message + '<br><a class="btn" href="products.php">Return to Shop</a></div>'; },
+  empty: function (message) { return '<div class="empty">' + message + '<br><a class="btn" href="products">Return to Shop</a></div>'; },
   load: function (key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } },
   save: function (key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
   reference: function () {

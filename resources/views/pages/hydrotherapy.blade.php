@@ -3,22 +3,23 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hydrotherapy A Series | AVIVO</title>
     <meta name="description" content="Compare the AVIVO A1, A2 and A3 hydromassage packages.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
-<?php include 'header.php'; ?>
+@include('partials.header')
 <main>
 <div class="banner">
     <div class="wrap">
         <h1>Hydrotherapy</h1>
-        <div class="crumbs"><a href="index.php">Home</a> / Hydrotherapy</div>
+        <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Hydrotherapy</div>
     </div>
 </div>
 <section class="block">
@@ -26,9 +27,9 @@
         <div>
             <h2>The A Series</h2>
             <p>Three hydromassage packages, A1, A2 and A3, for AVIVO massage bathtubs.</p>
-            <a class="btn" href="#compare">Compare packages</a> <a class="btn ghost" href="products.php?cat=bathtubs">See bathtubs</a>
+            <a class="btn" href="#compare">Compare packages</a> <a class="btn ghost" href="{{ route('products') }}?cat=bathtubs">See bathtubs</a>
         </div>
-        <img src="images/banners/hydro.webp" alt="Relaxing in water">
+        <img src="{{ asset('images/banners/hydro.webp') }}" alt="Relaxing in water">
     </div>
 </section>
 <section class="block soft" id="compare">
@@ -49,11 +50,11 @@
     </div>
 </section>
 </main>
-<?php include 'footer.php'; ?>
-<script src="js/config.js"></script>
-<script src="js/products-data.js"></script>
-<script src="js/prices.js"></script>
-<script src="js/app.js"></script>
+@include('partials.footer')
+<script src="{{ asset('js/config.js') }}"></script>
+<script src="{{ asset('js/products-data.js') }}"></script>
+<script src="{{ asset('js/prices.js') }}"></script>
+<script src="{{ asset('js/app.js') }}"></script>
 <script>
 (function () {
     /* read from js/config.js, so this table always matches the product pages */

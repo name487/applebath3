@@ -3,24 +3,25 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>For Professionals | AVIVO</title>
     <meta name="description"
         content="AVIVO for architects, hotels and builders: trade accounts, project enquiries and size drawings.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="story-hero">
-            <img src="images/story/pro-eviva.jpg" alt="">
+            <img src="{{ asset('images/story/pro-eviva.jpg') }}" alt="">
             <div class="wrap">
-                <div class="crumbs"><a href="index.php">Home</a> / Professionals</div>
+                <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Professionals</div>
                 <h1>For architects,<br>hotels and builders</h1>
                 <p>Trade prices, size drawings, and one person who answers your calls from first drawing to last
                     installation.</p>
@@ -109,16 +110,16 @@
                 </div>
                 <div class="pro-projects">
                     <figure>
-                        <img src="images/story/pro-omega.jpg" alt="Reference photo for Resort, Lonavala" loading="lazy">
+                        <img src="{{ asset('images/story/pro-omega.jpg') }}" alt="Reference photo for Resort, Lonavala" loading="lazy">
                         <figcaption><b>Resort, Lonavala</b>22 suites · Alex II with A2</figcaption>
                     </figure>
                     <figure>
-                        <img src="images/story/pro-relax.jpg" alt="Reference photo for Health club, Pune"
+                        <img src="{{ asset('images/story/pro-relax.jpg') }}" alt="Reference photo for Health club, Pune"
                             loading="lazy">
                         <figcaption><b>Health club, Pune</b>Steam rooms and 4 whirlpools</figcaption>
                     </figure>
                     <figure>
-                        <img src="images/story/pro-home-revent.jpg" alt="Reference photo for Villas, Alibaug"
+                        <img src="{{ asset('images/story/pro-home-revent.jpg') }}" alt="Reference photo for Villas, Alibaug"
                             loading="lazy">
                         <figcaption><b>Villas, Alibaug</b>6 villas · Revent and Ziva</figcaption>
                     </figure>
@@ -127,11 +128,11 @@
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
     <script>
     /* plan outline drawn from the catalogue size; the download is the catalogue size drawing */
     document.getElementById('drawings').innerHTML = PRODUCTS.filter(function(p) {

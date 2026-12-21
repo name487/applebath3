@@ -1,40 +1,29 @@
-<?php
-/* holidays: Sundays are always skipped */
-$closed = ['2026-12-25', '2027-01-26'];
-$day = new DateTime('+6 days', new DateTimeZone('Asia/Kolkata'));
-$days = [];
-while (count($days) < 6) {
-    $day->modify('+1 day');
-    if ($day->format('w') !== '0' && !in_array($day->format('Y-m-d'), $closed, true)) {
-        $days[] = clone $day;
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Checkout | AVIVO</title>
     <meta name="description" content="Enter your details to place an order request.">
-    <link rel="icon" href="images/brand/avivo-icon.png">
+    <link rel="icon" href="{{ asset('images/brand/avivo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    @include('partials.header')
     <main>
         <div class="banner shop-banner">
             <div class="wrap">
-                <nav class="steps" aria-label="Order progress"><a href="cart.php" class="done"><i>1</i>Shopping
+                <nav class="steps" aria-label="Order progress"><a href="{{ route('cart') }}" class="done"><i>1</i>Shopping
                         Cart</a><em>→</em><span class="on"><i>2</i>Checkout</span><em>→</em><span class=""><i>3</i>Order
                         Complete</span></nav>
-                <div class="crumbs"><a href="index.php">Home</a> / Checkout</div>
+                <div class="crumbs"><a href="{{ route('home') }}">Home</a> / Checkout</div>
             </div>
         </div>
         <section class="block">
@@ -134,7 +123,7 @@ while (count($days) < 6) {
                             <div class="ready-buttons">
                                 <label class="btn ghost">Upload bathroom photos<input type="file" id="photos"
                                         accept="image/*" multiple></label>
-                                <a class="btn ghost" href="plumbing-guide.php" target="_blank">Plumbing guide</a>
+                                <a class="btn ghost" href="{{ route('plumbing-guide') }}" target="_blank">Plumbing guide</a>
                             </div>
                             <div id="thumbs" class="thumbs"></div>
                             <p class="note" id="photo-note" role="status"></p>
@@ -143,11 +132,11 @@ while (count($days) < 6) {
                         <fieldset class="slots">
                             <legend>Pick an installation day</legend>
                             <div class="days">
-                                <?php foreach ($days as $d): ?>
+                                @foreach ($installationDays as $day)
                                 <label><input type="radio" name="day"
-                                        value="<?= $d->format('D, j M Y') ?>"><span><?= $d->format('D') ?>
-                                        <b><?= $d->format('j') ?></b><?= $d->format('M') ?></span></label>
-                                <?php endforeach; ?>
+                                        value="{{ $day->format('D, j M Y') }}"><span>{{ $day->format('D') }}
+                                        <b>{{ $day->format('j') }}</b>{{ $day->format('M') }}</span></label>
+                                @endforeach
                             </div>
                             <div class="times">
                                 <label><input type="radio" name="slot" value="Morning, 9 to 1" checked><span>Morning, 9
@@ -167,8 +156,8 @@ while (count($days) < 6) {
                                 delivery
                                 charges and payment terms.</p>
                         </div><label class="check"><input type="checkbox" required> <span>I have read and agree to the
-                                <a href="terms-and-conditions.php" target="_blank">terms and conditions</a> and <a
-                                    href="privacy-policy.php" target="_blank">privacy policy</a>
+                                <a href="{{ route('terms-and-conditions') }}" target="_blank">terms and conditions</a> and <a
+                                    href="{{ route('privacy-policy') }}" target="_blank">privacy policy</a>
                                 <b>*</b></span></label><button class="gold wide" type="submit">Place Order
                             Request</button>
                     </aside>
@@ -176,12 +165,12 @@ while (count($days) < 6) {
             </div>
         </section>
     </main>
-    <?php include 'footer.php'; ?>
-    <script src="js/config.js"></script>
-    <script src="js/products-data.js"></script>
-    <script src="js/prices.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/shop.js"></script>
+    @include('partials.footer')
+    <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/products-data.js') }}"></script>
+    <script src="{{ asset('js/prices.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/shop.js') }}"></script>
     <script>
     var form = document.getElementById('form'),
         esc = APP.esc,
@@ -202,7 +191,7 @@ while (count($days) < 6) {
                     APP.money(APP.price(p, i.sel) * i.qty) + '</strong></li>';
             }).join('') + '</ul><dl><dt>Total quantity</dt><dd>' + SHOP.quantity(c) +
             '</dd>' + SHOP.billRows(SHOP.bill(APP.total(c), SHOP.coupon())) +
-            '</dl><p><a href="cart.php">Edit cart</a></p>';
+            '</dl><p><a href="{{ route('cart') }}">Edit cart</a></p>';
         return true;
     }
     if (render()) {
@@ -226,7 +215,7 @@ while (count($days) < 6) {
                 thumbs.appendChild(img);
             });
             document.getElementById('photo-note').textContent = files.length ?
-                'Photos are not uploaded by this form. Attach them to the WhatsApp message or email when you send your order.' :
+                'Photos are not uploaded by this form. After you place your order, send them to us from the next page.' :
                 '';
         };
         form.onsubmit = function(e) {
@@ -265,15 +254,47 @@ while (count($days) < 6) {
                 })
             };
             order.bill = SHOP.bill(APP.total(items), SHOP.coupon());
+            var button = form.querySelector('[type="submit"]');
+            button.disabled = true;
+            button.textContent = 'Placing order...';
+            APP.post('orders', {
+                details: details,
+                items: order.items,
+                bill: order.bill
+            }, function(status, body) {
+                button.disabled = false;
+                button.textContent = 'Place Order Request';
+                if (status === 422) {
+                    alert(APP.firstError(body) || 'Please check your details and try again.');
+                    return;
+                }
+                if (status === 429) {
+                    alert('Too many orders were placed from this device. Please wait a minute and try again.');
+                    return;
+                }
+                /* saved on the server: it has been emailed to us. Otherwise the customer sends it from the next page. */
+                if (status === 201 && body && body.reference) {
+                    order.ref = body.reference;
+                    order.sent = 'website';
+                }
+                finish(order, details);
+            });
+        };
+
+        function finish(order, details) {
             if (!SHOP.save('lastOrder', order)) {
-                alert('Your browser is blocking storage. Please email your order to ' + SITE.email + '.');
-                return;
+                if (order.sent) {
+                    alert('Your order ' + order.ref + ' has been received. Our team will contact you with a quotation.');
+                } else {
+                    alert('Your browser is blocking storage. Please email your order to ' + SITE.email + '.');
+                    return;
+                }
             }
             SHOP.save(KEY, details);
             APP.write('enquiry', []);
             SHOP.save('coupon', '');
-            location.href = 'thank-you.php';
-        };
+            location.href = 'thank-you';
+        }
         window.addEventListener('storage', render);
         window.addEventListener('pageshow', function(e) {
             if (e.persisted) render();
