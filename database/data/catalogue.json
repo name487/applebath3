@@ -1,0 +1,1676 @@
+{
+  "site": {
+    "brand": "AVIVO",
+    "company": "Apple Thermo Sanitation Pvt Ltd",
+    "email": "info@applebath.com",
+    "phone": "",
+    "whatsapp": "",
+    "salesOffice": "Jamuna Vihar, Ground Floor, C.D. Barfiwala Road, Juhu Lane, Andheri (W), Mumbai - 400 058",
+    "regdOffice": "Shop No. 6-7, Green Court, C.D. Barfiwala Road, Juhu Lane, Andheri (W), Mumbai - 400 058",
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "youtube": ""
+    }
+  },
+  "shop": {
+    "gst_rate": 18,
+    "gst_included": false
+  },
+  "coupons": [
+    {
+      "code": "WELCOME5",
+      "type": "percent",
+      "amount": 5,
+      "min_subtotal": 0
+    },
+    {
+      "code": "AVIVO1000",
+      "type": "flat",
+      "amount": 1000,
+      "min_subtotal": 25000
+    }
+  ],
+  "shapes": {
+    "built-in": "Built-in",
+    "corner": "Corner",
+    "round": "Round",
+    "free-standing": "Free Standing"
+  },
+  "categories": [
+    {
+      "slug": "bathtubs",
+      "name": "Bathtubs",
+      "image": "images/avivo/alex-iii.webp",
+      "position": 0
+    },
+    {
+      "slug": "shower-trays",
+      "name": "Shower Trays",
+      "image": "images/categories/shower-tray.jpg",
+      "position": 1
+    },
+    {
+      "slug": "shower-enclosures",
+      "name": "Shower Enclosures / Cabins",
+      "image": "images/categories/shower-enclosure.jpg",
+      "position": 2
+    },
+    {
+      "slug": "steam-generators",
+      "name": "Steam Bath Generator",
+      "image": "images/avivo/steam-generator.webp",
+      "position": 3
+    },
+    {
+      "slug": "steam-rooms",
+      "name": "Steam Rooms / Cabins",
+      "image": "images/categories/steam-room.jpg",
+      "position": 4
+    },
+    {
+      "slug": "sauna-rooms",
+      "name": "Sauna Rooms",
+      "image": "images/categories/sauna-room.jpg",
+      "position": 5
+    }
+  ],
+  "subcategories": [
+    {
+      "category": "bathtubs",
+      "slug": "drop-in",
+      "name": "Drop-in Acrylic Bathtubs",
+      "image": null,
+      "match_shapes": [
+        "round"
+      ],
+      "match_series": [],
+      "products": [],
+      "position": 0
+    },
+    {
+      "category": "bathtubs",
+      "slug": "alcove",
+      "name": "Built-in (Alcove) Bathtubs",
+      "image": null,
+      "match_shapes": [
+        "built-in",
+        "corner"
+      ],
+      "match_series": [],
+      "products": [],
+      "position": 1
+    },
+    {
+      "category": "bathtubs",
+      "slug": "massage",
+      "name": "Massage / Jacuzzi Bathtubs (A Series)",
+      "image": null,
+      "match_shapes": [],
+      "match_series": [
+        "a-series",
+        "a-series-round"
+      ],
+      "products": [],
+      "position": 2
+    },
+    {
+      "category": "bathtubs",
+      "slug": "apron",
+      "name": "Free Standing Apron Bathtubs",
+      "image": null,
+      "match_shapes": [],
+      "match_series": [],
+      "products": [
+        "ziva",
+        "revita",
+        "oslo",
+        "lavida",
+        "figo",
+        "libero",
+        "eviva"
+      ],
+      "position": 3
+    },
+    {
+      "category": "bathtubs",
+      "slug": "clawfoot",
+      "name": "Free Standing Clawfoot Bathtubs",
+      "image": null,
+      "match_shapes": [],
+      "match_series": [],
+      "products": [
+        "opal",
+        "bellona",
+        "revent"
+      ],
+      "position": 4
+    },
+    {
+      "category": "bathtubs",
+      "slug": "full-loaded",
+      "name": "Full-loaded Jacuzzi Bathtubs",
+      "image": "images/categories/full-loaded.jpg",
+      "match_shapes": [],
+      "match_series": [],
+      "products": [],
+      "position": 5
+    },
+    {
+      "category": "bathtubs",
+      "slug": "spa",
+      "name": "Spa / Outdoor Spa Bathtubs",
+      "image": "images/categories/spa.jpg",
+      "match_shapes": [],
+      "match_series": [],
+      "products": [],
+      "position": 6
+    },
+    {
+      "category": "bathtubs",
+      "slug": "metal",
+      "name": "Metal / Copper / SS Bathtubs",
+      "image": null,
+      "match_shapes": [],
+      "match_series": [],
+      "products": [],
+      "position": 7
+    },
+    {
+      "category": "bathtubs",
+      "slug": "walk-in",
+      "name": "Walk-in Bathtubs",
+      "image": "images/categories/walk-in-tub.jpg",
+      "match_shapes": [],
+      "match_series": [],
+      "products": [],
+      "position": 8
+    },
+    {
+      "category": "bathtubs",
+      "slug": "accessories",
+      "name": "Bathtub Accessories",
+      "image": "images/categories/accessories.jpg",
+      "match_shapes": [],
+      "match_series": [],
+      "products": [],
+      "position": 9
+    }
+  ],
+  "products": [
+    {
+      "slug": "rio",
+      "name": "Rio",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1380 x 770 x 385",
+          "ft": "4.5' x 2.5'",
+          "label": "Rio-I"
+        },
+        {
+          "mm": "1515 x 770 x 410",
+          "ft": "5' x 2.5'",
+          "label": "Rio-II"
+        }
+      ],
+      "images": [
+        "images/avivo/rio.webp",
+        "images/avivo/rio-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Rio acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {
+        "Model code": "A0001 / A0002"
+      },
+      "tags": [],
+      "prices": [
+        17100,
+        117000,
+        144000,
+        194400,
+        223800
+      ],
+      "position": 0
+    },
+    {
+      "slug": "cello",
+      "name": "Cello",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1860 x 910 x 430",
+          "ft": "6' x 3'"
+        }
+      ],
+      "images": [
+        "images/avivo/cello.webp",
+        "images/avivo/cello-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Cello acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {
+        "Model code": "A0010"
+      },
+      "tags": [],
+      "prices": [
+        25100,
+        122200,
+        150800,
+        203000,
+        222800
+      ],
+      "position": 1
+    },
+    {
+      "slug": "astra",
+      "name": "Astra",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1675 x 770 x 415",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/astra.webp",
+        "images/avivo/astra-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Astra acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        17100,
+        117000,
+        144000,
+        194400,
+        208000
+      ],
+      "position": 2
+    },
+    {
+      "slug": "kana",
+      "name": "Kana",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1830 x 760 x 417",
+          "ft": "6' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/kana.webp",
+        "images/avivo/kana-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Kana acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        18900,
+        123300,
+        148500,
+        198000,
+        222400
+      ],
+      "position": 3
+    },
+    {
+      "slug": "polo",
+      "name": "Polo",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1680 x 910 x 360",
+          "ft": "5.5' x 3'"
+        }
+      ],
+      "images": [
+        "images/avivo/polo.webp",
+        "images/avivo/polo-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Polo acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        26100,
+        144000,
+        171000,
+        221400,
+        244800
+      ],
+      "position": 4
+    },
+    {
+      "slug": "aura",
+      "name": "Aura",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1800 x 900 x 425",
+          "ft": "6' x 3'"
+        }
+      ],
+      "images": [
+        "images/avivo/aura.webp",
+        "images/avivo/aura-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Aura acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        26100,
+        144000,
+        171000,
+        221400,
+        249300
+      ],
+      "position": 5
+    },
+    {
+      "slug": "relax",
+      "name": "Relax",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1840 x 1220 x 420",
+          "ft": "6' x 4'"
+        }
+      ],
+      "images": [
+        "images/avivo/relax.webp",
+        "images/avivo/relax-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Relax acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        45000,
+        162000,
+        191600,
+        242000,
+        260000
+      ],
+      "position": 6
+    },
+    {
+      "slug": "alex-i",
+      "name": "Alex I",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1830 x 1065 x 560",
+          "ft": "6' x 3.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/alex-i.webp",
+        "images/avivo/alex-i-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Alex I acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        48500,
+        162000,
+        187200,
+        242100,
+        257700
+      ],
+      "position": 7
+    },
+    {
+      "slug": "alex-ii",
+      "name": "Alex II",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1820 x 1215 x 560",
+          "ft": "6' x 4'"
+        }
+      ],
+      "images": [
+        "images/avivo/alex-ii.webp",
+        "images/avivo/alex-ii-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Alex II acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        48500,
+        162000,
+        187200,
+        242100,
+        271400
+      ],
+      "position": 8
+    },
+    {
+      "slug": "alex-iii",
+      "name": "Alex III",
+      "category": "bathtubs",
+      "shape": "built-in",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1860 x 1525 x 560",
+          "ft": "6' x 5'"
+        }
+      ],
+      "images": [
+        "images/avivo/alex-iii.webp",
+        "images/avivo/alex-iii-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Alex III acrylic bathtub by Avivo, reinforced with fibre layers and shaped for comfortable bathing. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        55000,
+        171000,
+        196300,
+        252000,
+        280200
+      ],
+      "position": 9
+    },
+    {
+      "slug": "cona",
+      "name": "Cona",
+      "category": "bathtubs",
+      "shape": "corner",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1220 x 1220 x 425",
+          "ft": "4' x 4'"
+        }
+      ],
+      "images": [
+        "images/avivo/cona.webp",
+        "images/avivo/cona-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Cona corner bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        34200,
+        144000,
+        171000,
+        221400,
+        243200
+      ],
+      "position": 10
+    },
+    {
+      "slug": "corona",
+      "name": "Corona",
+      "category": "bathtubs",
+      "shape": "corner",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1365 x 1365 x 440",
+          "ft": "4.5' x 4.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/corona.webp",
+        "images/avivo/corona-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Corona corner bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        40500,
+        154000,
+        180000,
+        232200,
+        260400
+      ],
+      "position": 11
+    },
+    {
+      "slug": "dyna",
+      "name": "Dyna",
+      "category": "bathtubs",
+      "shape": "corner",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1425 x 1425 x 406",
+          "ft": "4.7' x 4.7'"
+        }
+      ],
+      "images": [
+        "images/avivo/dyna.webp",
+        "images/avivo/dyna-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Dyna corner bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        42300,
+        154000,
+        180000,
+        232200,
+        258500
+      ],
+      "position": 12
+    },
+    {
+      "slug": "cirino",
+      "name": "Cirino",
+      "category": "bathtubs",
+      "shape": "corner",
+      "series": [
+        "a-series"
+      ],
+      "sizes": [
+        {
+          "mm": "1525 x 1525 x 415",
+          "ft": "5' x 5'"
+        }
+      ],
+      "images": [
+        "images/avivo/cirino.webp",
+        "images/avivo/cirino-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Cirino corner bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        50400,
+        162000,
+        190000,
+        244000,
+        268900
+      ],
+      "position": 13
+    },
+    {
+      "slug": "cosmo",
+      "name": "Cosmo",
+      "category": "bathtubs",
+      "shape": "round",
+      "series": [
+        "a-series-round"
+      ],
+      "sizes": [
+        {
+          "mm": "1520 x 1520 x 375",
+          "ft": "5' Dia"
+        }
+      ],
+      "images": [
+        "images/avivo/cosmo.webp",
+        "images/avivo/cosmo-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Cosmo round bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        45000,
+        162000,
+        187200,
+        242000,
+        265600
+      ],
+      "position": 14
+    },
+    {
+      "slug": "omega",
+      "name": "Omega",
+      "category": "bathtubs",
+      "shape": "round",
+      "series": [
+        "a-series-round"
+      ],
+      "sizes": [
+        {
+          "mm": "1860 x 1860 x 425",
+          "ft": "6' Dia"
+        }
+      ],
+      "images": [
+        "images/avivo/omega.webp",
+        "images/avivo/omega-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Omega round bathtub by Avivo in high gloss acrylic. Choose an A Series hydromassage package.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        54000,
+        171000,
+        196200,
+        252000,
+        271500
+      ],
+      "position": 15
+    },
+    {
+      "slug": "opal",
+      "name": "Opal",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1575 x 750 x 665-775",
+          "ft": "5.25' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/opal.webp",
+        "images/avivo/opal-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Opal free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000
+      ],
+      "position": 16
+    },
+    {
+      "slug": "bellona",
+      "name": "Bellona",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/bellona.webp",
+        "images/avivo/bellona-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Bellona free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000
+      ],
+      "position": 17
+    },
+    {
+      "slug": "ziva",
+      "name": "Ziva",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.6' x 2.6'"
+        }
+      ],
+      "images": [
+        "images/avivo/ziva.webp",
+        "images/avivo/ziva-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Ziva free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        117000
+      ],
+      "position": 18
+    },
+    {
+      "slug": "revent",
+      "name": "Revent",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 650-750",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/revent.webp",
+        "images/avivo/revent-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Revent free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000
+      ],
+      "position": 19
+    },
+    {
+      "slug": "revita",
+      "name": "Revita",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/revita.webp",
+        "images/avivo/revita-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Revita free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000
+      ],
+      "position": 20
+    },
+    {
+      "slug": "oslo",
+      "name": "Oslo",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [
+        "oslo"
+      ],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/oslo.webp",
+        "images/avivo/oslo-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Oslo free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000,
+        135000
+      ],
+      "position": 21
+    },
+    {
+      "slug": "lavida",
+      "name": "Lavida",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.6' x 2.6'"
+        }
+      ],
+      "images": [
+        "images/avivo/lavida.webp",
+        "images/avivo/lavida-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Lavida free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        117000
+      ],
+      "position": 22
+    },
+    {
+      "slug": "figo",
+      "name": "Figo",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/figo.webp",
+        "images/avivo/figo-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Figo free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000
+      ],
+      "position": 23
+    },
+    {
+      "slug": "libero",
+      "name": "Libero",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1800 x 900 x 580",
+          "ft": "6' x 3'",
+          "label": "Libero I"
+        },
+        {
+          "mm": "1675 x 750 x 580",
+          "ft": "5.5' x 2.5'",
+          "label": "Libero II"
+        }
+      ],
+      "images": [
+        "images/avivo/libero.webp",
+        "images/avivo/libero-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Libero free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        108000,
+        118000
+      ],
+      "position": 24
+    },
+    {
+      "slug": "eviva",
+      "name": "Eviva",
+      "category": "bathtubs",
+      "shape": "free-standing",
+      "series": [],
+      "sizes": [
+        {
+          "mm": "1675 x 775 x 580",
+          "ft": "5.5' x 2.5'"
+        }
+      ],
+      "images": [
+        "images/avivo/eviva.webp",
+        "images/avivo/eviva-size.webp"
+      ],
+      "drawing_count": 1,
+      "description": "Eviva free standing bathtub by Avivo: double shell moulded, 100% virgin acrylic, scratch resistant and easy to install.",
+      "specs": {},
+      "tags": [],
+      "prices": [
+        117000
+      ],
+      "position": 25
+    },
+    {
+      "slug": "steam-generator",
+      "name": "Avivo Steam Generator",
+      "category": "steam-generators",
+      "shape": "steam-generators",
+      "series": [
+        "steam-gen"
+      ],
+      "sizes": [],
+      "images": [
+        "images/avivo/steam-generator.webp",
+        "images/avivo/steam-generator-1.webp",
+        "images/avivo/steam-generator-2.webp",
+        "images/avivo/steam-generator-3.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Steam generator for homes, beauty and massage parlours, spas, salons, hotels, resorts and health clubs, with automatic drain.",
+      "specs": {
+        "Body": "M.S. body (stainless steel on request)",
+        "Inner tank": "304 stainless steel",
+        "Control panel": "LCD with time and temperature setting",
+        "Drain": "Auto drain valve",
+        "Safety": "3 way safety, overheat protection, earth leakage protection",
+        "Steam head": "Aroma dispenser"
+      },
+      "tags": [],
+      "prices": [
+        55000,
+        58000,
+        70000,
+        82000,
+        99000,
+        108000
+      ],
+      "position": 26
+    },
+    {
+      "slug": "copper-slipper-plinth",
+      "name": "Hammered Copper Slipper on Plinth",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-slipper-plinth.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Hammered Copper Slipper on Plinth: a freestanding slipper bathtub in copper with a hammered finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Slipper",
+        "Base": "Plinth base",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        177500
+      ],
+      "position": 27
+    },
+    {
+      "slug": "copper-clawfoot-slipper",
+      "name": "Copper Clawfoot Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-clawfoot-slipper.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Clawfoot Slipper: a freestanding slipper bathtub in copper with a hammered finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        133500
+      ],
+      "position": 28
+    },
+    {
+      "slug": "copper-double-slipper-rings",
+      "name": "Copper Double Slipper with Rings",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-double-slipper-rings.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Double Slipper with Rings: a freestanding double slipper bathtub in copper with a hammered, ring handles finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Double slipper",
+        "Base": "Plinth base",
+        "Finish": "Hammered, ring handles"
+      },
+      "tags": [],
+      "prices": [
+        196000
+      ],
+      "position": 29
+    },
+    {
+      "slug": "copper-pedestal-roll-top",
+      "name": "Copper Pedestal Roll-top",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-pedestal-roll-top.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Pedestal Roll-top: a freestanding roll-top bathtub in copper with a smooth antique finish and pedestal base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Roll-top",
+        "Base": "Pedestal base",
+        "Finish": "Smooth antique"
+      },
+      "tags": [],
+      "prices": [
+        261500
+      ],
+      "position": 30
+    },
+    {
+      "slug": "copper-roll-top-base",
+      "name": "Copper Roll-top on Base",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-roll-top-base.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Roll-top on Base: a freestanding roll-top bathtub in copper with a hammered finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Roll-top",
+        "Base": "Plinth base",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        107000
+      ],
+      "position": 31
+    },
+    {
+      "slug": "brass-clawfoot-slipper",
+      "name": "Brass Clawfoot Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/brass-clawfoot-slipper.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Brass Clawfoot Slipper: a freestanding slipper bathtub in brass with a polished finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Brass",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Polished"
+      },
+      "tags": [],
+      "prices": [
+        113500
+      ],
+      "position": 32
+    },
+    {
+      "slug": "copper-clawfoot-nickel-interior",
+      "name": "Copper Clawfoot Slipper, Nickel Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-clawfoot-nickel-interior.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Clawfoot Slipper, Nickel Interior: a freestanding slipper bathtub in copper with nickel interior with a hammered finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with nickel interior",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        305000
+      ],
+      "position": 33
+    },
+    {
+      "slug": "black-clawfoot-copper-interior",
+      "name": "Black Clawfoot Slipper, Copper Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/black-clawfoot-copper-interior.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Black Clawfoot Slipper, Copper Interior: a freestanding slipper bathtub in copper with black exterior with a black exterior, copper interior finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with black exterior",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Black exterior, copper interior"
+      },
+      "tags": [],
+      "prices": [
+        232000
+      ],
+      "position": 34
+    },
+    {
+      "slug": "black-hammered-clawfoot",
+      "name": "Black Hammered Clawfoot Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/black-hammered-clawfoot.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Black Hammered Clawfoot Slipper: a freestanding slipper bathtub in copper with black exterior with a black hammered exterior, copper interior finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with black exterior",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Black hammered exterior, copper interior"
+      },
+      "tags": [],
+      "prices": [
+        119000
+      ],
+      "position": 35
+    },
+    {
+      "slug": "copper-soaking-tub",
+      "name": "Copper Soaking Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-soaking-tub.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Soaking Tub: a freestanding soaking tub bathtub in copper with a smooth finish and plinth ring. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Soaking tub",
+        "Base": "Plinth ring",
+        "Finish": "Smooth"
+      },
+      "tags": [],
+      "prices": [
+        188500
+      ],
+      "position": 36
+    },
+    {
+      "slug": "verdigris-soaking-tub",
+      "name": "Verdigris Copper Soaking Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/verdigris-soaking-tub.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Verdigris Copper Soaking Tub: a freestanding soaking tub bathtub in copper with a green verdigris patina finish and plinth ring. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Soaking tub",
+        "Base": "Plinth ring",
+        "Finish": "Green verdigris patina"
+      },
+      "tags": [],
+      "prices": [
+        244000
+      ],
+      "position": 37
+    },
+    {
+      "slug": "copper-round-soaking-tub",
+      "name": "Round Copper Soaking Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-round-soaking-tub.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Round Copper Soaking Tub: a freestanding round soaking tub bathtub in copper with a hammered finish and flat base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Round soaking tub",
+        "Base": "Flat base",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        109500
+      ],
+      "position": 38
+    },
+    {
+      "slug": "verdigris-clawfoot-slipper",
+      "name": "Verdigris Copper Clawfoot Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/verdigris-clawfoot-slipper.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Verdigris Copper Clawfoot Slipper: a freestanding slipper bathtub in copper with a green verdigris patina finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Green verdigris patina"
+      },
+      "tags": [],
+      "prices": [
+        224500
+      ],
+      "position": 39
+    },
+    {
+      "slug": "antique-copper-double-ended",
+      "name": "Antique Copper Double Ended Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/antique-copper-double-ended.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Antique Copper Double Ended Tub: a freestanding double ended bathtub in copper with a antique finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Double ended",
+        "Base": "Plinth base",
+        "Finish": "Antique"
+      },
+      "tags": [],
+      "prices": [
+        149500
+      ],
+      "position": 40
+    },
+    {
+      "slug": "copper-mosaic-double-slipper",
+      "name": "Copper Mosaic Double Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-mosaic-double-slipper.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Mosaic Double Slipper: a freestanding double slipper bathtub in copper with a mosaic panel finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Double slipper",
+        "Base": "Plinth base",
+        "Finish": "Mosaic panel"
+      },
+      "tags": [],
+      "prices": [
+        104500
+      ],
+      "position": 41
+    },
+    {
+      "slug": "copper-boat-white-interior",
+      "name": "Hammered Copper Boat Tub, White Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-boat-white-interior.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Hammered Copper Boat Tub, White Interior: a freestanding boat bathtub in copper with white interior with a hammered finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with white interior",
+        "Style": "Boat",
+        "Base": "Plinth base",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        117000
+      ],
+      "position": 42
+    },
+    {
+      "slug": "black-boat-copper-rim",
+      "name": "Black Boat Tub with Copper Rim",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/black-boat-copper-rim.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Black Boat Tub with Copper Rim: a freestanding boat bathtub in copper with black exterior with a black exterior, copper rim finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with black exterior",
+        "Style": "Boat",
+        "Base": "Plinth base",
+        "Finish": "Black exterior, copper rim"
+      },
+      "tags": [],
+      "prices": [
+        206000
+      ],
+      "position": 43
+    },
+    {
+      "slug": "copper-double-slipper-nickel",
+      "name": "Copper Double Slipper, Nickel Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-double-slipper-nickel.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Copper Double Slipper, Nickel Interior: a freestanding double slipper bathtub in copper with nickel interior with a hammered, ring handles finish and banded plinth. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with nickel interior",
+        "Style": "Double slipper",
+        "Base": "Banded plinth",
+        "Finish": "Hammered, ring handles"
+      },
+      "tags": [],
+      "prices": [
+        202000
+      ],
+      "position": 44
+    },
+    {
+      "slug": "aged-copper-boat-white-interior",
+      "name": "Aged Copper Boat Tub, White Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/aged-copper-boat-white-interior.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Aged Copper Boat Tub, White Interior: a freestanding boat bathtub in copper with white interior with a aged finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with white interior",
+        "Style": "Boat",
+        "Base": "Plinth base",
+        "Finish": "Aged"
+      },
+      "tags": [],
+      "prices": [
+        112500
+      ],
+      "position": 45
+    },
+    {
+      "slug": "polished-copper-boat-nickel-rim",
+      "name": "Polished Copper Boat Tub, Nickel Rim",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/polished-copper-boat-nickel-rim.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Polished Copper Boat Tub, Nickel Rim: a freestanding boat bathtub in copper with nickel rim with a polished finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with nickel rim",
+        "Style": "Boat",
+        "Base": "Plinth base",
+        "Finish": "Polished"
+      },
+      "tags": [],
+      "prices": [
+        156500
+      ],
+      "position": 46
+    },
+    {
+      "slug": "copper-oval",
+      "name": "Hammered Copper Oval Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/copper-oval.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Hammered Copper Oval Tub: a freestanding oval freestanding bathtub in copper with a hammered finish and flat base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Oval freestanding",
+        "Base": "Flat base",
+        "Finish": "Hammered"
+      },
+      "tags": [],
+      "prices": [
+        118000
+      ],
+      "position": 47
+    },
+    {
+      "slug": "green-clawfoot-nickel-interior",
+      "name": "Green Clawfoot Slipper, Nickel Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/green-clawfoot-nickel-interior.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Green Clawfoot Slipper, Nickel Interior: a freestanding slipper bathtub in copper with nickel interior with a green patina finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with nickel interior",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Green patina"
+      },
+      "tags": [],
+      "prices": [
+        236000
+      ],
+      "position": 48
+    },
+    {
+      "slug": "polished-copper-boat",
+      "name": "Polished Copper Boat Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/polished-copper-boat.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Polished Copper Boat Tub: a freestanding boat bathtub in copper with a polished finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Boat",
+        "Base": "Plinth base",
+        "Finish": "Polished"
+      },
+      "tags": [],
+      "prices": [
+        203500
+      ],
+      "position": 49
+    },
+    {
+      "slug": "polished-copper-roll-top-white",
+      "name": "Polished Copper Roll-top, White Interior",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/polished-copper-roll-top-white.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Polished Copper Roll-top, White Interior: a freestanding roll-top bathtub in copper with white interior with a polished finish and plinth base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper with white interior",
+        "Style": "Roll-top",
+        "Base": "Plinth base",
+        "Finish": "Polished"
+      },
+      "tags": [],
+      "prices": [
+        110000
+      ],
+      "position": 50
+    },
+    {
+      "slug": "antique-copper-boat",
+      "name": "Antique Copper Boat Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/antique-copper-boat.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Antique Copper Boat Tub: a freestanding boat bathtub in copper with a antique finish and banded plinth. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Boat",
+        "Base": "Banded plinth",
+        "Finish": "Antique"
+      },
+      "tags": [],
+      "prices": [
+        306500
+      ],
+      "position": 51
+    },
+    {
+      "slug": "antique-copper-clawfoot",
+      "name": "Antique Copper Clawfoot Slipper",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/antique-copper-clawfoot.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Antique Copper Clawfoot Slipper: a freestanding slipper bathtub in copper with a antique finish and ball and claw feet. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Slipper",
+        "Base": "Ball and claw feet",
+        "Finish": "Antique"
+      },
+      "tags": [],
+      "prices": [
+        239500
+      ],
+      "position": 52
+    },
+    {
+      "slug": "dark-copper-oval",
+      "name": "Dark Copper Oval Tub",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/dark-copper-oval.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Dark Copper Oval Tub: a freestanding oval freestanding bathtub in copper with a dark hammered finish and flat base. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Oval freestanding",
+        "Base": "Flat base",
+        "Finish": "Dark hammered"
+      },
+      "tags": [],
+      "prices": [
+        126500
+      ],
+      "position": 53
+    },
+    {
+      "slug": "antique-copper-studded-slipper",
+      "name": "Antique Copper Slipper with Studs",
+      "category": "bathtubs",
+      "shape": "metal",
+      "series": [],
+      "sizes": [],
+      "images": [
+        "images/copper/antique-copper-studded-slipper.webp"
+      ],
+      "drawing_count": 0,
+      "description": "Antique Copper Slipper with Studs: a freestanding slipper bathtub in copper with a antique finish and studded banded plinth. Sizes and fittings on request: tell us your requirement.",
+      "specs": {
+        "Material": "Copper",
+        "Style": "Slipper",
+        "Base": "Studded banded plinth",
+        "Finish": "Antique"
+      },
+      "tags": [],
+      "prices": [
+        152000
+      ],
+      "position": 54
+    }
+  ]
+}

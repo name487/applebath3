@@ -1,16 +1,13 @@
 <?php
 
+use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
-
 Route::view('/', 'pages.home')->name('home');
-
-
 
 Route::view('/products', 'pages.products')->name('products');
 Route::view('/product', 'pages.product')->name('product');
@@ -56,6 +53,18 @@ Route::view('/contact', 'pages.contact')->name('contact');
 
 Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-and-conditions');
+
+/*
+|--------------------------------------------------------------------------
+| Catalogue data
+|--------------------------------------------------------------------------
+|
+| Products, prices, categories, coupons and site details for the pages'
+| JavaScript, generated from the database.
+|
+*/
+
+Route::get('/catalogue-script', [CatalogueController::class, 'script'])->name('catalogue.script');
 
 /*
 |--------------------------------------------------------------------------
@@ -115,3 +124,5 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
 
     return redirect($query ? "{$target}?{$query}" : $target, 301);
 })->whereIn('page', array_keys($oldAddresses))->name('legacy');
+
+require __DIR__.'/admin.php';

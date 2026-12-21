@@ -1,0 +1,56 @@
+<?php
+
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SubcategoryController;
+use App\Http\Controllers\Admin\UserController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Admin panel
+|--------------------------------------------------------------------------
+|
+| Staff sign in at /admin/login. Accounts are created with php artisan admin:create
+| or under Staff in the panel; there is no public sign-up.
+|
+*/
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('login', [LoginController::class, 'create'])->name('login');
+        Route::post('login', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+
+        Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('orders/export', [OrderController::class, 'export'])->name('orders.export');
+        Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
+
+        Route::get('enquiries/export', [EnquiryController::class, 'export'])->name('enquiries.export');
+        Route::resource('enquiries', EnquiryController::class)->only(['index', 'show', 'update']);
+
+        Route::resource('products', ProductController::class)->except(['show']);
+        Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::resource('subcategories', SubcategoryController::class)->except(['index', 'show']);
+        Route::resource('coupons', CouponController::class)->except(['show']);
+
+        Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+
+        Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
+
+        Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('account', [AccountController::class, 'update'])->name('account.update');
+    });
+});

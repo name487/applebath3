@@ -47,6 +47,19 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Images uploaded in the admin panel. They are stored in public/images/uploads, so
+         * the website can use them with the same relative paths as the bundled images.
+         */
+        'site_images' => [
+            'driver' => 'local',
+            'root' => public_path('images/uploads'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/uploads',
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

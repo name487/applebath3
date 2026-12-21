@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Mail\OrderReceived;
 use App\Models\Order;
+use App\Support\OrderBill;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
@@ -14,12 +15,24 @@ class OrderController extends Controller
     /**
      * Save an order request from the checkout page and email it to the shop.
      *
-     * Prices come from the visitor's browser, so they are recorded as quoted on the
-     * website; the team confirms the final price in its written quotation.
+     * Product names, images and the bill are taken from the catalogue, not the browser.
+     * Each unit price was checked against the product's listed prices during validation.
      */
     public function store(StoreOrderRequest $request): JsonResponse
     {
         $details = $request->validated('details');
+        $products = $request->products();
+
+        $items = array_map(fn (array $item): array => [
+            'id' => $item['id'],
+            'name' => $products[$item['id']]->name,
+            'options' => $item['options'] ?? '',
+            'qty' => (int) $item['qty'],
+            'price' => (int) ($item['price'] ?? 0),
+            'image' => $products[$item['id']]->images[0] ?? null,
+        ], $request->validated('items'));
+
+        $bill = OrderBill::calculate($items, $request->validated('bill.code'));
 
         $order = Order::create([
             'reference' => Order::newReference(),
@@ -33,9 +46,9 @@ class OrderController extends Controller
             'pin' => $details['pin'],
             'gstin' => $details['gstin'] ?? null,
             'details' => $details,
-            'items' => $request->validated('items'),
-            'bill' => $request->validated('bill'),
-            'total' => (int) $request->validated('bill.total', 0),
+            'items' => $items,
+            'bill' => $bill,
+            'total' => $bill['total'],
             'ip_address' => $request->ip(),
         ]);
 
@@ -45,6 +58,6 @@ class OrderController extends Controller
             report($exception);
         }
 
-        return response()->json(['reference' => $order->reference], 201);
+        return response()->json(['reference' => $order->reference, 'bill' => $bill], 201);
     }
 }

@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class StoreOrderRequest extends FormRequest
 {
@@ -64,6 +67,55 @@ class StoreOrderRequest extends FormRequest
             'bill.gst' => ['nullable', 'integer', 'min:0'],
             'bill.total' => ['nullable', 'integer', 'min:0'],
         ];
+    }
+
+    /**
+     * The ordered products, keyed by slug, once validation has looked them up.
+     *
+     * @var Collection<string, Product>|null
+     */
+    private ?Collection $products = null;
+
+    /**
+     * Check every line against the catalogue: the product must still be on sale and the
+     * price must be one the website shows for it.
+     *
+     * @return array<int, callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                if ($validator->errors()->hasAny(['items', 'items.*'])) {
+                    return;
+                }
+
+                $products = $this->products();
+
+                foreach ($this->input('items') as $index => $item) {
+                    $product = $products->get($item['id']);
+
+                    if (! $product) {
+                        $validator->errors()->add("items.{$index}.id", "{$item['name']} is no longer available. Please remove it from your cart.");
+                    } elseif (! $product->offersPrice((int) ($item['price'] ?? 0))) {
+                        $validator->errors()->add("items.{$index}.price", "The price of {$product->name} has changed. Please review your cart.");
+                    }
+                }
+            },
+        ];
+    }
+
+    /**
+     * Active products named in the order, keyed by slug.
+     *
+     * @return Collection<string, Product>
+     */
+    public function products(): Collection
+    {
+        return $this->products ??= Product::active()
+            ->whereIn('slug', collect($this->input('items'))->pluck('id')->filter()->all())
+            ->get()
+            ->keyBy('slug');
     }
 
     /**

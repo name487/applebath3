@@ -1,12 +1,12 @@
-<!-- Common header (top bar, menu, search). Included by every page inside <body>. Plain HTML: edit it here. -->
+{{-- Common header (top bar, menu, search), included by every page inside <body>. The Products menu and contact details come from the admin panel. --}}
 <header id="site-header">
     <div class="topbar">
         <div class="wrap">
-            <div><a href="mailto:info@applebath.com"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <div><a href="mailto:{{ $site['email'] }}"><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 6h16v12H4V6Zm0 1 8 6 8-6" />
-                    </svg>info@applebath.com</a></div>
+                    </svg>{{ $site['email'] }}</a></div>
             <div>
-                <div id="google_translate_element"></div><span>Apple Thermo Sanitation Pvt Ltd</span><a class="pill"
+                <div id="google_translate_element"></div><span>{{ $site['company'] }}</span><a class="pill"
                     href="{{ route('contact') }}">Enquire Now</a>
             </div>
         </div>
@@ -22,39 +22,17 @@
                     <li><a href="{{ route('home') }}">Home</a></li>
                     <li class="has-drop"><a href="{{ route('products') }}">Products</a>
                         <ul>
-                            <li class="has-sub"><a href="{{ route('products') }}?cat=bathtubs">Bathtubs</a>
-                                <ul>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=drop-in">Drop-in Acrylic Bathtubs</a>
-                                    </li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=alcove">Built-in (Alcove)
-                                            Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=massage">Massage / Jacuzzi Bathtubs
-                                            (A Series)</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=apron">Free Standing Apron
-                                            Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=clawfoot">Free Standing Clawfoot
-                                            Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=full-loaded">Full-loaded Jacuzzi
-                                            Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=spa">Spa / Outdoor Spa Bathtubs</a>
-                                    </li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=metal">Metal / Copper / SS
-                                            Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=walk-in">Walk-in Bathtubs</a></li>
-                                    <li><a href="{{ route('products') }}?cat=bathtubs&amp;sub=accessories">Bathtub Accessories</a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li><a href="{{ route('products') }}?cat=shower-trays">Shower Trays</a>
-                            </li>
-                            <li><a href="{{ route('products') }}?cat=shower-enclosures">Shower Enclosures / Cabins</a>
-                            </li>
-                            <li><a href="{{ route('products') }}?cat=steam-generators">Steam Bath Generator</a>
-                            </li>
-                            <li><a href="{{ route('products') }}?cat=steam-rooms">Steam Rooms / Cabins</a>
-                            </li>
-                            <li><a href="{{ route('products') }}?cat=sauna-rooms">Sauna Rooms</a>
-                            </li>
+                            @foreach ($catalogueCategories as $category)
+                                <li @class(['has-sub' => $category['subs']])><a href="{{ route('products', ['cat' => $category['id']]) }}">{{ $category['name'] }}</a>
+                                    @if ($category['subs'])
+                                        <ul>
+                                            @foreach ($category['subs'] as [$subSlug, $subName])
+                                                <li><a href="{{ route('products', ['cat' => $category['id'], 'sub' => $subSlug]) }}">{{ $subName }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </li>
+                            @endforeach
                         </ul>
                     </li>
                     <li><a href="{{ route('customize') }}">Customize</a></li>

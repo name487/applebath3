@@ -36,4 +36,81 @@ return [
         '2027-10-02',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Product Shapes
+    |--------------------------------------------------------------------------
+    |
+    | Bathtub shapes a product can have. A sub-category can match products by
+    | shape, and the product listing can be filtered by shape.
+    |
+    */
+
+    'shapes' => [
+        'built-in' => 'Built-in',
+        'corner' => 'Corner',
+        'round' => 'Round',
+        'free-standing' => 'Free Standing',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Product Series
+    |--------------------------------------------------------------------------
+    |
+    | Option sets defined in public/js/config.js (window.PACKAGES). "prices"
+    | names each position in a product's price list, so the admin panel can
+    | say which price is which.
+    |
+    */
+
+    'series' => [
+        'a-series' => [
+            'name' => 'A Series hydromassage (with panel)',
+            'prices' => ['Plain bathtub', 'A1', 'A2', 'A3', 'A4'],
+        ],
+        'a-series-round' => [
+            'name' => 'A Series hydromassage (round, no panel)',
+            'prices' => ['Plain bathtub', 'A1', 'A2', 'A3', 'A4'],
+        ],
+        'oslo' => [
+            'name' => 'Faucet option',
+            'prices' => ['Without faucet', 'With faucet'],
+        ],
+        'steam-gen' => [
+            'name' => 'Steam generator models',
+            'prices' => ['4.5 kW', '6 kW', '9 kW', '12 kW', '15 kW', '18 kW'],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Setting Defaults
+    |--------------------------------------------------------------------------
+    |
+    | Used until the values are saved in the admin panel (Settings).
+    |
+    */
+
+    'defaults' => [
+        'site' => [
+            'brand' => 'AVIVO',
+            'company' => 'Apple Thermo Sanitation Pvt Ltd',
+            'email' => 'info@applebath.com',
+            'phone' => '',
+            'whatsapp' => '',
+            'salesOffice' => '',
+            'regdOffice' => '',
+            'social' => [
+                'facebook' => '',
+                'instagram' => '',
+                'youtube' => '',
+            ],
+        ],
+        'shop' => [
+            'gst_rate' => 18,
+            'gst_included' => false,
+        ],
+    ],
+
 ];

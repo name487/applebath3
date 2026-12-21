@@ -1,15 +1,6 @@
 @php
     $cell = fn (mixed $value): string => str_replace(['|', "\r", "\n"], ['\|', '', '<br>'], e((string) $value));
-    $money = function (?int $amount): string {
-        if (! $amount) {
-            return 'Price on Request';
-        }
-        $digits = (string) $amount;
-        $lastThree = substr($digits, -3);
-        $rest = substr($digits, 0, -3);
-
-        return '₹'.($rest === '' ? $lastThree : preg_replace('/\B(?=(\d{2})+$)/', ',', $rest).','.$lastThree);
-    };
+    $money = fn (?int $amount): string => \App\Support\Money::format($amount);
     $labels = [
         'name' => 'Name', 'company' => 'Company', 'phone' => 'Phone', 'email' => 'Email',
         'address' => 'Address', 'city' => 'City', 'state' => 'State', 'pin' => 'PIN', 'gstin' => 'GSTIN',

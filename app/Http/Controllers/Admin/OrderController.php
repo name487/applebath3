@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\OrderStatus;
+use App\Http\Controllers\Controller;
+use App\Models\Order;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class OrderController extends Controller
+{
+    /**
+     * List order requests, newest first, with search and a status filter.
+     */
+    public function index(Request $request): View
+    {
+        return view('admin.orders.index', [
+            'orders' => $this->filtered($request)->latest()->paginate(25)->withQueryString(),
+            'statuses' => OrderStatus::cases(),
+        ]);
+    }
+
+    /**
+     * Show one order request.
+     */
+    public function show(Order $order): View
+    {
+        return view('admin.orders.show', [
+            'order' => $order,
+            'statuses' => OrderStatus::cases(),
+        ]);
+    }
+
+    /**
+     * Change the order's status and the team's notes.
+     */
+    public function update(Request $request, Order $order): RedirectResponse
+    {
+        $order->update($request->validate([
+            'status' => ['required', Rule::enum(OrderStatus::class)],
+            'admin_notes' => ['nullable', 'string', 'max:5000'],
+        ]));
+
+        return redirect()->route('admin.orders.show', $order)->with('status', 'Order updated.');
+    }
+
+    /**
+     * Download the listed orders (same search and filter) as a CSV file.
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $query = $this->filtered($request)->latest();
+
+        return response()->streamDownload(function () use ($query): void {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Reference', 'Date', 'Status', 'Name', 'Company', 'Phone', 'Email', 'Address', 'City', 'State', 'PIN', 'GSTIN', 'Products', 'Subtotal', 'Discount', 'GST', 'Total', 'Notes']);
+
+            $query->lazy()->each(function (Order $order) use ($out): void {
+                fputcsv($out, array_map([self::class, 'csvSafe'], [
+                    $order->reference,
+                    $order->created_at->timezone(config('shop.timezone'))->format('Y-m-d H:i'),
+                    $order->status->label(),
+                    $order->name,
+                    $order->company,
+                    $order->phone,
+                    $order->email,
+                    $order->address,
+                    $order->city,
+                    $order->state,
+                    $order->pin,
+                    $order->gstin,
+                    collect($order->items)->map(fn (array $item): string => $item['name'].(filled($item['options'] ?? null) ? " ({$item['options']})" : '')." x {$item['qty']}")->implode('; '),
+                    $order->bill['subtotal'] ?? '',
+                    $order->bill['discount'] ?? '',
+                    $order->bill['gst'] ?? '',
+                    $order->total,
+                    $order->admin_notes,
+                ]));
+            });
+
+            fclose($out);
+        }, 'orders-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /**
+     * @return Builder<Order>
+     */
+    private function filtered(Request $request): Builder
+    {
+        $search = trim((string) $request->query('q'));
+        $status = OrderStatus::tryFrom((string) $request->query('status'));
+
+        return Order::query()
+            ->when($status, fn (Builder $query) => $query->where('status', $status))
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $query->where(function (Builder $query) use ($search): void {
+                    foreach (['reference', 'name', 'phone', 'email', 'city', 'company'] as $column) {
+                        $query->orWhere($column, 'like', '%'.addcslashes($search, '%_\\').'%');
+                    }
+                });
+            });
+    }
+
+    /**
+     * Stop spreadsheet programs from running a cell as a formula.
+     */
+    public static function csvSafe(mixed $value): string
+    {
+        $value = (string) $value;
+
+        return preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
+    }
+}

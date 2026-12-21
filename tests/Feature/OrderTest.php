@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Mail\OrderReceived;
+use App\Models\Coupon;
 use App\Models\Order;
+use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -12,10 +15,14 @@ class OrderTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected bool $seed = true;
+
     /**
+     * Two Rio tubs with the A1 package (₹1,17,000 each) and the WELCOME5 coupon.
+     *
      * @return array<string, mixed>
      */
-    private function payload(array $details = []): array
+    private function payload(array $details = [], array $items = []): array
     {
         return [
             'details' => [
@@ -32,11 +39,10 @@ class OrderTest extends TestCase
                 'slot' => 'Morning, 9 to 1',
                 ...$details,
             ],
-            'items' => [
-                ['id' => 'rio', 'name' => 'Rio', 'options' => 'Rio-I, A1', 'qty' => 2, 'price' => 100000, 'image' => 'images/avivo/rio.webp'],
-                ['id' => 'cello', 'name' => 'Cello', 'options' => '', 'qty' => 1, 'price' => 0],
+            'items' => $items ?: [
+                ['id' => 'rio', 'name' => 'Rio', 'options' => 'Rio-I, A1', 'qty' => 2, 'price' => 117000, 'image' => 'images/avivo/rio.webp'],
             ],
-            'bill' => ['subtotal' => 200000, 'code' => 'WELCOME5', 'discount' => 10000, 'rate' => 18, 'included' => false, 'gst' => 34200, 'total' => 224200],
+            'bill' => ['subtotal' => 234000, 'code' => 'WELCOME5', 'discount' => 11700, 'rate' => 18, 'included' => false, 'gst' => 40014, 'total' => 262314],
         ];
     }
 
@@ -47,26 +53,102 @@ class OrderTest extends TestCase
 
         $response = $this->postJson(route('orders.store'), $this->payload());
 
-        $response->assertCreated()->assertJsonStructure(['reference']);
+        $response->assertCreated()->assertJsonPath('bill.total', 262314);
         $order = Order::sole();
         $this->assertSame($response->json('reference'), $order->reference);
         $this->assertMatchesRegularExpression('/^ABT-\d{8}-[A-Z0-9]{4}$/', $order->reference);
         $this->assertSame('Asha Patel', $order->name);
         $this->assertSame('Yes', $order->details['install']);
-        $this->assertCount(2, $order->items);
-        $this->assertSame(224200, $order->total);
+        $this->assertSame('new', $order->status->value);
+        $this->assertSame(['subtotal' => 234000, 'code' => 'WELCOME5', 'discount' => 11700, 'rate' => 18, 'included' => false, 'gst' => 40014, 'total' => 262314], $order->bill);
+        $this->assertSame(262314, $order->total);
 
         Mail::assertSent(OrderReceived::class, fn (OrderReceived $mail): bool => $mail->hasTo('orders@example.com')
             && $mail->hasReplyTo('asha@example.com')
             && $mail->order->is($order));
     }
 
+    public function test_the_bill_is_worked_out_on_the_server_not_taken_from_the_browser(): void
+    {
+        Mail::fake();
+        $payload = $this->payload();
+        $payload['bill'] = ['subtotal' => 1, 'code' => 'WELCOME5', 'discount' => 999999, 'rate' => 0, 'included' => true, 'gst' => 0, 'total' => 1];
+        $payload['items'][0]['name'] = 'Something else';
+        $payload['items'][0]['image'] = 'https://evil.example/x.png';
+
+        $this->postJson(route('orders.store'), $payload)->assertCreated();
+
+        $order = Order::sole();
+        $this->assertSame(262314, $order->total);
+        $this->assertSame('Rio', $order->items[0]['name']);
+        $this->assertSame('images/avivo/rio.webp', $order->items[0]['image']);
+    }
+
+    public function test_coupons_and_gst_follow_the_admin_settings(): void
+    {
+        Mail::fake();
+        Coupon::where('code', 'WELCOME5')->update(['is_active' => false]);
+        Setting::put('shop', ['gst_rate' => 18, 'gst_included' => true]);
+
+        $this->postJson(route('orders.store'), $this->payload())->assertCreated()
+            ->assertJsonPath('bill.code', '')
+            ->assertJsonPath('bill.discount', 0)
+            ->assertJsonPath('bill.gst', 35695)
+            ->assertJsonPath('bill.total', 234000);
+    }
+
+    public function test_a_coupon_below_its_minimum_order_is_not_applied(): void
+    {
+        Mail::fake();
+        $payload = $this->payload(items: [['id' => 'rio', 'name' => 'Rio', 'options' => 'Plain Bathtub A', 'qty' => 1, 'price' => 17100]]);
+        $payload['bill']['code'] = 'AVIVO1000';
+        Coupon::where('code', 'AVIVO1000')->update(['min_subtotal' => 20000]);
+
+        $this->postJson(route('orders.store'), $payload)->assertCreated()
+            ->assertJsonPath('bill.code', '')
+            ->assertJsonPath('bill.total', 20178);
+    }
+
+    public function test_a_price_on_request_line_leaves_the_order_without_a_total(): void
+    {
+        Mail::fake();
+        Product::where('slug', 'cello')->update(['prices' => []]);
+
+        $this->postJson(route('orders.store'), $this->payload(items: [
+            ['id' => 'rio', 'name' => 'Rio', 'options' => 'A1', 'qty' => 1, 'price' => 117000],
+            ['id' => 'cello', 'name' => 'Cello', 'options' => '', 'qty' => 1, 'price' => 0],
+        ]))->assertCreated()->assertJsonPath('bill.subtotal', 0)->assertJsonPath('bill.total', 0);
+    }
+
+    public function test_a_price_that_is_not_on_the_price_list_is_refused(): void
+    {
+        $payload = $this->payload();
+        $payload['items'][0]['price'] = 1000;
+
+        $this->postJson(route('orders.store'), $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['items.0.price' => 'The price of Rio has changed. Please review your cart.']);
+    }
+
+    public function test_a_product_that_is_hidden_or_missing_cannot_be_ordered(): void
+    {
+        Product::where('slug', 'rio')->update(['is_active' => false]);
+
+        $this->postJson(route('orders.store'), $this->payload(items: [
+            ['id' => 'rio', 'name' => 'Rio', 'qty' => 1, 'price' => 117000],
+            ['id' => 'no-such-tub', 'name' => 'Ghost', 'qty' => 1, 'price' => 0],
+        ]))->assertUnprocessable()->assertJsonValidationErrors(['items.0.id', 'items.1.id']);
+    }
+
     public function test_the_order_email_lists_the_products_and_customer_details(): void
     {
         $order = Order::factory()->create([
             'details' => [...$this->payload()['details'], 'notes' => "Ivory <b>please</b>\nThird floor | no lift"],
-            'items' => $this->payload()['items'],
-            'bill' => $this->payload()['bill'],
+            'items' => [
+                ['id' => 'rio', 'name' => 'Rio', 'options' => 'Rio-I, A1', 'qty' => 2, 'price' => 100000],
+                ['id' => 'cello', 'name' => 'Cello', 'options' => '', 'qty' => 1, 'price' => 0],
+            ],
+            'bill' => ['subtotal' => 200000, 'code' => 'WELCOME5', 'discount' => 10000, 'rate' => 18, 'included' => false, 'gst' => 34200, 'total' => 224200],
         ]);
 
         $mail = new OrderReceived($order);

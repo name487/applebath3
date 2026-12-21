@@ -2,12 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Support\Catalogue;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
     /**
      * @return array<string, array{string}>
      */
@@ -28,7 +34,17 @@ class PageTest extends TestCase
             ->assertSee('id="site-header"', false)
             ->assertSee('id="site-footer"', false)
             ->assertSee('name="csrf-token"', false)
+            ->assertSee(route('catalogue.script', ['v' => Catalogue::version()]), false)
             ->assertDontSee('.php"', false);
+    }
+
+    public function test_the_menu_and_footer_list_the_categories_from_the_database(): void
+    {
+        $this->get('/')
+            ->assertSee('Drop-in Acrylic Bathtubs')
+            ->assertSee(route('products', ['cat' => 'bathtubs', 'sub' => 'drop-in']))
+            ->assertSee('Sauna Rooms')
+            ->assertSee('Jamuna Vihar, Ground Floor');
     }
 
     public function test_old_php_addresses_redirect_permanently_and_keep_the_query_string(): void

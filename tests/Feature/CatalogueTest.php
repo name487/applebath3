@@ -1,0 +1,108 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Setting;
+use App\Support\Catalogue;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class CatalogueTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
+    /**
+     * The globals the catalogue script defines, decoded.
+     *
+     * @return array<string, mixed>
+     */
+    private function globals(): array
+    {
+        preg_match_all('/^window\.(\w+) = (.*);$/m', Catalogue::script(), $matches, PREG_SET_ORDER);
+
+        return collect($matches)->mapWithKeys(fn (array $match): array => [$match[1] => json_decode($match[2], true, flags: JSON_THROW_ON_ERROR)])->all();
+    }
+
+    public function test_the_imported_catalogue_matches_the_original_website_data(): void
+    {
+        $original = json_decode(file_get_contents(base_path('tests/Fixtures/original-catalogue.json')), true);
+        $globals = $this->globals();
+
+        foreach (['PRODUCTS', 'PRICES', 'CATEGORIES', 'SUBMATCH', 'SUBIMAGES', 'SHAPES', 'SITE'] as $name) {
+            $this->assertEquals($original[$name], $globals[$name], "window.{$name} differs from the original data");
+        }
+
+        $this->assertSame(['gst' => 18, 'gstIncluded' => false, 'coupons' => [
+            'AVIVO1000' => ['flat' => 1000, 'min' => 25000],
+            'WELCOME5' => ['percent' => 5, 'min' => 0],
+        ]], $globals['SHOP_CONFIG']);
+    }
+
+    public function test_empty_specifications_are_written_as_a_javascript_object(): void
+    {
+        Product::where('slug', 'rio')->update(['specs' => []]);
+        Catalogue::flush();
+
+        $this->assertStringContainsString('"id":"rio","name":"Rio","category":"bathtubs","sub":"built-in","series":["a-series"]', Catalogue::script());
+        $this->assertMatchesRegularExpression('/"id":"rio".*?"specs":\{\}/', Catalogue::script());
+    }
+
+    public function test_changes_in_the_admin_panel_show_on_the_website_straight_away(): void
+    {
+        $version = Catalogue::version();
+
+        Product::where('slug', 'rio')->first()->update(['name' => 'Rio Deluxe', 'prices' => [20000]]);
+
+        $this->assertNotSame($version, Catalogue::version());
+        $this->assertSame('Rio Deluxe', collect($this->globals()['PRODUCTS'])->firstWhere('id', 'rio')['name']);
+        $this->assertSame(20000, $this->globals()['PRICES']['rio']);
+    }
+
+    public function test_hidden_products_are_left_out(): void
+    {
+        Product::where('slug', 'opal')->first()->update(['is_active' => false]);
+
+        $globals = $this->globals();
+
+        $this->assertNull(collect($globals['PRODUCTS'])->firstWhere('id', 'opal'));
+        $this->assertArrayNotHasKey('opal', $globals['PRICES']);
+        $this->assertNotContains('opal', $globals['SUBMATCH']['clawfoot']['ids']);
+    }
+
+    public function test_site_settings_reach_the_pages(): void
+    {
+        Setting::put('site', [...Setting::group('site'), 'phone' => '+91 98200 11111', 'whatsapp' => '919820011111']);
+        Category::where('slug', 'sauna-rooms')->first()->update(['name' => 'Sauna Cabins']);
+
+        $this->get('/')
+            ->assertSee('Sauna Cabins')
+            ->assertSee('tel:+919820011111', false)
+            ->assertSee('https://wa.me/919820011111', false);
+        $this->assertSame('919820011111', $this->globals()['SITE']['whatsapp']);
+    }
+
+    public function test_the_script_is_served_as_javascript_and_cached_by_version(): void
+    {
+        $this->get(route('catalogue.script', ['v' => Catalogue::version()]))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/javascript; charset=UTF-8')
+            ->assertHeader('Cache-Control', 'immutable, max-age=31536000, public')
+            ->assertSee('window.PRODUCTS = ', false);
+
+        $this->get(route('catalogue.script', ['v' => 'old']))
+            ->assertOk()
+            ->assertHeader('Cache-Control', 'no-cache, private');
+    }
+
+    public function test_seeding_again_does_not_duplicate_records(): void
+    {
+        $this->seed();
+
+        $this->assertSame(55, Product::count());
+        $this->assertSame(6, Category::count());
+    }
+}

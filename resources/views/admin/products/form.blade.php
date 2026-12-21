@@ -1,0 +1,184 @@
+@extends('admin.layout')
+
+@section('title', $product->exists ? "Edit {$product->name}" : 'Add product')
+
+@php
+    $sizesText = collect($product->sizes ?? [])->map(fn ($size) => collect([$size['mm'] ?? '', $size['ft'] ?? '', $size['label'] ?? ''])->implode(' | '))->map(fn ($line) => rtrim($line, ' |'))->implode("\n");
+    $specsText = collect($product->specs ?? [])->map(fn ($value, $key) => "{$key}: {$value}")->implode("\n");
+    $pickedSeries = old('series', $product->series ?? []);
+    $picked = array_map('intval', old('subcategories', $pickedSubcategories));
+    $priceHint = collect($product->series ?? [])->map(fn ($key) => $series[$key]['prices'] ?? null)->filter()->first()
+        ?? (count($product->sizes ?? []) > 1 ? collect($product->sizes)->map(fn ($size) => $size['label'] ?? $size['mm'])->all() : null);
+@endphp
+
+@section('content')
+    <div class="top">
+        <h1>{{ $product->exists ? $product->name : 'Add product' }}</h1>
+        <div class="actions">
+            @if ($product->exists && $product->is_active)
+                <a class="btn ghost" href="{{ route('product', ['id' => $product->slug]) }}" target="_blank" rel="noopener">View on website ↗</a>
+            @endif
+            <a class="btn ghost" href="{{ route('admin.products.index') }}">‹ All products</a>
+        </div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data"
+        action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}">
+        @csrf
+        @if ($product->exists)
+            @method('PUT')
+        @endif
+
+        <section class="card">
+            <h2>Basics</h2>
+            <div class="row2">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" value="{{ old('name', $product->name) }}" required maxlength="120">
+                </div>
+                <div class="field">
+                    <label for="slug">Web address</label>
+                    <input id="slug" name="slug" type="text" value="{{ old('slug', $product->slug) }}" maxlength="80" pattern="[a-z0-9\-]*">
+                    <div class="hint">Used in the link, e.g. product?id=<b>rio</b>. Leave empty to make one from the name. Changing it breaks saved carts and old links.</div>
+                </div>
+                <div class="field">
+                    <label for="category_id">Category</label>
+                    <select id="category_id" name="category_id" required>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}" @selected((int) old('category_id', $product->category_id) === $category->id)>{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="shape">Type</label>
+                    <select id="shape" name="shape" required>
+                        @foreach ($types as $value => $label)
+                            <option value="{{ $value }}" @selected(old('shape', $product->shape) === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <div class="hint">The bathtub shape, or the sub-category the product belongs to. Shown under the name on product cards.</div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" maxlength="5000">{{ old('description', $product->description) }}</textarea>
+            </div>
+            <div class="row2">
+                <div class="field">
+                    <label class="check"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active))> Show on the website</label>
+                </div>
+                <div class="field">
+                    <label for="position">Order in lists</label>
+                    <input id="position" name="position" type="number" min="0" value="{{ old('position', $product->position) }}" required>
+                    <div class="hint">Lower numbers come first.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Prices</h2>
+            <div class="field">
+                <label for="prices_text">Prices in rupees (MRP)</label>
+                <input id="prices_text" name="prices_text" type="text" value="{{ old('prices_text', implode(', ', $product->prices ?? [])) }}" placeholder="e.g. 17100, 117000, 144000, 194400">
+                <div class="hint">
+                    One price, or several separated by a comma and a space, in the order of the choices on the product page. ₹1,25,000 and 125000 both work. Leave empty to show "Price on Request".
+                    @if ($priceHint)
+                        <br>Order for this product: <b>{{ implode(', ', $priceHint) }}</b>.
+                    @endif
+                    <br>A Series tubs: Plain, A1, A2, A3, A4. Faucet option: without, with. Steam generators: 4.5, 6, 9, 12, 15, 18 kW. Several sizes: in size order.
+                </div>
+            </div>
+            <div class="field">
+                <span class="label" style="font-weight:600">Options on the product page</span>
+                <div class="checks">
+                    @foreach ($series as $key => $info)
+                        <label><input type="checkbox" name="series[]" value="{{ $key }}" @checked(in_array($key, $pickedSeries, true))> {{ $info['name'] }}</label>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Sizes and specifications</h2>
+            <div class="field">
+                <label for="sizes_text">Sizes</label>
+                <textarea id="sizes_text" name="sizes_text" class="code" rows="3" placeholder="1380 x 770 x 385 | 4.5' x 2.5' | Rio-I">{{ old('sizes_text', $sizesText) }}</textarea>
+                <div class="hint">One size per line: size in mm | size in feet | name of the size. Feet and name are optional.</div>
+            </div>
+            <div class="field">
+                <label for="specs_text">Specifications</label>
+                <textarea id="specs_text" name="specs_text" class="code" rows="5" placeholder="Model code: A0001">{{ old('specs_text', $specsText) }}</textarea>
+                <div class="hint">One per line, as Name: value.</div>
+            </div>
+            <div class="field">
+                <label for="tags_text">Search words</label>
+                <input id="tags_text" name="tags_text" type="text" value="{{ old('tags_text', implode(', ', $product->tags ?? [])) }}">
+                <div class="hint">Extra words that find this product in search, separated by commas.</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Images</h2>
+            @if ($product->images)
+                <div class="images">
+                    @foreach ($product->images as $index => $path)
+                        <figure>
+                            <img src="{{ asset($path) }}" alt="">
+                            <input type="hidden" name="images[]" value="{{ $path }}">
+                            <div class="small muted" style="overflow-wrap:anywhere">{{ basename($path) }}</div>
+                            <label class="check small"><input type="checkbox" name="remove_images[]" value="{{ $path }}"> Remove</label>
+                        </figure>
+                    @endforeach
+                </div>
+                <p class="hint muted small">The first image is the main photo. To change the order, remove images and upload them again.</p>
+            @endif
+            <div class="row2">
+                <div class="field">
+                    <label for="new_images">Add images</label>
+                    <input id="new_images" name="new_images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                    <div class="hint">JPG, PNG or WebP, up to 4 MB each. New images are added at the end.</div>
+                </div>
+                <div class="field">
+                    <label for="drawing_count">Size drawings</label>
+                    <input id="drawing_count" name="drawing_count" type="number" min="0" max="20" value="{{ old('drawing_count', $product->drawing_count) }}" required>
+                    <div class="hint">How many of the last images are size drawings (downloadable on the professionals page).</div>
+                </div>
+            </div>
+        </section>
+
+        @if ($categories->flatMap->subcategories->isNotEmpty())
+            <section class="card">
+                <h2>Also show in</h2>
+                <p class="muted small">Sub-categories list products by shape or option automatically (set on the sub-category). Tick any others this product should appear in.</p>
+                @foreach ($categories as $category)
+                    @if ($category->subcategories->isNotEmpty())
+                        <div class="field">
+                            <span style="font-weight:600">{{ $category->name }}</span>
+                            <div class="checks">
+                                @foreach ($category->subcategories as $sub)
+                                    <label><input type="checkbox" name="subcategories[]" value="{{ $sub->id }}" @checked(in_array($sub->id, $picked, true))> {{ $sub->name }}</label>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+            </section>
+        @endif
+
+        <div class="actions">
+            <button class="btn" type="submit">{{ $product->exists ? 'Save product' : 'Add product' }}</button>
+            <a class="btn ghost" href="{{ route('admin.products.index') }}">Cancel</a>
+        </div>
+    </form>
+
+    @if ($product->exists)
+        <form method="POST" action="{{ route('admin.products.destroy', $product) }}" class="card" style="margin-top:24px"
+            onsubmit="return confirm('Delete {{ addslashes($product->name) }}? This cannot be undone. To take it off the website for now, untick “Show on the website” instead.')">
+            @csrf
+            @method('DELETE')
+            <h2>Delete product</h2>
+            <p class="muted">Past orders keep their own copy of the product name and price.</p>
+            <button class="btn danger" type="submit">Delete {{ $product->name }}</button>
+        </form>
+    @endif
+@endsection

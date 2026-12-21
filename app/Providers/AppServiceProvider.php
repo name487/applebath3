@@ -2,6 +2,13 @@
 
 namespace App\Providers;
 
+use App\Enums\EnquiryStatus;
+use App\Enums\OrderStatus;
+use App\Models\Enquiry;
+use App\Models\Order;
+use App\Support\Catalogue;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +26,22 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer(['partials.header', 'partials.footer'], function ($view): void {
+            $catalogue = Catalogue::payload();
+
+            $view->with([
+                'site' => $catalogue['site'],
+                'catalogueCategories' => $catalogue['categories'],
+            ]);
+        });
+
+        View::composer('admin.layout', function ($view): void {
+            $view->with([
+                'newOrders' => Order::where('status', OrderStatus::New)->count(),
+                'newEnquiries' => Enquiry::where('status', EnquiryStatus::New)->count(),
+            ]);
+        });
+
+        Paginator::defaultView('admin.partials.pagination');
     }
 }

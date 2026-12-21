@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SaveProductRequest;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Subcategory;
+use App\Support\ImageUploader;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class ProductController extends Controller
+{
+    /**
+     * List products in catalogue order, with search and a category filter.
+     */
+    public function index(Request $request): View
+    {
+        $search = trim((string) $request->query('q'));
+
+        $products = Product::with('category')
+            ->when($request->integer('category'), fn (Builder $query, int $category) => $query->where('category_id', $category))
+            ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $query) => $query
+                ->where('name', 'like', '%'.addcslashes($search, '%_\\').'%')
+                ->orWhere('slug', 'like', '%'.addcslashes($search, '%_\\').'%')))
+            ->ordered()
+            ->paginate(50)
+            ->withQueryString();
+
+        return view('admin.products.index', [
+            'products' => $products,
+            'categories' => Category::orderBy('position')->get(),
+        ]);
+    }
+
+    /**
+     * Show the form for a new product.
+     */
+    public function create(): View
+    {
+        return view('admin.products.form', $this->formData(new Product([
+            'is_active' => true,
+            'position' => (int) Product::max('position') + 1,
+            'drawing_count' => 0,
+        ])));
+    }
+
+    /**
+     * Save a new product.
+     */
+    public function store(SaveProductRequest $request): RedirectResponse
+    {
+        $product = DB::transaction(function () use ($request): Product {
+            $product = Product::create($this->attributes($request, []));
+            $product->subcategories()->sync($request->validated('subcategories'));
+
+            return $product;
+        });
+
+        return redirect()->route('admin.products.edit', $product)->with('status', "{$product->name} was added.");
+    }
+
+    /**
+     * Show the form for editing a product.
+     */
+    public function edit(Product $product): View
+    {
+        return view('admin.products.form', $this->formData($product));
+    }
+
+    /**
+     * Save changes to a product.
+     */
+    public function update(SaveProductRequest $request, Product $product): RedirectResponse
+    {
+        DB::transaction(function () use ($request, $product): void {
+            $product->update($this->attributes($request, $product->images));
+            $product->subcategories()->sync($request->validated('subcategories'));
+        });
+
+        return redirect()->route('admin.products.edit', $product)->with('status', "{$product->name} was saved.");
+    }
+
+    /**
+     * Delete a product. Past orders keep their own copy of the product's name and price.
+     */
+    public function destroy(Product $product): RedirectResponse
+    {
+        $product->delete();
+
+        return redirect()->route('admin.products.index')->with('status', "{$product->name} was deleted.");
+    }
+
+    /**
+     * @param  list<string>  $currentImages
+     * @return array<string, mixed>
+     */
+    private function attributes(SaveProductRequest $request, array $currentImages): array
+    {
+        $data = $request->validated();
+
+        // Keep only images the product already had, in the order given, minus any marked for removal.
+        $images = array_values(array_filter(
+            $data['images'],
+            fn (string $path): bool => in_array($path, $currentImages, true) && ! in_array($path, $data['remove_images'], true),
+        ));
+
+        foreach ($request->file('new_images', []) as $file) {
+            $images[] = ImageUploader::store($file, 'products', $data['slug']);
+        }
+
+        return [
+            'name' => $data['name'],
+            'slug' => $data['slug'],
+            'category_id' => $data['category_id'],
+            'shape' => $data['shape'],
+            'series' => $data['series'],
+            'sizes' => $data['sizes'],
+            'images' => $images,
+            'drawing_count' => min($data['drawing_count'], count($images)),
+            'description' => $data['description'] ?? '',
+            'specs' => $data['specs'],
+            'tags' => $data['tags'],
+            'prices' => $data['prices'],
+            'is_active' => $data['is_active'],
+            'position' => $data['position'],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formData(Product $product): array
+    {
+        $categories = Category::with('subcategories')->orderBy('position')->get();
+
+        $types = collect(config('shop.shapes'))
+            ->map(fn (string $name): string => "{$name} bathtub")
+            ->merge($categories->flatMap->subcategories->mapWithKeys(fn (Subcategory $sub): array => [$sub->slug => $sub->name]))
+            ->merge($categories->mapWithKeys(fn (Category $category): array => [$category->slug => $category->name]));
+
+        if ($product->shape && ! $types->has($product->shape)) {
+            $types->put($product->shape, $product->shape);
+        }
+
+        return [
+            'product' => $product,
+            'categories' => $categories,
+            'types' => $types,
+            'series' => config('shop.series'),
+            'pickedSubcategories' => $product->exists ? $product->subcategories->pluck('id')->all() : [],
+        ];
+    }
+}

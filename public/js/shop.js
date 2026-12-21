@@ -1,13 +1,10 @@
 /* Helpers shared by the cart, wishlist, checkout and order pages */
 window.SHOP = {
-  /* GST: percent, and whether it is already inside the listed prices (true) or added on top (false) */
-  GST: 18,
-  GST_INCLUDED: false,
-  /* SAMPLE coupon codes: replace with real ones. percent = % off, flat = rupees off, min = smallest subtotal */
-  COUPONS: {
-    WELCOME5: { percent: 5, min: 0 },
-    AVIVO1000: { flat: 1000, min: 25000 }
-  },
+  /* GST percent, whether it is already inside the listed prices, and coupon codes
+     (percent = % off, flat = rupees off, min = smallest subtotal). Set in the admin panel. */
+  GST: (window.SHOP_CONFIG || {}).gst || 0,
+  GST_INCLUDED: !!(window.SHOP_CONFIG || {}).gstIncluded,
+  COUPONS: (window.SHOP_CONFIG || {}).coupons || {},
   /* why a code cannot be used on this subtotal, or '' when it can */
   couponError: function (code, subtotal) {
     var c = this.COUPONS.hasOwnProperty(code) && this.COUPONS[code];

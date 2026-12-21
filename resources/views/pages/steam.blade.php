@@ -47,8 +47,7 @@
     </main>
     @include('partials.footer')
     <script src="{{ asset('js/config.js') }}"></script>
-    <script src="{{ asset('js/products-data.js') }}"></script>
-    <script src="{{ asset('js/prices.js') }}"></script>
+    @include('partials.catalogue-script')
     <script src="{{ asset('js/app.js') }}"></script>
     <script>
     APP.bindForm(document.getElementById('form'), 'Steam enquiry');

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,12 +11,19 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'reference', 'name', 'phone', 'email', 'company', 'address', 'city', 'state', 'pin', 'gstin',
-    'details', 'items', 'bill', 'total', 'ip_address',
+    'details', 'items', 'bill', 'total', 'ip_address', 'status', 'admin_notes',
 ])]
 class Order extends Model
 {
     /** @use HasFactory<OrderFactory> */
     use HasFactory;
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'status' => 'new',
+    ];
 
     /**
      * Get the attributes that should be cast.
@@ -25,6 +33,7 @@ class Order extends Model
     protected function casts(): array
     {
         return [
+            'status' => OrderStatus::class,
             'details' => 'array',
             'items' => 'array',
             'bill' => 'array',
