@@ -6,35 +6,123 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| Home
+|--------------------------------------------------------------------------
+*/
+
 Route::view('/', 'pages.home')->name('home');
 
 /*
-| Plain content pages: the URL path, the view in resources/views/pages and the route name are the same.
+|--------------------------------------------------------------------------
+| Shop
+|--------------------------------------------------------------------------
+|
+| /products?cat=bathtubs&sub=drop-in lists products, /product?id=rio shows one.
+|
 */
-$pages = [
-    'about', 'cart', 'certificates', 'contact', 'customize', 'find-your-fit', 'hydrotherapy', 'news',
-    'our-story', 'plumbing-guide', 'privacy-policy', 'product', 'product-care', 'products', 'professionals',
-    'projects', 'steam', 'terms-and-conditions', 'thank-you', 'video-demo', 'warranty', 'wishlist',
-];
 
-foreach ($pages as $page) {
-    Route::view($page, "pages.{$page}")->name($page);
-}
+Route::view('/products', 'pages.products')->name('products');
+Route::view('/product', 'pages.product')->name('product');
+Route::view('/wishlist', 'pages.wishlist')->name('wishlist');
+Route::view('/cart', 'pages.cart')->name('cart');
+Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
+Route::view('/thank-you', 'pages.thank-you')->name('thank-you');
 
-Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
+/*
+|--------------------------------------------------------------------------
+| Product guides
+|--------------------------------------------------------------------------
+*/
+
+Route::view('/customize', 'pages.customize')->name('customize');
+Route::view('/find-your-fit', 'pages.find-your-fit')->name('find-your-fit');
+Route::view('/hydrotherapy', 'pages.hydrotherapy')->name('hydrotherapy');
+Route::view('/steam', 'pages.steam')->name('steam');
+Route::view('/video-demo', 'pages.video-demo')->name('video-demo');
+Route::view('/plumbing-guide', 'pages.plumbing-guide')->name('plumbing-guide');
+Route::view('/product-care', 'pages.product-care')->name('product-care');
+Route::view('/warranty', 'pages.warranty')->name('warranty');
+
+/*
+|--------------------------------------------------------------------------
+| Company
+|--------------------------------------------------------------------------
+*/
+
+Route::view('/about', 'pages.about')->name('about');
+Route::view('/our-story', 'pages.our-story')->name('our-story');
+Route::view('/projects', 'pages.projects')->name('projects');
+Route::view('/certificates', 'pages.certificates')->name('certificates');
+Route::view('/news', 'pages.news')->name('news');
+Route::view('/professionals', 'pages.professionals')->name('professionals');
+Route::view('/contact', 'pages.contact')->name('contact');
+
+/*
+|--------------------------------------------------------------------------
+| Legal
+|--------------------------------------------------------------------------
+*/
+
+Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
+Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-and-conditions');
+
+/*
+|--------------------------------------------------------------------------
+| Form submissions
+|--------------------------------------------------------------------------
+|
+| Checkout and the contact forms post here. Each visitor may send 10 a minute.
+|
+*/
 
 Route::middleware('throttle:10,1')->group(function () {
-    Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
-    Route::post('enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
 });
 
 /*
-| The site used to be served as plain PHP files (products.php?cat=bathtubs). Send old links,
-| bookmarks and search results to the new address, keeping the query string.
+|--------------------------------------------------------------------------
+| Old .php addresses
+|--------------------------------------------------------------------------
+|
+| The site used to be served as plain PHP files (products.php?cat=bathtubs).
+| Old links and bookmarks are sent permanently to the new address, keeping
+| the query string. Add a line here if you rename a page above.
+|
 */
-Route::get('{page}.php', function (Request $request, string $page) {
-    $target = $page === 'index' ? url('/') : url($page);
+
+$oldAddresses = [
+    'index' => 'home',
+    'products' => 'products',
+    'product' => 'product',
+    'wishlist' => 'wishlist',
+    'cart' => 'cart',
+    'checkout' => 'checkout',
+    'thank-you' => 'thank-you',
+    'customize' => 'customize',
+    'find-your-fit' => 'find-your-fit',
+    'hydrotherapy' => 'hydrotherapy',
+    'steam' => 'steam',
+    'video-demo' => 'video-demo',
+    'plumbing-guide' => 'plumbing-guide',
+    'product-care' => 'product-care',
+    'warranty' => 'warranty',
+    'about' => 'about',
+    'our-story' => 'our-story',
+    'projects' => 'projects',
+    'certificates' => 'certificates',
+    'news' => 'news',
+    'professionals' => 'professionals',
+    'contact' => 'contact',
+    'privacy-policy' => 'privacy-policy',
+    'terms-and-conditions' => 'terms-and-conditions',
+];
+
+Route::get('/{page}.php', function (Request $request, string $page) use ($oldAddresses) {
+    $target = route($oldAddresses[$page]);
     $query = $request->getQueryString();
 
     return redirect($query ? "{$target}?{$query}" : $target, 301);
-})->whereIn('page', [...$pages, 'checkout', 'index']);
+})->whereIn('page', array_keys($oldAddresses))->name('legacy');
