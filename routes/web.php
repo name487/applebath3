@@ -125,8 +125,4 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
     $query = $request->getQueryString();
 
     return redirect($query ? "{$target}?{$query}" : $target, 301);
-<<<<<<< HEAD
-})->whereIn('page', [...$pages, 'checkout', 'index']);
-=======
 })->whereIn('page', array_keys($oldAddresses))->name('legacy');
->>>>>>> 20e7e3b2c6a083ca2e5fa75c72c5eae37a758a70
