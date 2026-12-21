@@ -6,22 +6,11 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Home
-|--------------------------------------------------------------------------
-*/
+
 
 Route::view('/', 'pages.home')->name('home');
 
-/*
-|--------------------------------------------------------------------------
-| Shop
-|--------------------------------------------------------------------------
-|
-| /products?cat=bathtubs&sub=drop-in lists products, /product?id=rio shows one.
-|
-*/
+
 
 Route::view('/products', 'pages.products')->name('products');
 Route::view('/product', 'pages.product')->name('product');
@@ -125,8 +114,7 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
     $query = $request->getQueryString();
 
     return redirect($query ? "{$target}?{$query}" : $target, 301);
-<<<<<<< HEAD
+
 })->whereIn('page', [...$pages, 'checkout', 'index']);
-=======
-})->whereIn('page', array_keys($oldAddresses))->name('legacy');
->>>>>>> 20e7e3b2c6a083ca2e5fa75c72c5eae37a758a70
+
+
