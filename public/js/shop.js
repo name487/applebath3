@@ -20,10 +20,15 @@ window.SHOP = {
     var gst = Math.round(this.GST_INCLUDED ? net * rate / (100 + rate) : net * rate / 100);
     return { subtotal: subtotal, code: c ? code : '', discount: discount, rate: rate, included: this.GST_INCLUDED, gst: gst, total: this.GST_INCLUDED ? net : net + gst };
   },
+  /* GST charged on top of an amount, or 0 when prices already include GST */
+  gstOnTop: function (amount) {
+    return !this.GST_INCLUDED && this.GST > 0 && amount > 0 ? Math.round(amount * this.GST / 100) : 0;
+  },
   /* <dt>/<dd> rows: subtotal, coupon, GST, total */
   billRows: function (b) {
     if (!b.subtotal) return '<dt class="grand">Total</dt><dd class="grand">' + APP.money(0) + '</dd>';
-    return '<dt>Subtotal</dt><dd>' + APP.money(b.subtotal) + '</dd>' +
+    var extra = !b.included && b.rate > 0 ? ' <small>(GST @' + b.rate + '% extra)</small>' : '';
+    return '<dt>Subtotal</dt><dd>' + APP.money(b.subtotal) + extra + '</dd>' +
       (b.discount ? '<dt>Coupon ' + APP.esc(b.code) + '</dt><dd>- ' + APP.money(b.discount) + '</dd>' : '') +
       '<dt>' + (b.included ? 'Includes GST ' : 'GST ') + b.rate + '%</dt><dd>' + APP.money(b.gst) + '</dd>' +
       '<dt class="grand">Total</dt><dd class="grand">' + APP.money(b.total) + '</dd>';

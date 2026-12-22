@@ -63,6 +63,9 @@
     if (pack && pack[2] != null) i = pack[2];
     return i < 0 ? 0 : v[i] || v[0];
   }
+  /* true when an amount is a real price and GST is charged on top of it (shows "+ GST extra" via the .gst class) */
+  function addsGst(amount) { var c = window.SHOP_CONFIG || {}; return amount > 0 && !c.gstIncluded && (c.gst || 0) > 0; }
+  function gstClass(amount) { return addsGst(amount) ? 'gst' : ''; }
   function priceLabel(p) { return (Array.isArray((window.PRICES || {})[p.id]) ? 'From ' : '') + money(price(p)); }
   /* total of cart or order lines; 0 when any line has no price */
   function total(lines) {
@@ -81,7 +84,7 @@
       '<button data-quick="' + p.id + '" title="Quick view" aria-label="Quick view">' + icon('eye') + '</button></div>' +
       (p.images.length > 1 ? '<span class="count">' + p.images.length + ' photos</span>' : '') + '</div>' +
       '<div class="card-body"><small>' + esc(subName(p.sub)) + '</small><h3><a href="' + url(p) + '">' + esc(p.name) + '</a></h3>' +
-      '<p>' + esc(p.sizes.length ? sizeSummary(p) : 'AVIVO') + '</p><strong>' + priceLabel(p) + '</strong>' +
+      '<p>' + esc(p.sizes.length ? sizeSummary(p) : 'AVIVO') + '</p><strong class="' + gstClass(price(p)) + '">' + priceLabel(p) + '</strong>' +
       '<div class="card-actions"><a class="btn view" href="' + url(p) + '">View Details</a>' + contactButtons(p) + '</div></div></article>';
   }
 
@@ -201,7 +204,7 @@
     var p = byId(id); if (!p) return;
     document.getElementById('modalBody').innerHTML = '<div class="quick"><div><img id="qvMain" src="' + p.images[0] + '" alt="' + esc(p.name) + '"><div class="thumbs">' +
       p.images.slice(0, 6).map(function (i) { return '<button data-qv="' + i + '"><img src="' + i + '" alt=""></button>'; }).join('') + '</div></div>' +
-      '<div><small>' + esc(subName(p.sub)) + '</small><h2>' + esc(p.name) + '</h2><strong class="price">' + priceLabel(p) + '</strong>' +
+      '<div><small>' + esc(subName(p.sub)) + '</small><h2>' + esc(p.name) + '</h2><strong class="price ' + gstClass(price(p)) + '">' + priceLabel(p) + '</strong>' +
       (p.sizes.length ? '<ul>' + p.sizes.map(function (s) { return '<li>' + esc((s.label ? s.label + ': ' : '') + sizeText(s) + (s.ft ? ' (' + s.ft + ')' : '')) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(p.desc) + '</p>') +
       '<div class="card-actions"><a class="btn view" href="' + url(p) + '">View Details</a>' + contactButtons(p) + '</div></div></div>';
     document.getElementById('modal').classList.add('open');
@@ -225,5 +228,5 @@
   layout();
   window.addEventListener('pageshow', counts);
   window.addEventListener('storage', counts);
-  window.APP = { money: money, price: price, total: total, contactButtons: contactButtons, esc: esc, icon: icon, card: card, byId: byId, catOf: catOf, subName: subName, inSub: inSub, sizeText: sizeText, read: read, write: write, addToCart: addToCart, matches: matches, bindForm: bindForm, url: url, post: post, firstError: firstError };
+  window.APP = { addsGst: addsGst, gstClass: gstClass, money: money, price: price, total: total, contactButtons: contactButtons, esc: esc, icon: icon, card: card, byId: byId, catOf: catOf, subName: subName, inSub: inSub, sizeText: sizeText, read: read, write: write, addToCart: addToCart, matches: matches, bindForm: bindForm, url: url, post: post, firstError: firstError };
 })();

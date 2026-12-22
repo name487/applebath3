@@ -327,12 +327,60 @@
         $('priceTop').textContent = ranged ?
             APP.money(Math.min.apply(null, list)) + ' – ' + APP.money(Math.max.apply(null, list)) : APP.money(APP
                 .price(p));
+        $('priceTop').classList.toggle('gst', APP.addsGst(ranged ? Math.min.apply(null, list) : APP.price(p)));
         $('dim').textContent = !p.sizes.length ? '' : sizeChoice ? dim(p.sizes[0]) :
             p.sizes.map(function(s) {
                 return (s.label ? s.label + ': ' : '') + dim(s);
             }).join(' | ');
         $('dim').hidden = !p.sizes.length;
         $('desc').textContent = $('descTab').textContent = desc;
+        if (grouped) hydroSplit();
+
+        /* Small top view of a tub showing roughly where each package's jets sit (an approximation) */
+        function jetLayout(name, features) {
+            var has = function(text) {
+                    return features.some(function(f) {
+                        return f.indexOf(text) > -1;
+                    });
+                },
+                dots = '';
+            if (has('Whirlpool')) [
+                [26, 11], [50, 11], [26, 37], [50, 37]
+            ].forEach(function(d) {
+                dots += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2.6" class="jet"/>';
+            });
+            if (has('Spinal')) [16, 24, 32].forEach(function(y) {
+                dots += '<circle cx="12" cy="' + y + '" r="2" class="spine"/>';
+            });
+            if (has('Air bubble')) [30, 38, 46, 54].forEach(function(x) {
+                dots += '<circle cx="' + x + '" cy="24" r="1.2" class="air"/><circle cx="' + (x + 4) + '" cy="28" r="1.2" class="air"/>';
+            });
+            if (has('lights')) dots += '<circle cx="68" cy="24" r="3.4" class="light"/>';
+            return '<svg viewBox="0 0 80 48" role="img" aria-label="' + esc(name) + ' jet layout"><rect x="3" y="3" width="74" height="42" rx="14" class="tub"/>' + dots + '</svg>';
+        }
+
+        /* A Series tubs: product photo beside a short guide to the A1-A4 massage packages */
+        function hydroSplit() {
+            var rows = packs.filter(function(k) {
+                return /^A\d$/.test(k[0]);
+            });
+            var block = document.createElement('div');
+            block.className = 'hydro-split';
+            block.innerHTML = '<div class="hydro-photo"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
+                '<div class="hydro-copy"><small class="hydro-eyebrow">HYDROTHERAPY</small>' +
+                '<h3>The A Series. Water that works.</h3>' +
+                '<p class="hydro-intro">Add a massage package to the ' + esc(p.name) + ': each one builds on the acrylic tub with jets, controls and light.</p>' +
+                rows.map(function(k) {
+                    var known = /^A[123]$/.test(k[0]);
+                    return '<div class="hydro-row">' + (known ? jetLayout(k[0], k[1]) : '<span class="hydro-blank" aria-hidden="true"></span>') +
+                        '<div><b>' + esc(k[0]) + '</b><ul>' + k[1].map(function(f) {
+                            return '<li>' + esc(f) + '</li>';
+                        }).join('') + '</ul></div></div>';
+                }).join('') +
+                '<a class="hydro-compare" href="hydrotherapy#compare">Compare all three &rarr;</a></div>';
+            $('descTab').hidden = true;
+            $('descTab').insertAdjacentElement('afterend', block);
+        }
         $('main').alt = p.name;
         $('catLink').href = 'products?cat=' + cat.id;
         $('catLink').textContent = cat.name;
@@ -586,7 +634,10 @@
         function showPrice() {
             var one = APP.price(p, selection()),
                 n = qty();
-            if (ranged) $('price').textContent = APP.money(one);
+            if (ranged) {
+                $('price').textContent = APP.money(one);
+                $('price').classList.toggle('gst', APP.addsGst(one));
+            }
             $('chosen').textContent = one && n > 1 ? 'Total for ' + n + ': ' + APP.money(one * n) : '';
         }
 

@@ -124,3 +124,19 @@ body { --edge: var(--line); }
 [hidden] { display: none !important; }
 .account-hint { margin-bottom: 20px; padding: 12px 16px; border: 1px dashed var(--line); border-radius: var(--radius); background: #fff; }
 .account-hint a { color: var(--kota); text-decoration: underline; }
+
+/* GST shown under each cart line (only when GST is added on top of the price) */
+.gst-line {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.totals dd small {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 400;
+}

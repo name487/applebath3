@@ -104,19 +104,23 @@
 
     function row(i, k) {
         var p = APP.byId(i.id),
-            price = APP.price(p, i.sel);
+            price = APP.price(p, i.sel),
+            unitGst = SHOP.gstOnTop(price),
+            lineGst = SHOP.gstOnTop(price * i.qty);
         return '<tr>' +
             '<td class="t-remove"><button type="button" data-remove="' + k + '" aria-label="Remove ' + esc(p.name) +
             '">' + APP.icon('close') + '</button></td>' +
             '<td class="t-img"><a href="' + APP.url(p) + '"><img src="' + p.images[0] + '" alt=""></a></td>' +
             '<td class="t-name"><a href="' + APP.url(p) + '">' + esc(p.name) + '</a><small>' + esc(i.options || APP
                 .subName(p.sub)) + '</small></td>' +
-            '<td data-label="Price">' + APP.money(price) + '</td>' +
+            '<td data-label="Price">' + APP.money(price) +
+            (unitGst ? '<span class="gst-line">+ ' + APP.money(unitGst) + ' GST (' + SHOP.GST + '%)</span>' : '') + '</td>' +
             '<td data-label="Quantity"><div class="stepper">' +
             '<button type="button" data-step="-1" data-k="' + k + '" aria-label="Decrease">-</button>' +
             '<input type="number" min="1" max="999" value="' + i.qty + '" data-k="' + k + '" aria-label="Quantity">' +
             '<button type="button" data-step="1" data-k="' + k + '" aria-label="Increase">+</button></div></td>' +
-            '<td data-label="Subtotal" class="amount">' + APP.money(price * i.qty) + '</td></tr>';
+            '<td data-label="Subtotal" class="amount">' + APP.money(price * i.qty) +
+            (lineGst ? '<span class="gst-line">' + APP.money(price * i.qty + lineGst) + ' incl. GST</span>' : '') + '</td></tr>';
     }
 
     function render() {
@@ -165,7 +169,18 @@
             couponNote = '';
             render();
         }
-        if (t.dataset.step) setQty(+t.dataset.k, SHOP.items()[t.dataset.k].qty + +t.dataset.step);
+        if (t.dataset.step) {
+            var items = SHOP.items(),
+                k = +t.dataset.k;
+            /* "-" at quantity 1 removes the product */
+            if (+t.dataset.step < 0 && items[k].qty <= 1) {
+                items.splice(k, 1);
+                APP.write('enquiry', items);
+                render();
+            } else {
+                setQty(k, items[k].qty + +t.dataset.step);
+            }
+        }
         if (t.id === 'clear' && confirm('Remove all products from your cart?')) {
             APP.write('enquiry', []);
             render();

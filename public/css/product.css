@@ -111,3 +111,107 @@ body.pdp, .pdp .header { background: #fff; }
 .packs.plain legend span { display: block; margin-top: 14px; }
 
 [hidden] { display: none !important; }
+
+/* ---------- 22 Dec 2026 ---------- */
+
+/* A Series description: product photo on the left, hydrotherapy packages on the right */
+.hydro-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.hydro-photo {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hydro-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+}
+
+.hydro-eyebrow {
+  display: block;
+  letter-spacing: .18em;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hydro-copy h3 {
+  margin: 4px 0 8px;
+  font-size: 1.35rem;
+}
+
+.hydro-intro {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.hydro-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.hydro-row svg,
+.hydro-blank {
+  display: block;
+  width: 80px;
+  height: 48px;
+}
+
+.hydro-row ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: .88rem;
+}
+
+.hydro-row .tub {
+  fill: #f4f6f8;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.hydro-row .jet {
+  fill: var(--kota-deep, #1d55a5);
+}
+
+.hydro-row .spine {
+  fill: var(--gold-deep, #c9962a);
+}
+
+.hydro-row .air {
+  fill: #7fb8e6;
+}
+
+.hydro-row .light {
+  fill: #ffd34d;
+  stroke: #e6a800;
+  stroke-width: 1;
+}
+
+.hydro-compare {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .hydro-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
