@@ -25,20 +25,11 @@
         </div>
         <section class="block">
             <div class="wrap">
-                <div class="info-grid cert-grid">
-                    @foreach (range(1, 4) as $certificate)
-                        <article class="info-card contain">
-                            <a href="{{ asset('images/certificates/iso-9001-certificate.pdf') }}" target="_blank" rel="noopener"
-                                title="Open the certificate (PDF)"><img src="{{ asset('images/certificates/iso-9001.jpg') }}"
-                                    alt="ISO 9001:2015 Quality Management System" loading="lazy"></a>
-                            <div>
-                                <h3>ISO 9001:2015 Quality Management System</h3>
-                                <p>Certified by Toris Management Pvt. Ltd. Certificate No. 1128Q706826, valid until 27
-                                    November 2027. Click the certificate to open the PDF.</p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                @if ($certificates->isEmpty())
+                    <p class="center">Our certificates will be listed here soon.</p>
+                @else
+                    @include('partials.certificates')
+                @endif
             </div>
         </section>
     </main>

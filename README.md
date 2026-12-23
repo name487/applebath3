@@ -184,6 +184,14 @@ The shop is emailed each new request. Staff answer it under **Returns & cancella
 - **Refund:** for orders paid online, tick **Send the refund through Razorpay** to send it back to the customer's card, UPI or bank. For cash-on-delivery orders, pay the refund yourself and record the amount. A full refund marks the order's payment as **Refunded**.
 - Marking an order **Delivered** starts its return window.
 
+## Certificates
+
+Certificates are managed under **Website > Certificates** in the admin panel. Each one has a title, a description, an image (JPG, PNG or WebP, up to 4 MB) and an optional PDF (up to 10 MB) that opens when visitors click it.
+
+- The **Certificates** page shows every certificate marked **Show on the website**, in the chosen order.
+- The **home page** shows the first 4 that are also marked **Also show on the home page**. With none, the home page section is hidden.
+- Uploads are saved in `public/images/uploads/certificates/`. Replacing or deleting a certificate deletes its old uploads. The ISO 9001 certificate that came with the site is added when you run `php artisan migrate`.
+
 ## Invoices
 
 On an order in the admin panel, **Download invoice** saves a one-page tax invoice PDF with the AVIVO logo. It shows the seller and buyer (with GSTINs), the order and payment status, the products, the taxable value, GST and the total in words.
