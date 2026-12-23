@@ -88,3 +88,4 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
   .side nav .group { display: none; }
   main { padding: 18px 14px 40px; }
 }
+.btn:disabled, button.btn:disabled { opacity: .45; cursor: not-allowed; }

@@ -102,7 +102,12 @@
                     'Send on WhatsApp') + '</button>' : '') +
             '<button type="button" class="gold" data-send="email">' + (received ? 'Send Photos by Email' :
                 'Send by Email') + '</button>';
-        var message = received ?
+        var payment = order.payment || {};
+        var message = received && payment.paid ?
+            'We have received your payment and your order. Our team will call you to arrange delivery and installation.' :
+            received && payment.method === 'cod' && orderTotal() > 0 ?
+            'We have received your order. You will pay ' + APP.money(orderTotal()) + ' on delivery. Our team will call you to confirm it.' :
+            received ?
             'We have received your order request. Our team will contact you with a quotation.' :
             order.sent ? 'Press send in your ' + (order.sent === 'whatsapp' ? 'WhatsApp' : 'email app') +
             ' if you have not already. Once we receive your request, our team will contact you with a quotation.' :
@@ -124,7 +129,8 @@
                 month: 'long',
                 year: 'numeric'
             }) + '</b></li><li>Email<b>' + esc(order.details.email) + '</b></li><li>Total<b>' + APP.money(
-        orderTotal()) + '</b></li></ul>' +
+        orderTotal()) + '</b></li>' + (payment.method ? '<li>Payment<b>' + (payment.paid ? 'Paid online' :
+            'Cash on delivery') + '</b></li>' : '') + '</ul>' +
             '<div class="two"><div><h2>Order Details</h2><ul class="summary-list">' + order.items.map(function(i) {
                 return '<li><img src="' + esc(i.image) + '" alt=""><div><a href="{{ route('product') }}?id=' +
                     encodeURIComponent(i

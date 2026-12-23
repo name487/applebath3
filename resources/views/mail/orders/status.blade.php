@@ -20,6 +20,10 @@ There is an update on your order **{{ $order->reference }}**.
 @endswitch
 
 **Status:** {{ $order->status->customerLabel() }}
+@if ($order->trackingUrl())
+
+**Courier:** {{ $order->courier_name }}, tracking number {{ $order->awb_code }}. [Track your parcel]({{ $order->trackingUrl() }})
+@endif
 
 @if ($order->customer_id)
 <x-mail::button :url="route('account.orders.show', $order->reference)">

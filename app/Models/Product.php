@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 #[Fillable([
     'slug', 'name', 'category_id', 'shape', 'series', 'sizes', 'images', 'drawing_count',
     'description', 'specs', 'tags', 'prices', 'is_active', 'position',
+    'ship_weight', 'ship_length', 'ship_breadth', 'ship_height',
 ])]
 class Product extends Model
 {
@@ -48,6 +49,10 @@ class Product extends Model
             'prices' => 'array',
             'drawing_count' => 'integer',
             'is_active' => 'boolean',
+            'ship_weight' => 'float',
+            'ship_length' => 'integer',
+            'ship_breadth' => 'integer',
+            'ship_height' => 'integer',
             'position' => 'integer',
         ];
     }
@@ -84,6 +89,24 @@ class Product extends Model
     public function scopeOrdered(Builder $query): void
     {
         $query->orderBy('position')->orderBy('id');
+    }
+
+    /**
+     * The packed size for the courier: kilograms and centimetres. Sizes not set on the
+     * product come from config('services.shiprocket.default_package').
+     *
+     * @return array{weight: float, length: int, breadth: int, height: int}
+     */
+    public function packageSize(): array
+    {
+        $default = config('services.shiprocket.default_package');
+
+        return [
+            'weight' => (float) ($this->ship_weight ?: $default['weight']),
+            'length' => (int) ($this->ship_length ?: $default['length']),
+            'breadth' => (int) ($this->ship_breadth ?: $default['breadth']),
+            'height' => (int) ($this->ship_height ?: $default['height']),
+        ];
     }
 
     /**

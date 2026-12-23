@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\ShipmentController;
 use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('orders/export', [OrderController::class, 'export'])->name('orders.export');
         Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
+        Route::post('orders/{order}/paid', [OrderController::class, 'markPaid'])->name('orders.paid');
+
+        Route::prefix('orders/{order}/shiprocket')->name('orders.shipment.')->group(function () {
+            Route::post('/', [ShipmentController::class, 'store'])->name('store');
+            Route::post('courier', [ShipmentController::class, 'assignCourier'])->name('courier');
+            Route::post('pickup', [ShipmentController::class, 'schedulePickup'])->name('pickup');
+            Route::post('label', [ShipmentController::class, 'label'])->name('label');
+            Route::post('track', [ShipmentController::class, 'track'])->name('track');
+            Route::delete('/', [ShipmentController::class, 'destroy'])->name('destroy');
+        });
 
         Route::get('enquiries/export', [EnquiryController::class, 'export'])->name('enquiries.export');
         Route::resource('enquiries', EnquiryController::class)->only(['index', 'show', 'update']);

@@ -78,6 +78,79 @@
         </section>
     </div>
 
+    <div class="grid two">
+        <section class="card">
+            <h2>Payment</h2>
+            <dl class="facts">
+                <dt>Method</dt><dd>{{ $order->payment_method === \App\Enums\PaymentMethod::Razorpay ? 'Online (Razorpay)' : 'Cash on delivery' }}</dd>
+                <dt>Status</dt><dd><span class="badge {{ $order->payment_status === \App\Enums\PaymentStatus::Paid ? 'confirmed' : 'new' }}">{{ $order->awaitsOnlinePayment() ? 'Awaiting online payment' : $order->payment_status->label() }}</span></dd>
+                @if ($order->paid_at)<dt>Paid on</dt><dd>{{ $order->paid_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }}</dd>@endif
+                @if ($order->razorpay_payment_id)<dt>Razorpay payment</dt><dd>{{ $order->razorpay_payment_id }}</dd>@endif
+                @if ($order->razorpay_order_id)<dt>Razorpay order</dt><dd class="small">{{ $order->razorpay_order_id }}</dd>@endif
+            </dl>
+            @if ($order->awaitsOnlinePayment())
+                <p class="small muted">The customer started paying online but did not finish. They can pay from their account, or you can call them.</p>
+            @endif
+            @if ($order->payment_status !== \App\Enums\PaymentStatus::Paid && $order->total > 0)
+                <form method="POST" action="{{ route('admin.orders.paid', $order) }}" onsubmit="return confirm('Mark {{ $order->reference }} as paid?')" style="margin-top:12px">
+                    @csrf
+                    <button class="btn ghost small" type="submit">Mark as paid (cash or UPI received)</button>
+                </form>
+            @endif
+        </section>
+
+        <section class="card">
+            <h2>Delivery (Shiprocket)</h2>
+            @error('shiprocket', 'shiprocket')<div class="errors" role="alert">{{ $message }}</div>@enderror
+            @unless ($shiprocketReady)
+                <p class="small muted">Shiprocket is not set up. Add SHIPROCKET_EMAIL and SHIPROCKET_PASSWORD to .env.</p>
+            @endunless
+            @if (! $order->shiprocket_order_id)
+                <p class="small muted">Check the packed size, then create the order in Shiprocket (pickup address "{{ config('services.shiprocket.pickup_location') }}").</p>
+                <form method="POST" action="{{ route('admin.orders.shipment.store', $order) }}">
+                    @csrf
+                    <div class="row2">
+                        <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" step="0.1" min="0.1" value="{{ old('weight', $package['weight']) }}" required></div>
+                        <div class="field"><label for="length">Length (cm)</label><input id="length" name="length" type="number" min="1" value="{{ old('length', $package['length']) }}" required></div>
+                        <div class="field"><label for="breadth">Breadth (cm)</label><input id="breadth" name="breadth" type="number" min="1" value="{{ old('breadth', $package['breadth']) }}" required></div>
+                        <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" min="1" value="{{ old('height', $package['height']) }}" required></div>
+                    </div>
+                    <button class="btn" type="submit" @disabled(! $shiprocketReady || $order->awaitsOnlinePayment() || $order->status === \App\Enums\OrderStatus::Cancelled)>Create Shiprocket order</button>
+                </form>
+            @else
+                <dl class="facts">
+                    <dt>Shiprocket order</dt><dd>{{ $order->shiprocket_order_id }} (shipment {{ $order->shiprocket_shipment_id }})</dd>
+                    <dt>Status</dt><dd>{{ $order->shipping_status ?: '—' }}</dd>
+                    @if ($order->awb_code)
+                        <dt>Courier</dt><dd>{{ $order->courier_name }}</dd>
+                        <dt>Tracking</dt><dd><a href="{{ $order->trackingUrl() }}" target="_blank" rel="noopener">{{ $order->awb_code }} ↗</a></dd>
+                    @endif
+                    @if ($order->pickup_scheduled_at)<dt>Pickup booked</dt><dd>{{ $order->pickup_scheduled_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }}</dd>@endif
+                </dl>
+                <div class="actions" style="margin-top:12px; flex-wrap:wrap">
+                    @if (! $order->awb_code)
+                        <form class="inline" method="POST" action="{{ route('admin.orders.shipment.courier', $order) }}">
+                            @csrf
+                            <label class="check small"><input type="hidden" name="notify_customer" value="0"><input type="checkbox" name="notify_customer" value="1" checked> Email the tracking number</label>
+                            <button class="btn" type="submit">Assign courier</button>
+                        </form>
+                    @else
+                        @unless ($order->pickup_scheduled_at)
+                            <form class="inline" method="POST" action="{{ route('admin.orders.shipment.pickup', $order) }}">@csrf<button class="btn" type="submit">Schedule pickup</button></form>
+                        @endunless
+                        <form class="inline" method="POST" action="{{ route('admin.orders.shipment.label', $order) }}" target="_blank">@csrf<button class="btn ghost" type="submit">Print label</button></form>
+                        <form class="inline" method="POST" action="{{ route('admin.orders.shipment.track', $order) }}">@csrf<button class="btn ghost" type="submit">Refresh tracking</button></form>
+                    @endif
+                    <form class="inline" method="POST" action="{{ route('admin.orders.shipment.destroy', $order) }}" onsubmit="return confirm('Cancel {{ $order->reference }} in Shiprocket?')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn danger small" type="submit">Cancel in Shiprocket</button>
+                    </form>
+                </div>
+            @endif
+        </section>
+    </div>
+
     <form class="card" method="POST" action="{{ route('admin.orders.update', $order) }}">
         @csrf
         @method('PUT')

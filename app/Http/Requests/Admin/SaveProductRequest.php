@@ -136,6 +136,10 @@ class SaveProductRequest extends FormRequest
             'new_images' => ['array', 'max:12'],
             'new_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'drawing_count' => ['required', 'integer', 'min:0', 'max:20'],
+            'ship_weight' => ['nullable', 'numeric', 'min:0.1', 'max:2000'],
+            'ship_length' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'ship_breadth' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'ship_height' => ['nullable', 'integer', 'min:1', 'max:1000'],
             'position' => ['required', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['boolean'],
         ];

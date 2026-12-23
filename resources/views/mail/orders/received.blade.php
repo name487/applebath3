@@ -34,7 +34,9 @@ Placed on {{ $order->created_at->timezone(config('shop.timezone'))->format('j M 
 **Total:** {{ $money($order->total) }}
 @endif
 
-Prices are as shown on the website when the order was placed. Confirm them in the quotation.
+**Payment:** {{ $order->payment_method->label() }}, {{ strtolower($order->payment_status->label()) }}{{ $order->razorpay_payment_id ? ' (Razorpay payment '.$order->razorpay_payment_id.')' : '' }}
+
+Prices are as shown on the website when the order was placed.
 
 ## Customer details
 

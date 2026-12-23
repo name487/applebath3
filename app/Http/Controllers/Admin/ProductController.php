@@ -129,6 +129,10 @@ class ProductController extends Controller
             'prices' => $data['prices'],
             'is_active' => $data['is_active'],
             'position' => $data['position'],
+            'ship_weight' => $data['ship_weight'] ?? null,
+            'ship_length' => $data['ship_length'] ?? null,
+            'ship_breadth' => $data['ship_breadth'] ?? null,
+            'ship_height' => $data['ship_height'] ?? null,
         ];
     }
 

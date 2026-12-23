@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Mail\OrderStatusChanged;
 use App\Models\Order;
 use App\Support\MailAfterResponse;
+use App\Support\Shiprocket;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,6 +37,8 @@ class OrderController extends Controller
         return view('admin.orders.show', [
             'order' => $order,
             'statuses' => OrderStatus::cases(),
+            'package' => Shiprocket::packageFor($order),
+            'shiprocketReady' => Shiprocket::isConfigured(),
         ]);
     }
 
@@ -63,6 +67,20 @@ class OrderController extends Controller
 
         return redirect()->route('admin.orders.show', $order)
             ->with('status', $emailCustomer ? "Order updated. {$order->email} was emailed about the change." : 'Order updated.');
+    }
+
+    /**
+     * Record that cash on delivery (or a bank transfer) was received.
+     */
+    public function markPaid(Order $order): RedirectResponse
+    {
+        if ($order->payment_status === PaymentStatus::Paid) {
+            return redirect()->route('admin.orders.show', $order)->with('status', 'This order is already marked as paid.');
+        }
+
+        $order->update(['payment_status' => PaymentStatus::Paid, 'paid_at' => now()]);
+
+        return redirect()->route('admin.orders.show', $order)->with('status', 'The order is marked as paid.');
     }
 
     /**

@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\PaymentMethod;
 use App\Models\Product;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 class StoreOrderRequest extends FormRequest
@@ -66,6 +68,8 @@ class StoreOrderRequest extends FormRequest
             'bill.included' => ['nullable', 'boolean'],
             'bill.gst' => ['nullable', 'integer', 'min:0'],
             'bill.total' => ['nullable', 'integer', 'min:0'],
+
+            'payment_method' => ['nullable', Rule::enum(PaymentMethod::class)],
         ];
     }
 

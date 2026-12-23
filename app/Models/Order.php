@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +16,11 @@ use Illuminate\Support\Str;
 #[Fillable([
     'customer_id', 'reference', 'name', 'phone', 'email', 'company', 'address', 'city', 'state', 'pin', 'gstin',
     'details', 'items', 'bill', 'total', 'ip_address', 'status', 'admin_notes',
+    'payment_method', 'payment_status', 'payment_token', 'razorpay_order_id', 'razorpay_payment_id', 'paid_at',
+    'shiprocket_order_id', 'shiprocket_shipment_id', 'awb_code', 'courier_name', 'shipping_status', 'label_url',
+    'pickup_scheduled_at',
 ])]
+#[Hidden(['payment_token'])]
 class Order extends Model
 {
     /** @use HasFactory<OrderFactory> */
@@ -24,6 +31,8 @@ class Order extends Model
      */
     protected $attributes = [
         'status' => 'new',
+        'payment_method' => 'cod',
+        'payment_status' => 'unpaid',
     ];
 
     /**
@@ -39,6 +48,12 @@ class Order extends Model
             'items' => 'array',
             'bill' => 'array',
             'total' => 'integer',
+            'payment_method' => PaymentMethod::class,
+            'payment_status' => PaymentStatus::class,
+            'paid_at' => 'datetime',
+            'shiprocket_order_id' => 'integer',
+            'shiprocket_shipment_id' => 'integer',
+            'pickup_scheduled_at' => 'datetime',
         ];
     }
 
@@ -52,6 +67,56 @@ class Order extends Model
         } while (static::where('reference', $reference)->exists());
 
         return $reference;
+    }
+
+    /**
+     * Whether the customer still has to pay online for this order.
+     */
+    public function awaitsOnlinePayment(): bool
+    {
+        return $this->payment_method === PaymentMethod::Razorpay && $this->payment_status === PaymentStatus::Unpaid;
+    }
+
+    /**
+     * Whether the order may be paid online: it has a price and is not paid or cancelled.
+     */
+    public function canBePaidOnline(): bool
+    {
+        return $this->total > 0
+            && $this->payment_status === PaymentStatus::Unpaid
+            && $this->status !== OrderStatus::Cancelled;
+    }
+
+    /**
+     * Record a successful online payment. A new order moves to "Confirmed".
+     *
+     * Returns false when the order was already paid, so the browser and Razorpay's
+     * webhook can both report the same payment without sending emails twice.
+     */
+    public function markPaid(string $razorpayPaymentId): bool
+    {
+        $updated = static::whereKey($this->getKey())
+            ->where('payment_status', '!=', PaymentStatus::Paid->value)
+            ->update([
+                'payment_method' => PaymentMethod::Razorpay->value,
+                'payment_status' => PaymentStatus::Paid->value,
+                'razorpay_payment_id' => $razorpayPaymentId,
+                'paid_at' => now(),
+                'status' => $this->status === OrderStatus::New ? OrderStatus::Confirmed->value : $this->status->value,
+                'updated_at' => now(),
+            ]);
+
+        $this->refresh();
+
+        return $updated === 1;
+    }
+
+    /**
+     * The page where the customer can follow the parcel, once a courier is assigned.
+     */
+    public function trackingUrl(): ?string
+    {
+        return $this->awb_code ? 'https://shiprocket.co/tracking/'.rawurlencode($this->awb_code) : null;
     }
 
     /**

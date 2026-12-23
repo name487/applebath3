@@ -120,15 +120,20 @@
                     <aside class="totals">
                         <h2>Your Order</h2>
                         <div id="summary"></div>
-                        <div class="pay"><b>Payment</b>
-                            <p>No payment is taken online. Our team will send a written quotation with prices, taxes,
-                                delivery
-                                charges and payment terms.</p>
-                        </div><label class="check"><input type="checkbox" required> <span>I have read and agree to the
+                        <fieldset class="pay" id="payment">
+                            <legend>Payment</legend>
+                            @if ($onlinePayment)
+                                <label class="pay-option"><input type="radio" name="payment_method" value="razorpay" checked>
+                                    <span><b>Pay online</b><small>UPI, cards, net banking and wallets, secured by Razorpay</small></span></label>
+                            @endif
+                            <label class="pay-option"><input type="radio" name="payment_method" value="cod" @checked(! $onlinePayment)>
+                                <span><b>Cash on delivery</b><small>Pay the courier in cash or UPI when your order arrives</small></span></label>
+                            <p class="note" id="pay-note" hidden>Some products are priced on request, so online payment is not available.
+                                Place the order and our team will confirm the price before delivery.</p>
+                        </fieldset><label class="check"><input type="checkbox" required> <span>I have read and agree to the
                                 <a href="{{ route('terms-and-conditions') }}" target="_blank">terms and conditions</a> and <a
                                     href="{{ route('privacy-policy') }}" target="_blank">privacy policy</a>
-                                <b>*</b></span></label><button class="gold wide" type="submit">Place Order
-                            Request</button>
+                                <b>*</b></span></label><button class="gold wide" type="submit">Place Order</button>
                     </aside>
                 </form>
             </div>
@@ -160,7 +165,92 @@
             }).join('') + '</ul><dl><dt>Total quantity</dt><dd>' + SHOP.quantity(c) +
             '</dd>' + SHOP.billRows(SHOP.bill(APP.total(c), SHOP.coupon())) +
             '</dl><p><a href="{{ route('cart') }}">Edit cart</a></p>';
+        paymentChoices(APP.total(c) > 0);
         return true;
+    }
+
+    /* Online payment needs a price: with a "Price on Request" product only cash on delivery is offered */
+    function paymentChoices(priced) {
+        var online = form.querySelector('input[name="payment_method"][value="razorpay"]'),
+            cod = form.querySelector('input[name="payment_method"][value="cod"]');
+        document.getElementById('pay-note').hidden = priced || !online;
+        if (!online) return;
+        online.disabled = !priced;
+        if (!priced) cod.checked = true;
+    }
+
+    var RAZORPAY_SCRIPT = 'https://checkout.razorpay.com/v1/checkout.js';
+
+    function loadRazorpay(done) {
+        if (window.Razorpay) return done(true);
+        var tag = document.createElement('script');
+        tag.src = RAZORPAY_SCRIPT;
+        tag.onload = function() { done(!!window.Razorpay); };
+        tag.onerror = function() { done(false); };
+        document.head.appendChild(tag);
+    }
+
+    /* Open Razorpay Checkout. A successful payment is confirmed on the server before the thank-you page. */
+    function pay(options, order, details, token) {
+        loadRazorpay(function(ready) {
+            if (!ready) {
+                unpaid(options, order, details, token, 'The payment window could not be opened. Check your internet connection and try again.');
+                return;
+            }
+            var checkout = new Razorpay(Object.assign({}, options, {
+                handler: function(response) {
+                    showStatus('Confirming your payment...');
+                    APP.post('orders/' + encodeURIComponent(order.ref) + '/payment/verify', Object.assign({
+                        payment_token: token
+                    }, response), function(status, body) {
+                        if (status === 200) {
+                            order.payment = { method: 'razorpay', paid: true };
+                            finish(order, details);
+                        } else {
+                            unpaid(options, order, details, token, (body && body.message) ||
+                                'We could not confirm your payment. If money was taken, contact us with your order reference.');
+                        }
+                    });
+                },
+                modal: {
+                    ondismiss: function() {
+                        unpaid(options, order, details, token, 'The payment was not completed.');
+                    }
+                }
+            }));
+            checkout.open();
+        });
+    }
+
+    function showStatus(text) {
+        document.getElementById('area').innerHTML = '<div class="pay-wait"><p>' + esc(text) + '</p></div>';
+    }
+
+    /* The order is saved but not paid: pay again, or keep it as cash on delivery */
+    function unpaid(options, order, details, token, reason) {
+        APP.write('enquiry', []);
+        SHOP.save('coupon', '');
+        document.getElementById('area').innerHTML = '<div class="pay-wait"><h2>Your order is saved but not paid yet</h2><p>' +
+            esc(reason) + ' Your order reference is <b>' + esc(order.ref) + '</b>.</p><div class="ready-buttons">' +
+            '<button type="button" class="gold" id="payAgain">Pay ' + APP.money(order.bill.total) + ' now</button>' +
+            '<button type="button" class="btn ghost" id="payLater">Pay on delivery instead</button></div></div>';
+        document.getElementById('payAgain').onclick = function() {
+            pay(options, order, details, token);
+        };
+        document.getElementById('payLater').onclick = function() {
+            this.disabled = true;
+            APP.post('orders/' + encodeURIComponent(order.ref) + '/payment/cod', {
+                payment_token: token
+            }, function(status, body) {
+                if (status === 200) {
+                    order.payment = { method: 'cod', paid: false };
+                    finish(order, details);
+                } else {
+                    alert((body && body.message) || 'Please try again, or contact us with your order reference.');
+                    document.getElementById('payLater').disabled = false;
+                }
+            });
+        };
     }
     if (render()) {
         var saved = SHOP.load(KEY) || {};
@@ -196,6 +286,8 @@
             /* a time of day means nothing without a day */
             if (!details.day) delete details.slot;
             if (photos.files.length) details.photos = photos.files.length + ' to be attached';
+            var method = details.payment_method || 'cod';
+            delete details.payment_method;
             if (!details.name || !details.address || !details.city) {
                 alert('Please fill in your name, address and city.');
                 return;
@@ -225,14 +317,15 @@
             order.bill = SHOP.bill(APP.total(items), SHOP.coupon());
             var button = form.querySelector('[type="submit"]');
             button.disabled = true;
-            button.textContent = 'Placing order...';
+            button.textContent = method === 'razorpay' ? 'Opening payment...' : 'Placing order...';
             APP.post('orders', {
                 details: details,
                 items: order.items,
-                bill: order.bill
+                bill: order.bill,
+                payment_method: method
             }, function(status, body) {
                 button.disabled = false;
-                button.textContent = 'Place Order Request';
+                button.textContent = 'Place Order';
                 if (status === 422) {
                     alert(APP.firstError(body) || 'Please check your details and try again.');
                     return;
@@ -245,11 +338,20 @@
                     alert('This page was open for a long time. Please reload the page and place your order again. Your cart is kept.');
                     return;
                 }
+                if (status === 503) {
+                    alert((body && body.message) || 'Online payment could not be started. Please try again, or choose cash on delivery.');
+                    return;
+                }
                 /* saved on the server: it has been emailed to us. Otherwise the customer sends it from the next page. */
                 if (status === 201 && body && body.reference) {
                     order.ref = body.reference;
                     order.sent = 'website';
                     if (body.bill) order.bill = body.bill;
+                    order.payment = { method: method, paid: false };
+                    if (body.payment) {
+                        pay(body.payment, order, details, body.payment_token);
+                        return;
+                    }
                 }
                 finish(order, details);
             });

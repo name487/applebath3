@@ -146,6 +146,19 @@
             </div>
         </section>
 
+        <section class="card">
+            <h2>Packed size for delivery</h2>
+            <p class="hint">The box as the courier sees it, used for Shiprocket. Leave empty to use the default
+                ({{ config('services.shiprocket.default_package.weight') }} kg,
+                {{ config('services.shiprocket.default_package.length') }} × {{ config('services.shiprocket.default_package.breadth') }} × {{ config('services.shiprocket.default_package.height') }} cm).</p>
+            <div class="row2">
+                <div class="field"><label for="ship_weight">Weight (kg)</label><input id="ship_weight" name="ship_weight" type="number" step="0.1" min="0.1" value="{{ old('ship_weight', $product->ship_weight) }}"></div>
+                <div class="field"><label for="ship_length">Length (cm)</label><input id="ship_length" name="ship_length" type="number" min="1" value="{{ old('ship_length', $product->ship_length) }}"></div>
+                <div class="field"><label for="ship_breadth">Breadth (cm)</label><input id="ship_breadth" name="ship_breadth" type="number" min="1" value="{{ old('ship_breadth', $product->ship_breadth) }}"></div>
+                <div class="field"><label for="ship_height">Height (cm)</label><input id="ship_height" name="ship_height" type="number" min="1" value="{{ old('ship_height', $product->ship_height) }}"></div>
+            </div>
+        </section>
+
         @if ($categories->flatMap->subcategories->isNotEmpty())
             <section class="card">
                 <h2>Also show in</h2>

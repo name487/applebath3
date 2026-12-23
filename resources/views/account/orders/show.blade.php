@@ -41,6 +41,36 @@
         @endif
     </section>
 
+    <div class="acc-two">
+        <section class="acc-panel">
+            <h2>Payment</h2>
+            <dl class="facts">
+                <dt>Method</dt><dd>{{ $order->payment_method === \App\Enums\PaymentMethod::Razorpay ? 'Online (Razorpay)' : 'Cash on delivery' }}</dd>
+                <dt>Status</dt><dd>{{ $order->payment_status === \App\Enums\PaymentStatus::Paid ? 'Paid' : ($order->awaitsOnlinePayment() ? 'Not paid yet' : 'Pay on delivery') }}</dd>
+                @if ($order->paid_at)<dt>Paid on</dt><dd>{{ $order->paid_at->timezone(config('shop.timezone'))->format('j M Y') }}</dd>@endif
+            </dl>
+            @if ($order->canBePaidOnline() && $onlinePayment)
+                <p class="note">{{ $order->awaitsOnlinePayment() ? 'Your online payment was not completed.' : 'You can also pay now instead of on delivery.' }}</p>
+                <button class="gold" type="button" id="payNow" data-start="{{ route('payments.start', $order->reference) }}"
+                    data-verify="{{ route('payments.verify', $order->reference) }}">Pay {{ Money::format($order->total) }} now</button>
+                <p class="note" id="payNote" role="status"></p>
+            @endif
+        </section>
+        <section class="acc-panel">
+            <h2>Delivery</h2>
+            @if ($order->awb_code)
+                <dl class="facts">
+                    <dt>Courier</dt><dd>{{ $order->courier_name }}</dd>
+                    <dt>Tracking no.</dt><dd>{{ $order->awb_code }}</dd>
+                    @if ($order->shipping_status)<dt>Status</dt><dd>{{ $order->shipping_status }}</dd>@endif
+                </dl>
+                <a class="btn ghost small" href="{{ $order->trackingUrl() }}" target="_blank" rel="noopener">Track your parcel ↗</a>
+            @else
+                <p class="note">Your tracking number appears here once a courier has your order.</p>
+            @endif
+        </section>
+    </div>
+
     <section class="acc-panel">
         <h2>Products</h2>
         <ul class="order-items">
@@ -93,6 +123,41 @@
             </dl>
         </section>
     </div>
+
+    @if ($order->canBePaidOnline() && $onlinePayment)
+        <script>
+            document.getElementById('payNow').addEventListener('click', function() {
+                var button = this, note = document.getElementById('payNote');
+                button.disabled = true;
+                note.textContent = 'Opening payment...';
+                APP.post(button.dataset.start, {}, function(status, body) {
+                    if (status !== 200 || !body.payment) {
+                        button.disabled = false;
+                        note.textContent = (body && body.message) || 'Online payment could not be started. Please try again later.';
+                        return;
+                    }
+                    var open = function() {
+                        new Razorpay(Object.assign({}, body.payment, {
+                            handler: function(response) {
+                                note.textContent = 'Confirming your payment...';
+                                APP.post(button.dataset.verify, response, function(status, result) {
+                                    if (status === 200) location.reload();
+                                    else note.textContent = (result && result.message) || 'We could not confirm the payment.';
+                                });
+                            },
+                            modal: { ondismiss: function() { button.disabled = false; note.textContent = 'The payment was not completed.'; } }
+                        })).open();
+                    };
+                    if (window.Razorpay) return open();
+                    var tag = document.createElement('script');
+                    tag.src = 'https://checkout.razorpay.com/v1/checkout.js';
+                    tag.onload = open;
+                    tag.onerror = function() { button.disabled = false; note.textContent = 'The payment window could not be opened.'; };
+                    document.head.appendChild(tag);
+                });
+            });
+        </script>
+    @endif
 
     <p class="note">Questions about this order? <a href="{{ route('contact') }}">Contact us</a> or email
         <a href="mailto:{{ $site['email'] }}?subject={{ rawurlencode('Order '.$order->reference) }}">{{ $site['email'] }}</a> and mention {{ $order->reference }}.</p>

@@ -2,7 +2,7 @@
 
 The website for **AVIVO** bathtubs, whirlpool systems, steam generators and shower products by Apple Thermo Sanitation Pvt Ltd, Mumbai.
 
-Visitors browse the catalogue, compare models, add products to a cart and place an **order request**. No payment is taken online: the team replies with a written quotation. Every contact form sends an **enquiry**. Order requests and enquiries are saved in the database and emailed to the shop.
+Visitors browse the catalogue, compare models, add products to a cart and place an **order**, paying online with Razorpay or in cash on delivery. Orders are delivered through Shiprocket. Products priced on request become an order request and the team replies with a quotation. Every contact form sends an **enquiry**. Order requests and enquiries are saved in the database and emailed to the shop.
 
 Staff run the site from the **admin panel** at `/admin`: they follow up orders and enquiries and edit products, prices, categories, coupons and company details.
 
@@ -12,7 +12,8 @@ Built with Laravel 13 on PHP 8.3.
 
 - Product catalogue with categories and sub-categories, search, quick view and product pages with sizes, colours and A Series hydromassage packages
 - Wishlist and cart, stored in the visitor's browser
-- Checkout with GST, coupon codes and a choice of installation day
+- Checkout with GST, coupon codes, a choice of installation day, and payment online (Razorpay) or cash on delivery
+- Delivery through Shiprocket: create the shipment, assign a courier, book the pickup, print the label and track the parcel from the admin panel
 - Guides: Find Your Fit, Hydrotherapy, Steam, Customize, Plumbing Guide, Product Care, Warranty
 - Company pages: About, Our Story, Projects, Certificates, News, For Professionals, Contact
 - Google Translate in the top bar
@@ -54,6 +55,12 @@ Set these in `.env`:
 | `MAIL_MAILER` and `MAIL_*` | The mail server. With `log` (the default), emails are only written to `storage/logs/laravel.log` |
 | `MAIL_FROM_ADDRESS` | The address order, enquiry and account emails are sent from |
 | `SHOP_NOTIFY_EMAIL` | Where order requests and enquiries are emailed. Default: `info@applebath.com` |
+| `RAZORPAY_KEY`, `RAZORPAY_SECRET` | Razorpay API keys (Account & Settings > API keys). Test keys start with `rzp_test_`. Without them checkout offers cash on delivery only |
+| `RAZORPAY_WEBHOOK_SECRET` | The secret of the Razorpay webhook (see [Payments](#payments)) |
+| `SHIPROCKET_EMAIL`, `SHIPROCKET_PASSWORD` | The Shiprocket API user (Settings > API). Put a password with `#`, `$` or `&` in single quotes |
+| `SHIPROCKET_PICKUP_LOCATION` | The name of the pickup address in Shiprocket that orders are collected from. Default: `work` |
+| `SHIPROCKET_WAREHOUSE_*`, `SHIPROCKET_COMPANY_NAME` | The warehouse address, used by `php artisan shiprocket:check --add-pickup` to create that pickup address |
+| `SHIPROCKET_DEFAULT_WEIGHT`, `_LENGTH`, `_BREADTH`, `_HEIGHT` | Packed size (kg and cm) for products without their own. Defaults: 40 kg, 175 × 85 × 65 cm |
 
 Installation-day settings and holidays are in `config/shop.php`. Checkout offers days starting 7 days ahead and skips Sundays and the listed holidays, so keep the holiday list up to date.
 
@@ -135,9 +142,33 @@ Shoppers can create an account at `/register` and sign in at `/login`. The perso
 
 These emails, and the order emails below, need a working mail server (`MAIL_MAILER` in `.env`). With `log`, they are written to `storage/logs/laravel.log`.
 
+## Payments
+
+Checkout offers **Pay online** (Razorpay: UPI, cards, net banking, wallets) and **Cash on delivery**. Online payment is hidden when the Razorpay keys are missing, and disabled when the cart has a "Price on Request" product.
+
+- **Online:** the order is saved with a Razorpay order for the exact total, and Razorpay's payment window opens. When the customer pays, the server checks Razorpay's signature, marks the order **paid** and **confirmed**, and only then sends the emails.
+- **Payment not finished:** the customer sees "Your order is saved but not paid yet" with **Pay now** and **Pay on delivery instead**. Signed-in customers can also pay later from the order page in their account. Staff see "Awaiting online payment".
+- **Cash on delivery:** the order is emailed straight away. When the money is collected, press **Mark as paid** on the order in the admin panel.
+- **Webhook (recommended):** in Razorpay, Settings > Webhooks, add `https://your-site/razorpay/webhook` with the events `payment.captured` and `order.paid`, choose a secret and put it in `RAZORPAY_WEBHOOK_SECRET`. It records payments when the customer closes the page right after paying.
+- Refunds are made in the Razorpay dashboard.
+
+Switch to live keys (`rzp_live_...`) when you are ready to take real payments.
+
+## Delivery (Shiprocket)
+
+1. Fill in the `SHIPROCKET_*` settings, then run `php artisan shiprocket:check`. It signs in and lists your pickup addresses. If the one named in `SHIPROCKET_PICKUP_LOCATION` is missing, run `php artisan shiprocket:check --add-pickup` to create it from the warehouse address.
+2. Set each product's **packed size for delivery** in the admin panel (weight and box size). Products without one use the defaults.
+3. On an order, under **Delivery (Shiprocket)**:
+   - **Create Shiprocket order**: check the weight and box size first. Cash-on-delivery orders are sent as COD for the order total, paid orders as prepaid. Orders still waiting for online payment, and cancelled orders, cannot be sent.
+   - **Assign courier**: Shiprocket picks the courier and gives the tracking number (AWB). The customer is emailed it unless you untick the box.
+   - **Schedule pickup**, **Print label**, **Refresh tracking** and **Cancel in Shiprocket**.
+4. The customer sees the courier, tracking number and a **Track your parcel** link on their order page.
+
+Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page.
+
 ## Orders and enquiries
 
-- Checkout sends `POST /orders`. The order is saved in the `orders` table with a reference such as `ABT-20261221-K7Q2` and emailed to `SHOP_NOTIFY_EMAIL`.
+- Checkout sends `POST /orders`. The order is saved in the `orders` table with a reference such as `ABT-20261221-K7Q2` and emailed to `SHOP_NOTIFY_EMAIL` (online orders once they are paid).
 - Every contact form (Contact, Customize, Steam, For Professionals, the product page popup) sends `POST /enquiries`, saved in the `enquiries` table and emailed the same way.
 - Replying to either email answers the customer.
 - The customer also gets an email confirming their order request, with the products, the estimated total and what happens next. Replying to it reaches `SHOP_NOTIFY_EMAIL`.
@@ -175,11 +206,12 @@ vendor/bin/pint
 ## Deploying
 
 1. Upload the code and run `composer install --no-dev --optimize-autoloader`.
-2. Create `.env` with `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `APP_KEY`, the database and the mail settings.
+2. Create `.env` with `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `APP_KEY`, the database, the mail settings, and the Razorpay and Shiprocket settings.
 3. Run `php artisan migrate --force`, then `php artisan db:seed --force` the first time only, to import the catalogue.
 4. Create a staff account with `php artisan admin:create`.
 5. Point the web server's document root at the `public/` folder, and make sure the web server can write to `storage/` and `public/images/uploads/`.
 6. Optionally run `php artisan config:cache` and `php artisan route:cache`.
+7. Add the Razorpay webhook (see [Payments](#payments)) and run `php artisan shiprocket:check`.
 
 ## License
 

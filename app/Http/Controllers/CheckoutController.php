@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Razorpay;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,6 +19,7 @@ class CheckoutController extends Controller
         return view('pages.checkout', [
             'installationDays' => $this->installationDays(),
             'customerDetails' => $request->user('customer')?->checkoutDetails() ?? [],
+            'onlinePayment' => Razorpay::isConfigured(),
         ]);
     }
 

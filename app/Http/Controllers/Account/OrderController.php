@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Account;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Support\Razorpay;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -27,6 +28,6 @@ class OrderController extends Controller
         /** @var Order $order */
         $order = $request->user('customer')->orders()->where('reference', $reference)->firstOrFail();
 
-        return view('account.orders.show', ['order' => $order]);
+        return view('account.orders.show', ['order' => $order, 'onlinePayment' => Razorpay::isConfigured()]);
     }
 }

@@ -5,7 +5,13 @@
 <x-mail::message>
 # Thank you, {{ $order->name }}
 
+@if ($order->payment_status === \App\Enums\PaymentStatus::Paid)
+We have received your order **{{ $order->reference }}** and your payment of **{{ $money($order->total) }}**. Our team will call you to arrange delivery and installation.
+@elseif ($order->total > 0)
+We have received your order **{{ $order->reference }}**. You will pay **{{ $money($order->total) }}** on delivery. Our team will call you to confirm the order and arrange delivery.
+@else
 We have received your order request **{{ $order->reference }}**. No payment has been taken. Our team will contact you with a written quotation showing the final price, taxes, delivery charges and payment terms.
+@endif
 
 <x-mail::table>
 | Product | Qty | Amount |
@@ -21,7 +27,9 @@ We have received your order request **{{ $order->reference }}**. No payment has 
 **Coupon {{ $order->bill['code'] }}:** - {{ $money($order->bill['discount']) }}<br>
 @endif
 **{{ ! empty($order->bill['included']) ? 'Includes GST' : 'GST' }} {{ $order->bill['rate'] }}%:** {{ $money($order->bill['gst']) }}<br>
-**Estimated total:** {{ $money($order->bill['total']) }}
+**Total:** {{ $money($order->bill['total']) }}<br>
+**Payment:** {{ $order->payment_method->label() }}{{ $order->payment_status === \App\Enums\PaymentStatus::Paid && $order->razorpay_payment_id ? ' ('.$order->razorpay_payment_id.')' : '' }}
+
 @else
 Some products are priced on request. The full price will be in your quotation.
 @endif

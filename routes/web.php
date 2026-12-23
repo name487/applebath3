@@ -4,6 +4,7 @@ use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -79,6 +80,24 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Online payment (Razorpay)
+|--------------------------------------------------------------------------
+|
+| The checkout and the customer's order page start, confirm or give up an
+| online payment here. Razorpay also reports payments to the webhook.
+|
+*/
+
+Route::middleware('throttle:20,1')->prefix('orders/{reference}/payment')->name('payments.')->group(function () {
+    Route::post('start', [PaymentController::class, 'start'])->name('start');
+    Route::post('verify', [PaymentController::class, 'verify'])->name('verify');
+    Route::post('cod', [PaymentController::class, 'cashOnDelivery'])->name('cod');
+});
+
+Route::post('/razorpay/webhook', [PaymentController::class, 'webhook'])->name('razorpay.webhook');
 
 /*
 |--------------------------------------------------------------------------

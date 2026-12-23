@@ -239,7 +239,8 @@ class OrderTest extends TestCase
         $mail->assertSeeInHtml('Thank you, Asha Patel');
         $mail->assertSeeInHtml('Rio (A1)');
         $mail->assertSeeInHtml('₹1,18,000');
-        $mail->assertSeeInHtml('No payment has been taken');
+        $mail->assertSeeInHtml('You will pay');
+        $mail->assertSeeInHtml('Cash on delivery');
         $mail->assertSeeInHtml(route('register'));
 
         $accountOrder = Order::factory()->for(Customer::factory())->create();
