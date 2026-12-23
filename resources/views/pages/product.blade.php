@@ -356,7 +356,7 @@
                 dots += '<circle cx="' + x + '" cy="24" r="1.2" class="air"/><circle cx="' + (x + 4) + '" cy="28" r="1.2" class="air"/>';
             });
             if (has('lights')) dots += '<circle cx="68" cy="24" r="3.4" class="light"/>';
-            return '<svg viewBox="0 0 80 48" role="img" aria-label="' + esc(name) + ' jet layout"><rect x="3" y="3" width="74" height="42" rx="14" class="tub"/>' + dots + '</svg>';
+            return '<svg viewBox="0 0 80 48" role="img" aria-label="' + esc(name) + ' jet layout"><rect x="3" y="6" width="74" height="36" rx="18" class="tub"/>' + dots + '</svg>';
         }
 
         /* A Series tubs: product photo beside a short guide to the A1-A4 massage packages */
@@ -367,18 +367,15 @@
             var block = document.createElement('div');
             block.className = 'hydro-split';
             block.innerHTML = '<div class="hydro-photo"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
-                '<div class="hydro-copy"><small class="hydro-eyebrow">HYDROTHERAPY</small>' +
-                '<h3>The A Series. Water that works.</h3>' +
-                '<p class="hydro-intro">Add a massage package to the ' + esc(p.name) + ': each one builds on the acrylic tub with jets, controls and light.</p>' +
+                '<div class="hydro-copy"><small class="hydro-eyebrow">Hydrotherapy</small>' +
+                '<h3>The A Series.<br>Water that works.</h3>' +
+                '<p class="hydro-intro">Hydromassage packages for any built-in or corner Avivo, assembled and tested in our factory.</p>' +
                 rows.map(function(k) {
                     var known = /^A[123]$/.test(k[0]);
                     return '<div class="hydro-row">' + (known ? jetLayout(k[0], k[1]) : '<span class="hydro-blank" aria-hidden="true"></span>') +
-                        '<div><b>' + esc(k[0]) + '</b><ul>' + k[1].map(function(f) {
-                            return '<li>' + esc(f) + '</li>';
-                        }).join('') + '</ul></div></div>';
+                        '<div><b>' + esc(k[0]) + '</b><p>' + k[1].map(esc).join(', ') + '</p></div></div>';
                 }).join('') +
-                '<a class="hydro-compare" href="hydrotherapy#compare">Compare all three &rarr;</a></div>';
-            $('descTab').hidden = true;
+                '<a class="hydro-compare" href="hydrotherapy#compare">Compare all three</a></div>';
             $('descTab').insertAdjacentElement('afterend', block);
         }
         $('main').alt = p.name;

@@ -114,104 +114,143 @@ body.pdp, .pdp .header { background: #fff; }
 
 /* ---------- 22 Dec 2026 ---------- */
 
-/* A Series description: product photo on the left, hydrotherapy packages on the right */
+/* A Series description: one card, product photo on white (left) and the packages on stone (right) */
 .hydro-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-  margin-bottom: 24px;
-}
-
-.hydro-photo {
+  max-width: 770px;
+  margin: 22px auto 24px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
+  text-align: left;
+}
+
+.hydro-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
 }
 
 .hydro-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
   object-fit: contain;
   background: #fff;
 }
 
+.hydro-copy {
+  padding: 34px 30px 30px;
+  background: var(--acrylic);
+}
+
 .hydro-eyebrow {
   display: block;
-  letter-spacing: .18em;
-  font-size: .75rem;
-  font-weight: 700;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .hydro-copy h3 {
-  margin: 4px 0 8px;
-  font-size: 1.35rem;
+  margin: 14px 0 10px;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 .hydro-intro {
-  margin: 0 0 14px;
-  color: var(--muted);
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--ink);
 }
 
 .hydro-row {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-columns: 60px minmax(0, 1fr);
   gap: 14px;
-  align-items: start;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
+  align-items: center;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hydro-row:last-of-type {
+  border-bottom: 0;
 }
 
 .hydro-row svg,
 .hydro-blank {
   display: block;
-  width: 80px;
-  height: 48px;
+  width: 36px;
+  height: 22px;
+  margin: 0 auto;
 }
 
-.hydro-row ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
-  font-size: .88rem;
+.hydro-row b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: .95rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.hydro-row p {
+  margin: 0;
+  font-size: .7rem;
+  line-height: 1.75;
+  color: var(--muted);
 }
 
 .hydro-row .tub {
-  fill: #f4f6f8;
+  fill: #fff;
   stroke: var(--muted);
-  stroke-width: 1.5;
+  stroke-width: 2.5;
 }
 
-.hydro-row .jet {
-  fill: var(--kota-deep, #1d55a5);
-}
-
-.hydro-row .spine {
-  fill: var(--gold-deep, #c9962a);
-}
-
+.hydro-row .jet,
+.hydro-row .spine,
 .hydro-row .air {
-  fill: #7fb8e6;
+  fill: var(--muted);
 }
 
 .hydro-row .light {
-  fill: #ffd34d;
-  stroke: #e6a800;
-  stroke-width: 1;
+  fill: var(--gold-deep);
+  stroke: none;
 }
 
 .hydro-compare {
   display: inline-block;
-  margin-top: 12px;
-  font-weight: 600;
-  text-decoration: underline;
+  margin-top: 14px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.hydro-compare:hover {
+  color: var(--gold-deeper);
 }
 
 @media (max-width: 640px) {
   .hydro-split {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  }
+
+  .hydro-copy {
+    padding: 24px 20px;
   }
 }
