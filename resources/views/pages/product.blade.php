@@ -443,9 +443,8 @@
         }
 
         /* ---------- tabs ---------- */
-        $('optionList').innerHTML = packs.filter(function(k) {
-            return !grouped || !k[3];
-        }).map(function(k) {
+        /* A Series tubs show their packages in the hydrotherapy card instead of this plain list */
+        $('optionList').innerHTML = grouped ? '' : packs.map(function(k) {
             return '<h3>' + esc(k[0]) + '</h3><p>' + esc(k[1].join(', ')) + '</p>';
         }).join('');
 
