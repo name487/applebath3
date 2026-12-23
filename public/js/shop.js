@@ -25,13 +25,27 @@ window.SHOP = {
     return !this.GST_INCLUDED && this.GST > 0 && amount > 0 ? Math.round(amount * this.GST / 100) : 0;
   },
   /* <dt>/<dd> rows: subtotal, coupon, GST, total */
-  billRows: function (b) {
+  /* Bill rows. With the buyer's state, GST is shown as CGST + SGST (half the rate each) for the
+     seller's own state and IGST for other states, as on the invoice; without it, as one GST line. */
+  billRows: function (b, state) {
     if (!b.subtotal) return '<dt class="grand">Total</dt><dd class="grand">' + APP.money(0) + '</dd>';
     var extra = !b.included && b.rate > 0 ? ' <small>(GST @' + b.rate + '% extra)</small>' : '';
     return '<dt>Subtotal</dt><dd>' + APP.money(b.subtotal) + extra + '</dd>' +
       (b.discount ? '<dt>Coupon ' + APP.esc(b.code) + '</dt><dd>- ' + APP.money(b.discount) + '</dd>' : '') +
-      '<dt>' + (b.included ? 'Includes GST ' : 'GST ') + b.rate + '%</dt><dd>' + APP.money(b.gst) + '</dd>' +
+      this.taxes(b, state).map(function (t) {
+        return '<dt>' + (b.included ? 'Includes ' : '') + t.label + '</dt><dd>' + (t.amount ? APP.money(t.amount) : '₹0') + '</dd>';
+      }).join('') +
       '<dt class="grand">Total</dt><dd class="grand">' + APP.money(b.total) + '</dd>';
+  },
+  taxes: function (b, state) {
+    var seller = String((window.SHOP_CONFIG || {}).sellerState || '').trim().toLowerCase(),
+      rate = +b.rate, half = rate / 2, gst = +b.gst;
+    if (!state) return [{ label: 'GST ' + rate + '%', amount: gst }];
+    if (seller && String(state).trim().toLowerCase() === seller) {
+      var cgst = Math.round(gst / 2);
+      return [{ label: 'CGST (' + half + '%)', amount: cgst }, { label: 'SGST (' + half + '%)', amount: gst - cgst }];
+    }
+    return [{ label: 'IGST (' + rate + '%)', amount: gst }];
   },
   coupon: function () { return this.load('coupon') || ''; },
   clamp: function (v) { return Math.min(999, Math.max(1, parseInt(v, 10) || 1)); },

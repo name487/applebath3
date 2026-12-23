@@ -163,7 +163,7 @@
                     '</small></div><strong class="line-price">' +
                     APP.money(APP.price(p, i.sel) * i.qty) + '</strong></li>';
             }).join('') + '</ul><dl><dt>Total quantity</dt><dd>' + SHOP.quantity(c) +
-            '</dd>' + SHOP.billRows(SHOP.bill(APP.total(c), SHOP.coupon())) +
+            '</dd>' + SHOP.billRows(SHOP.bill(APP.total(c), SHOP.coupon()), form.elements.state.value) +
             '</dl><p><a href="{{ route('cart') }}">Edit cart</a></p>';
         paymentChoices(APP.total(c) > 0);
         return true;
@@ -262,6 +262,9 @@
                 else if (!n.value) n.value = saved[k];
             }
         });
+        /* CGST + SGST or IGST depends on the delivery state */
+        form.elements.state.addEventListener('change', render);
+        render();
         var photos = document.getElementById('photos');
         photos.onchange = function() {
             var files = Array.prototype.slice.call(photos.files);

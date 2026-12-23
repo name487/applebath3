@@ -36,7 +36,7 @@ class CatalogueTest extends TestCase
             $this->assertEquals($original[$name], $globals[$name], "window.{$name} differs from the original data");
         }
 
-        $this->assertSame(['gst' => 18, 'gstIncluded' => false, 'coupons' => [
+        $this->assertSame(['gst' => 18, 'gstIncluded' => false, 'sellerState' => 'Maharashtra', 'coupons' => [
             'AVIVO1000' => ['flat' => 1000, 'min' => 25000],
             'WELCOME5' => ['percent' => 5, 'min' => 0],
         ]], $globals['SHOP_CONFIG']);

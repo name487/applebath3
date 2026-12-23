@@ -26,7 +26,9 @@ We have received your order request **{{ $order->reference }}**. No payment has 
 @if (! empty($order->bill['discount']))
 **Coupon {{ $order->bill['code'] }}:** - {{ $money($order->bill['discount']) }}<br>
 @endif
-**{{ ! empty($order->bill['included']) ? 'Includes GST' : 'GST' }} {{ $order->bill['rate'] }}%:** {{ $money($order->bill['gst']) }}<br>
+@foreach (\App\Support\Invoice::taxes($order) as $tax)
+**{{ ! empty($order->bill['included']) ? 'Includes ' : '' }}{{ $tax['label'] }}:** {{ $tax['amount'] ? $money($tax['amount']) : '₹0' }}<br>
+@endforeach
 **Total:** {{ $money($order->bill['total']) }}<br>
 **Payment:** {{ $order->payment_method->label() }}{{ $order->payment_status === \App\Enums\PaymentStatus::Paid && $order->razorpay_payment_id ? ' ('.$order->razorpay_payment_id.')' : '' }}
 

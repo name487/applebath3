@@ -52,7 +52,13 @@
             <h2>Payment</h2>
             <dl class="facts">
                 <dt>Method</dt><dd>{{ $order->payment_method === \App\Enums\PaymentMethod::Razorpay ? 'Online (Razorpay)' : 'Cash on delivery' }}</dd>
-                <dt>Status</dt><dd>{{ $order->payment_status === \App\Enums\PaymentStatus::Paid ? 'Paid' : ($order->awaitsOnlinePayment() ? 'Not paid yet' : 'Pay on delivery') }}</dd>
+                <dt>Status</dt><dd>{{ match (true) {
+                    $order->payment_status === \App\Enums\PaymentStatus::Refunded => 'Refunded',
+                    $order->payment_status === \App\Enums\PaymentStatus::Paid => 'Paid',
+                    $order->status === OrderStatus::Cancelled => 'Nothing to pay (order cancelled)',
+                    $order->awaitsOnlinePayment() => 'Not paid yet',
+                    default => 'Pay on delivery',
+                } }}</dd>
                 @if ($order->paid_at)<dt>Paid on</dt><dd>{{ $order->paid_at->timezone(config('shop.timezone'))->format('j M Y') }}</dd>@endif
             </dl>
             @if ($order->canBePaidOnline() && $onlinePayment)
@@ -97,10 +103,14 @@
                 @if (! empty($order->bill['discount']))
                     <dt>Coupon {{ $order->bill['code'] }}</dt><dd>− {{ Money::format($order->bill['discount']) }}</dd>
                 @endif
-                <dt>{{ ! empty($order->bill['included']) ? 'Includes GST' : 'GST' }} {{ $order->bill['rate'] }}%</dt><dd>{{ Money::format($order->bill['gst']) }}</dd>
+                @foreach (\App\Support\Invoice::taxes($order) as $tax)
+                    <dt>{{ ! empty($order->bill['included']) ? 'Includes ' : '' }}{{ $tax['label'] }}</dt><dd>{{ $tax['amount'] ? Money::format($tax['amount']) : '₹0' }}</dd>
+                @endforeach
                 <dt class="grand">Total</dt><dd class="grand">{{ Money::format($order->bill['total']) }}</dd>
             </dl>
-            <p class="note">The final price, delivery charges and payment terms are in your written quotation.</p>
+            @if ($order->status !== OrderStatus::Cancelled)
+                <p class="note">Our team will call you to arrange delivery and installation.</p>
+            @endif
         @else
             <p class="note">Some products are priced on request. The full price is in your written quotation.</p>
         @endif

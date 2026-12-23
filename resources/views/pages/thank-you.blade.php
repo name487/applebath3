@@ -138,7 +138,7 @@
                     '</small></div><strong class="line-price">' + APP.money((i.price != null ? i.price : APP.price(
                         APP
                         .byId(i.id) || {})) * i.qty) + '</strong></li>';
-            }).join('') + '</ul>' + (order.bill ? '<div class="totals"><dl>' + SHOP.billRows(order.bill) +
+            }).join('') + '</ul>' + (order.bill ? '<div class="totals"><dl>' + SHOP.billRows(order.bill, order.details.state) +
                 '</dl></div>' : '') +
             '</div><div><h2>Customer Details</h2><table>' + Object.keys(LABELS).filter(function(k) {
                 return order.details[k];

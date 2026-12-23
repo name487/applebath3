@@ -28,7 +28,7 @@ class Catalogue
      */
     public static function payload(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, fn (): array => self::build());
+        return Cache::rememberForever(self::cacheKey(), fn (): array => self::build());
     }
 
     /**
@@ -36,7 +36,18 @@ class Catalogue
      */
     public static function flush(): void
     {
-        Cache::forget(self::CACHE_KEY);
+        Cache::forget(self::cacheKey());
+    }
+
+    /**
+     * The cache key includes a fingerprint of this file, so an update that changes what
+     * the catalogue holds is picked up at once, without clearing the cache by hand.
+     */
+    private static function cacheKey(): string
+    {
+        static $key = null;
+
+        return $key ??= self::CACHE_KEY.'.'.substr((string) md5_file(__FILE__), 0, 12);
     }
 
     /**
@@ -134,6 +145,7 @@ class Catalogue
             'SHOP_CONFIG' => [
                 'gst' => self::number($shop['gst_rate']),
                 'gstIncluded' => (bool) $shop['gst_included'],
+                'sellerState' => (string) Setting::group('invoice')['seller_state'],
                 'coupons' => $coupons,
             ],
         ];

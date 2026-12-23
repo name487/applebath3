@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OrderConfirmation;
+use App\Mail\OrderReceived;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
@@ -156,5 +159,29 @@ class InvoiceTest extends TestCase
         $this->get(route('admin.orders.show', $goa))
             ->assertSeeInOrder(['IGST (18%)', '₹18,000'])
             ->assertDontSee('CGST');
+    }
+
+    public function test_the_customer_order_page_and_emails_split_gst_too(): void
+    {
+        $customer = Customer::factory()->create();
+        $maharashtra = Order::factory()->for($customer)->create(['state' => 'Maharashtra']);
+        $goa = Order::factory()->for($customer)->create(['state' => 'Goa', 'status' => 'cancelled']);
+
+        $this->actingAs($customer, 'customer');
+        $this->get(route('account.orders.show', $maharashtra->reference))
+            ->assertSeeInOrder(['CGST (9%)', '₹9,000', 'SGST (9%)', '₹9,000'])
+            ->assertDontSee('GST 18%')
+            ->assertDontSee('written quotation');
+        $this->get(route('account.orders.show', $goa->reference))
+            ->assertSee('IGST (18%)')
+            ->assertSee('Nothing to pay (order cancelled)');
+
+        (new OrderConfirmation($maharashtra))->assertSeeInHtml('CGST (9%)')->assertSeeInHtml('SGST (9%)');
+        (new OrderReceived($goa))->assertSeeInHtml('IGST (18%)');
+    }
+
+    public function test_the_seller_state_reaches_the_checkout_script(): void
+    {
+        $this->get(route('catalogue.script'))->assertSee('"sellerState":"Maharashtra"', false);
     }
 }
