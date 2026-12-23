@@ -143,4 +143,18 @@ class InvoiceTest extends TestCase
         $this->assertSame('Rupees Twelve Crore Thirty-Four Lakh Fifty-Six Thousand Seven Hundred Eighty-Nine Only', Invoice::words(123456789));
         $this->assertSame('Rupees Ten Lakh One Only', Invoice::words(1000001));
     }
+
+    public function test_the_admin_order_page_splits_gst_by_the_buyers_state(): void
+    {
+        $maharashtra = Order::factory()->create(['state' => 'Maharashtra']);
+        $goa = Order::factory()->create(['state' => 'Goa']);
+
+        $this->get(route('admin.orders.show', $maharashtra))
+            ->assertSeeInOrder(['CGST (9%)', '₹9,000', 'SGST (9%)', '₹9,000', '₹1,18,000'])
+            ->assertDontSee('IGST');
+
+        $this->get(route('admin.orders.show', $goa))
+            ->assertSeeInOrder(['IGST (18%)', '₹18,000'])
+            ->assertDontSee('CGST');
+    }
 }

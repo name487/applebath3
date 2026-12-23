@@ -56,7 +56,9 @@
                     @if (! empty($order->bill['discount']))
                         <dt>Coupon {{ $order->bill['code'] }}</dt><dd>− {{ \App\Support\Money::format($order->bill['discount']) }}</dd>
                     @endif
-                    <dt>{{ ! empty($order->bill['included']) ? 'Includes GST' : 'GST' }} {{ $order->bill['rate'] }}%</dt><dd>{{ \App\Support\Money::format($order->bill['gst']) }}</dd>
+                    @foreach (\App\Support\Invoice::taxes($order) as $tax)
+                        <dt>{{ ! empty($order->bill['included']) ? 'Includes ' : '' }}{{ $tax['label'] }}</dt><dd>{{ $tax['amount'] ? \App\Support\Money::format($tax['amount']) : '₹0' }}</dd>
+                    @endforeach
                     <dt><b>Total</b></dt><dd><b>{{ \App\Support\Money::format($order->bill['total']) }}</b></dd>
                 </dl>
             @else

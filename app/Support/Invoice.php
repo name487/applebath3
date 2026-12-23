@@ -44,13 +44,7 @@ class Invoice
         $gst = (int) ($bill['gst'] ?? 0);
         $taxable = $subtotal - $discount - ($included ? $gst : 0);
 
-        $sameState = $seller['state'] !== '' && strcasecmp(trim($seller['state']), trim((string) $order->state)) === 0;
-        $taxes = $sameState
-            ? [
-                ['label' => 'CGST ('.self::percent($rate / 2).'%)', 'amount' => (int) round($gst / 2)],
-                ['label' => 'SGST ('.self::percent($rate / 2).'%)', 'amount' => $gst - (int) round($gst / 2)],
-            ]
-            : [['label' => 'IGST ('.self::percent($rate).'%)', 'amount' => $gst]];
+        $taxes = self::taxes($order);
 
         $logo = public_path('images/brand/avivo-logo.png');
 
@@ -89,6 +83,29 @@ class Invoice
             'footer' => (string) $settings['footer'],
             'logo' => is_file($logo) ? $logo : null,
         ];
+    }
+
+    /**
+     * The order's GST as it is charged: CGST and SGST (half the rate each) when the buyer is
+     * in the seller's state (Settings > Invoice), IGST at the full rate otherwise.
+     *
+     * @return list<array{label: string, amount: int}>
+     */
+    public static function taxes(Order $order): array
+    {
+        $bill = $order->bill ?? [];
+        $rate = $bill['rate'] ?? 0;
+        $gst = (int) ($bill['gst'] ?? 0);
+        $sellerState = trim((string) Setting::group('invoice')['seller_state']);
+
+        if ($sellerState !== '' && strcasecmp($sellerState, trim((string) $order->state)) === 0) {
+            return [
+                ['label' => 'CGST ('.self::percent($rate / 2).'%)', 'amount' => (int) round($gst / 2)],
+                ['label' => 'SGST ('.self::percent($rate / 2).'%)', 'amount' => $gst - (int) round($gst / 2)],
+            ];
+        }
+
+        return [['label' => 'IGST ('.self::percent($rate).'%)', 'amount' => $gst]];
     }
 
     /**
