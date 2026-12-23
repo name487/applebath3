@@ -25,7 +25,7 @@
                             <td class="small">{{ \Illuminate\Support\Str::limit($enquiry->fields['Message'] ?? $enquiry->fields['Remark'] ?? $enquiry->fields['Enquiry'] ?? '', 90) }}</td>
                         @endunless
                         <td><span class="badge {{ $enquiry->status->value }}">{{ $enquiry->status->label() }}</span></td>
-                        <td class="small">{{ $enquiry->created_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }}</td>
+                        <td class="small when">{{ $enquiry->created_at->timezone(config('shop.timezone'))->format(($compact ?? false) ? 'j M' : 'j M Y, g:i a') }}</td>
                     </tr>
                 @endforeach
             </tbody>
