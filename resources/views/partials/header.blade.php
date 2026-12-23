@@ -1,5 +1,7 @@
 {{-- Common header (top bar, menu, search), included by every page inside <body>. The Products menu and contact details come from the admin panel. --}}
-<header id="site-header" data-customer="{{ auth('customer')->check() ? '1' : '0' }}">
+<header id="site-header" data-customer="{{ auth('customer')->id() ?? '0' }}"
+    @auth('customer') data-wishlist="{{ json_encode(auth('customer')->user()->wishlistIds()) }}" data-wishlist-url="{{ route('account.wishlist.update') }}" @endauth
+    @if (session('signedOut')) data-signed-out="1" @endif>
     <div class="topbar">
         <div class="wrap">
             <div><a href="mailto:{{ $site['email'] }}"><svg viewBox="0 0 24 24" aria-hidden="true">

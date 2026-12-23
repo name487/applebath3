@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Models\Customer;
 use App\Models\Enquiry;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -475,5 +476,49 @@ class CustomerAccountTest extends TestCase
             ->assertOk()->assertSee('Asha Patel')->assertDontSee('Ravi Shah');
         $this->get(route('admin.customers.show', $customer))->assertOk()->assertSee($order->reference);
         $this->get(route('admin.orders.show', $order))->assertSee(route('admin.customers.show', $customer));
+    }
+
+    public function test_the_wishlist_is_saved_to_the_account(): void
+    {
+        Product::where('slug', 'cello')->update(['is_active' => false]);
+        $customer = $this->customer();
+
+        $this->actingAs($customer, 'customer')
+            ->putJson(route('account.wishlist.update'), ['ids' => ['rio', 'cello', 'no-such-tub', 'rio']])
+            ->assertOk()
+            ->assertExactJson(['ids' => ['rio']]);
+
+        $this->assertSame(['rio'], $customer->fresh()->wishlistIds());
+
+        $this->get(route('home'))
+            ->assertSee('data-wishlist="[&quot;rio&quot;]"', false)
+            ->assertSee('data-wishlist-url="'.route('account.wishlist.update').'"', false);
+
+        $this->putJson(route('account.wishlist.update'), ['ids' => []])->assertOk();
+        $this->assertSame([], $customer->fresh()->wishlistIds());
+    }
+
+    public function test_guests_cannot_save_a_wishlist(): void
+    {
+        $this->putJson(route('account.wishlist.update'), ['ids' => ['rio']])->assertUnauthorized();
+
+        $this->get(route('home'))->assertSee('data-customer="0"', false)->assertDontSee('data-wishlist=', false);
+    }
+
+    public function test_the_page_after_signing_out_tells_the_browser_to_forget_the_account(): void
+    {
+        $this->actingAs($this->customer(), 'customer');
+
+        $this->followingRedirects()->post(route('logout'))->assertSee('data-signed-out="1"', false);
+
+        $this->get(route('home'))->assertDontSee('data-signed-out', false);
+    }
+
+    public function test_deleting_the_account_also_clears_the_browser(): void
+    {
+        $this->actingAs($this->customer(), 'customer');
+
+        $this->followingRedirects()->delete(route('account.profile.destroy'), ['password' => 'password'])
+            ->assertSee('data-signed-out="1"', false);
     }
 }

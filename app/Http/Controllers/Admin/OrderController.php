@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
+use App\Mail\OrderStatusChanged;
 use App\Models\Order;
+use App\Support\MailAfterResponse;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,15 +40,29 @@ class OrderController extends Controller
 
     /**
      * Change the order's status and the team's notes.
+     *
+     * When the status changes, the customer is emailed unless staff untick "Email the customer".
+     * Moving an order back to "New" sends nothing.
      */
     public function update(Request $request, Order $order): RedirectResponse
     {
-        $order->update($request->validate([
+        $order->fill($request->validate([
             'status' => ['required', Rule::enum(OrderStatus::class)],
             'admin_notes' => ['nullable', 'string', 'max:5000'],
         ]));
 
-        return redirect()->route('admin.orders.show', $order)->with('status', 'Order updated.');
+        $emailCustomer = $order->isDirty('status')
+            && $order->status !== OrderStatus::New
+            && $request->boolean('notify_customer');
+
+        $order->save();
+
+        if ($emailCustomer) {
+            MailAfterResponse::to($order->email, new OrderStatusChanged($order));
+        }
+
+        return redirect()->route('admin.orders.show', $order)
+            ->with('status', $emailCustomer ? "Order updated. {$order->email} was emailed about the change." : 'Order updated.');
     }
 
     /**

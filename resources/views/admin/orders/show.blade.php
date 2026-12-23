@@ -92,6 +92,8 @@
                 </select>
             </div>
         </div>
+        <label class="check" style="margin-bottom:12px"><input type="hidden" name="notify_customer" value="0"><input type="checkbox" name="notify_customer" value="1" @checked(old('notify_customer', '1'))>
+            Email the customer when the status changes (to {{ $order->email }})</label>
         <div class="field">
             <label for="admin_notes">Team notes <span class="hint">(only staff see these)</span></label>
             <textarea id="admin_notes" name="admin_notes" rows="4">{{ old('admin_notes', $order->admin_notes) }}</textarea>

@@ -102,7 +102,7 @@ Running it again for the same email resets that account's password. More staff c
 | Section | What staff can do |
 | --- | --- |
 | Dashboard | See new orders and enquiries and the latest of each |
-| Orders | Search, filter by status, read the full order, set the status (new, quoted, confirmed, delivered, cancelled), keep team notes, download CSV |
+| Orders | Search, filter by status, read the full order, set the status (new, quoted, confirmed, delivered, cancelled) and email the customer about it, keep team notes, download CSV |
 | Enquiries | The same for every contact form, filtered by form |
 | Customers | Search customer accounts and see each customer's details, orders and enquiries |
 | Products | Add, edit, hide or delete products: name, category, type, prices, option sets, sizes, specifications, search words, images and size drawings, and extra sub-categories to appear in |
@@ -122,6 +122,7 @@ Shoppers can create an account at `/register` and sign in at `/login`. The perso
 | Dashboard (`/account`) | See their order and enquiry counts, latest orders, details and delivery address |
 | My orders | List their orders and open one to see its products, bill, delivery details and progress (received, quotation sent, confirmed, delivered) |
 | My enquiries | See the messages they sent from the website's forms and whether the team replied |
+| Wishlist | Hearts are saved to the account, so the wishlist is the same on every device. Guests are asked to sign in when they tap a heart |
 | My details | Change their name, email, phone, company, GSTIN and delivery address. Checkout is filled in from these. A new email has to be confirmed again |
 | Change password | Change the password using the current one |
 | Delete account | Remove the account with their password. Their orders stay with the shop |
@@ -129,15 +130,19 @@ Shoppers can create an account at `/register` and sign in at `/login`. The perso
 - **Forgotten password:** `/forgot-password` emails a link that is valid for 60 minutes.
 - **Email confirmation:** a link is emailed when the account is created. Once the email is confirmed, orders and enquiries sent earlier from that email are added to the account. Until then they are not shown, so nobody can see someone else's orders by signing up with their email.
 - Orders and enquiries sent while signed in are saved to the account straight away.
+- **Signing out** (or deleting the account) clears the wishlist, cart and saved checkout details from that browser, so the next person on a shared computer sees nothing. If the session simply runs out, the wishlist and checkout details are cleared.
 - Customer accounts are separate from staff accounts. A customer cannot open the admin panel, and staff sign in at `/admin`.
 
-These emails need a working mail server (`MAIL_MAILER` in `.env`). With `log`, the links are written to `storage/logs/laravel.log`.
+These emails, and the order emails below, need a working mail server (`MAIL_MAILER` in `.env`). With `log`, they are written to `storage/logs/laravel.log`.
 
 ## Orders and enquiries
 
 - Checkout sends `POST /orders`. The order is saved in the `orders` table with a reference such as `ABT-20261221-K7Q2` and emailed to `SHOP_NOTIFY_EMAIL`.
 - Every contact form (Contact, Customize, Steam, For Professionals, the product page popup) sends `POST /enquiries`, saved in the `enquiries` table and emailed the same way.
 - Replying to either email answers the customer.
+- The customer also gets an email confirming their order request, with the products, the estimated total and what happens next. Replying to it reaches `SHOP_NOTIFY_EMAIL`.
+- When staff change an order's status to quotation sent, confirmed, delivered or cancelled, the customer is emailed. Staff can untick **Email the customer** on the order page to skip it.
+- Emails are sent just after the page has answered the visitor, so a slow mail server never makes checkout or sign-up wait. No queue worker is needed.
 - Each visitor can send 10 a minute.
 - If the server can't be reached, the forms open WhatsApp or the visitor's email app instead, so nothing is lost.
 - If an email fails to send, the order or enquiry is still saved and the error is logged.

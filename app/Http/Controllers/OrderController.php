@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
+use App\Mail\OrderConfirmation;
 use App\Mail\OrderReceived;
 use App\Models\Order;
+use App\Support\MailAfterResponse;
 use App\Support\OrderBill;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
 
 class OrderController extends Controller
 {
     /**
-     * Save an order request from the checkout page and email it to the shop.
+     * Save an order request from the checkout page, email it to the shop and send the customer a confirmation.
      *
      * Product names, images and the bill are taken from the catalogue, not the browser.
      * Each unit price was checked against the product's listed prices during validation.
@@ -54,11 +54,8 @@ class OrderController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        try {
-            Mail::to(config('shop.notify_email'))->send(new OrderReceived($order));
-        } catch (Throwable $exception) {
-            report($exception);
-        }
+        MailAfterResponse::to(config('shop.notify_email'), new OrderReceived($order));
+        MailAfterResponse::to($order->email, new OrderConfirmation($order));
 
         return response()->json(['reference' => $order->reference, 'bill' => $bill], 201);
     }

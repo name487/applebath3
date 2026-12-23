@@ -21,6 +21,7 @@
             <dt>Phone</dt><dd><a href="tel:{{ preg_replace('/[^+\d]/', '', $customer->phone) }}">{{ $customer->phone }}</a></dd>
             @if ($customer->company)<dt>Company</dt><dd>{{ $customer->company }}</dd>@endif
             @if ($customer->gstin)<dt>GSTIN</dt><dd>{{ $customer->gstin }}</dd>@endif
+            <dt>Wishlist</dt><dd>{{ $wishlist->join(', ') ?: '—' }}</dd>
             <dt>Address</dt><dd>{{ collect([$customer->address, $customer->city, trim($customer->state.' '.$customer->pin)])->filter()->join(', ') ?: '—' }}</dd>
         </dl>
     </section>

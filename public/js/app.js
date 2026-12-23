@@ -19,7 +19,39 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 
   function read(k) { try { var v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } counts(); }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } if (k === 'wishlist') saveWish(v); counts(); }
+
+  /* A signed-in customer's wishlist is kept in their account; the browser holds a copy.
+     After signing out (or when the session ends) the browser forgets anything that belonged to the account. */
+  var OWNER = 'wishlistOwner', PRIVATE = ['wishlist', 'enquiry', 'checkoutDetails', 'lastOrder', 'coupon', 'pendingWish', OWNER];
+  function header() { return document.getElementById('site-header'); }
+  function saveWish(list) {
+    var h = header(), token = document.querySelector('meta[name="csrf-token"]');
+    if (!h || !h.dataset.wishlistUrl || !window.fetch) return;
+    fetch(h.dataset.wishlistUrl, {
+      method: 'PUT', credentials: 'same-origin', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.content : '' },
+      body: JSON.stringify({ ids: list })
+    }).catch(function () { /* kept in the browser; sent again with the next change */ });
+  }
+  function syncAccount() {
+    var h = header(); if (!h) return;
+    try {
+      var id = h.dataset.customer || '0', owner = localStorage.getItem(OWNER);
+      if (h.dataset.signedOut) { PRIVATE.forEach(function (k) { localStorage.removeItem(k); }); return; }
+      if (id === '0') {
+        /* the session ended without signing out: drop what belonged to the account */
+        if (owner) ['wishlist', 'checkoutDetails', OWNER].forEach(function (k) { localStorage.removeItem(k); });
+        return;
+      }
+      var saved = JSON.parse(h.dataset.wishlist || '[]'), list = saved.slice();
+      /* first page in this browser for this account: keep hearts tapped before wishlists were saved to accounts */
+      if (!owner) read('wishlist').forEach(function (w) { if (list.indexOf(w) === -1) list.push(w); });
+      localStorage.setItem(OWNER, id);
+      localStorage.setItem('wishlist', JSON.stringify(list));
+      if (list.length !== saved.length) saveWish(list);
+    } catch (e) { /* storage blocked */ }
+  }
 
   function byId(id) { return P.filter(function (p) { return p.id === id; })[0]; }
   function catOf(id) { return CATS.filter(function (c) { return c.id === id; })[0]; }
@@ -97,7 +129,7 @@
   }
   /* The wishlist needs an account: guests are sent to sign in and the product is added when they come back */
   var PENDING_WISH = 'pendingWish';
-  function signedIn() { var h = document.getElementById('site-header'); return !h || h.dataset.customer !== '0'; }
+  function signedIn() { var h = header(); return !h || h.dataset.customer !== '0'; }
   function askToSignIn(id) {
     try { localStorage.setItem(PENDING_WISH, id); } catch (e) { /* storage blocked */ }
     location.href = 'login?return=' + encodeURIComponent(location.pathname + location.search);
@@ -239,6 +271,7 @@
     if (e.key === 'Escape') document.querySelectorAll('.open').forEach(function (n) { n.classList.remove('open'); });
   });
 
+  syncAccount();
   layout();
   if (signedIn()) addPendingWish();
   window.addEventListener('pageshow', counts);

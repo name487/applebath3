@@ -9,6 +9,7 @@ use App\Http\Controllers\Account\PasswordController;
 use App\Http\Controllers\Account\PasswordResetController;
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Account\RegisterController;
+use App\Http\Controllers\Account\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -51,6 +52,8 @@ Route::middleware('auth:customer')->group(function () {
         Route::get('orders/{reference}', [OrderController::class, 'show'])->name('orders.show');
 
         Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
+
+        Route::put('wishlist', [WishlistController::class, 'update'])->middleware('throttle:60,1')->name('wishlist.update');
 
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
