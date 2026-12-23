@@ -73,6 +73,53 @@
             </div>
         </section>
 
+        <section class="card">
+            <h2>Invoice</h2>
+            <p class="hint">Printed on the tax invoice you download from an order. Empty fields use the company details above.
+                Buyers in the seller's state are charged CGST + SGST, others IGST.</p>
+            <div class="row2">
+                <div class="field">
+                    <label for="seller_name">Seller name</label>
+                    <input id="seller_name" name="seller_name" type="text" maxlength="120" value="{{ old('seller_name', $invoice['seller_name']) }}" placeholder="{{ $site['company'] }}">
+                </div>
+                <div class="field">
+                    <label for="seller_gstin">Seller GSTIN</label>
+                    <input id="seller_gstin" name="seller_gstin" type="text" maxlength="15" value="{{ old('seller_gstin', $invoice['seller_gstin']) }}" placeholder="27ABCDE1234F1Z5">
+                </div>
+            </div>
+            <div class="field">
+                <label for="seller_address">Seller address</label>
+                <textarea id="seller_address" name="seller_address" rows="2" maxlength="300" placeholder="{{ $site['regdOffice'] }}">{{ old('seller_address', $invoice['seller_address']) }}</textarea>
+            </div>
+            <div class="row2">
+                <div class="field">
+                    <label for="seller_state">Seller state</label>
+                    <select id="seller_state" name="seller_state">
+                        @foreach (config('shop.states') as $state)
+                            <option @selected(old('seller_state', $invoice['seller_state']) === $state)>{{ $state }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="seller_phone">Phone on invoice</label>
+                    <input id="seller_phone" name="seller_phone" type="text" maxlength="30" value="{{ old('seller_phone', $invoice['seller_phone']) }}" placeholder="{{ $site['phone'] }}">
+                </div>
+                <div class="field">
+                    <label for="seller_email">Email on invoice</label>
+                    <input id="seller_email" name="seller_email" type="email" maxlength="100" value="{{ old('seller_email', $invoice['seller_email']) }}" placeholder="{{ $site['email'] }}">
+                </div>
+                <div class="field">
+                    <label for="invoice_prefix">Invoice number prefix</label>
+                    <input id="invoice_prefix" name="invoice_prefix" type="text" maxlength="10" value="{{ old('invoice_prefix', $invoice['prefix']) }}">
+                    <div class="hint">Invoices are numbered {{ $invoice['prefix'] }}0001, {{ $invoice['prefix'] }}0002, … in the order they are first downloaded.</div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="invoice_footer">Thank-you line</label>
+                <input id="invoice_footer" name="invoice_footer" type="text" maxlength="200" value="{{ old('invoice_footer', $invoice['footer']) }}">
+            </div>
+        </section>
+
         <button class="btn" type="submit">Save settings</button>
     </form>
 @endsection

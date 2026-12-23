@@ -7,6 +7,7 @@ use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SettingsController extends Controller
@@ -19,6 +20,7 @@ class SettingsController extends Controller
         return view('admin.settings', [
             'site' => Setting::group('site'),
             'shop' => Setting::group('shop'),
+            'invoice' => Setting::group('invoice'),
         ]);
     }
 
@@ -30,6 +32,7 @@ class SettingsController extends Controller
         $request->merge([
             'whatsapp' => preg_replace('/\D/', '', (string) $request->input('whatsapp')),
             'gst_included' => $request->boolean('gst_included'),
+            'seller_gstin' => strtoupper(trim((string) $request->input('seller_gstin'))),
         ]);
 
         $socialUrl = ['nullable', 'url:https,http', 'max:255'];
@@ -47,12 +50,25 @@ class SettingsController extends Controller
             'youtube' => $socialUrl,
             'gst_rate' => ['required', 'numeric', 'min:0', 'max:100'],
             'gst_included' => ['boolean'],
+            'seller_name' => ['nullable', 'string', 'max:120'],
+            'seller_address' => ['nullable', 'string', 'max:300'],
+            'seller_gstin' => ['nullable', 'string', 'regex:/^[0-9A-Z]{15}$/'],
+            'seller_state' => ['nullable', 'string', Rule::in(config('shop.states'))],
+            'seller_phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9 \-()]{7,30}$/'],
+            'seller_email' => ['nullable', 'email', 'max:100'],
+            'invoice_prefix' => ['nullable', 'string', 'max:10', 'regex:/^[A-Za-z0-9\/\-]*$/'],
+            'invoice_footer' => ['nullable', 'string', 'max:200'],
         ], [
             'whatsapp.regex' => 'Enter the WhatsApp number with country code and digits only, for example 919820012345.',
+            'seller_gstin.regex' => 'The GSTIN has 15 letters and digits.',
+            'invoice_prefix.regex' => 'The invoice prefix may use letters, digits, "-" and "/" only.',
         ], [
             'salesOffice' => 'sales office',
             'regdOffice' => 'registered office',
             'gst_rate' => 'GST rate',
+            'seller_state' => 'seller state',
+            'seller_phone' => 'invoice phone',
+            'seller_email' => 'invoice email',
         ]);
 
         DB::transaction(function () use ($data): void {
@@ -74,6 +90,17 @@ class SettingsController extends Controller
             Setting::put('shop', [
                 'gst_rate' => (float) $data['gst_rate'],
                 'gst_included' => $data['gst_included'],
+            ]);
+
+            Setting::put('invoice', [
+                'seller_name' => (string) ($data['seller_name'] ?? ''),
+                'seller_address' => (string) ($data['seller_address'] ?? ''),
+                'seller_gstin' => (string) ($data['seller_gstin'] ?? ''),
+                'seller_state' => $data['seller_state'] ?? Setting::group('invoice')['seller_state'],
+                'seller_phone' => (string) ($data['seller_phone'] ?? ''),
+                'seller_email' => (string) ($data['seller_email'] ?? ''),
+                'prefix' => (string) ($data['invoice_prefix'] ?? ''),
+                'footer' => (string) ($data['invoice_footer'] ?? ''),
             ]);
         });
 

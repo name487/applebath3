@@ -111,6 +111,16 @@ return [
             'gst_rate' => 18,
             'gst_included' => false,
         ],
+        'invoice' => [
+            'seller_name' => '',
+            'seller_address' => '',
+            'seller_gstin' => '',
+            'seller_state' => 'Maharashtra',
+            'seller_phone' => '',
+            'seller_email' => '',
+            'prefix' => 'AV-',
+            'footer' => 'Thank you for shopping with AVIVO!',
+        ],
     ],
 
     /*

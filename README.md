@@ -166,6 +166,17 @@ Switch to live keys (`rzp_live_...`) when you are ready to take real payments.
 
 Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page.
 
+## Invoices
+
+On an order in the admin panel, **Download invoice** saves a one-page tax invoice PDF with the AVIVO logo. It shows the seller and buyer (with GSTINs), the order and payment status, the products, the taxable value, GST and the total in words.
+
+- The first download gives the order the next invoice number (AV-0001, AV-0002, …). Later downloads keep the same number and date.
+- Buyers in the seller's state are charged **CGST + SGST**; buyers in other states **IGST**.
+- Set the seller name, address, GSTIN, state, phone, email, number prefix and thank-you line under **Settings > Invoice**. Empty fields use the company details.
+- Orders priced on request and cancelled orders cannot be invoiced.
+
+PDFs are made with [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel-dompdf).
+
 ## Orders and enquiries
 
 - Checkout sends `POST /orders`. The order is saved in the `orders` table with a reference such as `ABT-20261221-K7Q2` and emailed to `SHOP_NOTIFY_EMAIL` (online orders once they are paid).

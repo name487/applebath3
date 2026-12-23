@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
@@ -39,6 +40,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('orders/export', [OrderController::class, 'export'])->name('orders.export');
         Route::resource('orders', OrderController::class)->only(['index', 'show', 'update']);
         Route::post('orders/{order}/paid', [OrderController::class, 'markPaid'])->name('orders.paid');
+        Route::get('orders/{order}/invoice', [InvoiceController::class, 'show'])->name('orders.invoice');
 
         Route::prefix('orders/{order}/shiprocket')->name('orders.shipment.')->group(function () {
             Route::post('/', [ShipmentController::class, 'store'])->name('store');

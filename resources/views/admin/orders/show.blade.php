@@ -20,6 +20,9 @@
         </div>
         <div class="actions">
             <span class="badge {{ $order->status->value }}">{{ $order->status->label() }}</span>
+            @if ($order->invoice_number || ($order->total > 0 && $order->status !== \App\Enums\OrderStatus::Cancelled))
+                <a class="btn" href="{{ route('admin.orders.invoice', $order) }}" title="{{ $order->invoice_number ? 'Invoice '.$order->invoiceLabel().', issued '.$order->invoiced_at->timezone(config('shop.timezone'))->format('j M Y') : 'Gives this order the next invoice number' }}">⬇ Download invoice{{ $order->invoice_number ? ' '.$order->invoiceLabel() : '' }}</a>
+            @endif
             <a class="btn ghost" href="{{ route('admin.orders.index') }}">‹ All orders</a>
         </div>
     </div>
