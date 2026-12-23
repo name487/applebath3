@@ -241,6 +241,10 @@
                     alert('Too many orders were placed from this device. Please wait a minute and try again.');
                     return;
                 }
+                if (status === 419) {
+                    alert('This page was open for a long time. Please reload the page and place your order again. Your cart is kept.');
+                    return;
+                }
                 /* saved on the server: it has been emailed to us. Otherwise the customer sends it from the next page. */
                 if (status === 201 && body && body.reference) {
                     order.ref = body.reference;

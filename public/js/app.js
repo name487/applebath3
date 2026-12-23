@@ -207,6 +207,9 @@
           if (note) note.textContent = firstError(body) || 'Please check the form and try again.';
         } else if (status === 429) {
           if (note) note.textContent = 'Too many messages were sent. Please wait a minute and try again.';
+        } else if (status === 419) {
+          /* the page was open longer than the session lasts, so its security token has expired */
+          if (note) note.textContent = 'This page was open for a long time. Please reload the page and send your message again.';
         } else {
           send(subject, lines.join('\n') + (more ? '\n\n' + more : ''));
           if (note) note.textContent = 'We could not send your message from the website, so ' + (S.whatsapp ? 'WhatsApp' : 'your email app') + ' has been opened with it. Press send there to complete the enquiry. If nothing opened, write to ' + S.email + '.';
