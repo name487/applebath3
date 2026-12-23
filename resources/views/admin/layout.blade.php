@@ -29,6 +29,9 @@
                 <a href="{{ route('admin.categories.index') }}" @class(['on' => request()->routeIs('admin.categories.*', 'admin.subcategories.*')])>Categories</a>
                 <a href="{{ route('admin.coupons.index') }}" @class(['on' => request()->routeIs('admin.coupons.*')])>Coupons</a>
                 <div class="group">Website</div>
+                <a href="{{ route('admin.banners.index') }}" @class(['on' => request()->routeIs('admin.banners.*')])>Home banner</a>
+                <a href="{{ route('admin.posts.index', 'projects') }}" @class(['on' => request()->routeIs('admin.posts.*') && request()->route('type') === 'projects'])>Projects</a>
+                <a href="{{ route('admin.posts.index', 'news') }}" @class(['on' => request()->routeIs('admin.posts.*') && request()->route('type') === 'news'])>News</a>
                 <a href="{{ route('admin.certificates.index') }}" @class(['on' => request()->routeIs('admin.certificates.*')])>Certificates</a>
                 <div class="group">Setup</div>
                 <a href="{{ route('admin.settings.edit') }}" @class(['on' => request()->routeIs('admin.settings.*')])>Settings</a>

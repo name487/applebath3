@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CouponController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ServiceRequestController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -68,6 +70,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('subcategories', SubcategoryController::class)->except(['index', 'show']);
         Route::resource('coupons', CouponController::class)->except(['show']);
         Route::resource('certificates', CertificateController::class)->except(['show']);
+        Route::resource('banners', BannerController::class)->except(['show']);
+
+        Route::prefix('{type}')->whereIn('type', ['projects', 'news'])->name('posts.')->group(function () {
+            Route::get('/', [PostController::class, 'index'])->name('index');
+            Route::get('create', [PostController::class, 'create'])->name('create');
+            Route::post('/', [PostController::class, 'store'])->name('store');
+            Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
+            Route::put('{post}', [PostController::class, 'update'])->name('update');
+            Route::delete('{post}', [PostController::class, 'destroy'])->name('destroy');
+        });
 
         Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');

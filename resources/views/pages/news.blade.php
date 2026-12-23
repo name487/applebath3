@@ -25,29 +25,11 @@
         </div>
         <section class="block">
             <div class="wrap">
-                <div class="info-grid">
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/chill.webp') }}" alt="Sample News 1" loading="lazy">
-                        <div>
-                            <h3>Sample News 1</h3>
-                            <p>Add a short news item about the company or a new product.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/star.webp') }}" alt="Sample News 2" loading="lazy">
-                        <div>
-                            <h3>Sample News 2</h3>
-                            <p>Add a short news item about an exhibition or event.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/sauna.webp') }}" alt="Sample News 3" loading="lazy">
-                        <div>
-                            <h3>Sample News 3</h3>
-                            <p>Add a short news item about an offer or announcement.</p>
-                        </div>
-                    </article>
-                </div>
+                @if ($news->isEmpty())
+                    <p class="center">News will be posted here soon.</p>
+                @else
+                    @include('partials.posts', ['posts' => $news])
+                @endif
             </div>
         </section>
     </main>

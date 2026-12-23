@@ -18,37 +18,25 @@
 <body>
     @include('partials.header')
     <main>
-        <div class="hero">
-            <div class="slide on"><img src="{{ asset('images/banners/hero-1.webp') }}" alt="The Purest Form of Bathing Luxury">
-                <div class="wrap"><span>Avivo Bathtubs</span>
-                    <h1>The Purest Form of Bathing Luxury</h1>
-                    <p>Built-in, corner, round and free standing acrylic bathtubs.</p><a class="btn light"
-                        href="{{ route('products') }}?cat=bathtubs">Shop Now</a>
-                </div>
+        @if ($banners->isNotEmpty())
+            <div class="hero">
+                @foreach ($banners as $banner)
+                    <div @class(['slide', 'on' => $loop->first])><img src="{{ asset($banner->image) }}" alt="{{ $banner->heading }}" @unless ($loop->first) loading="lazy" @endunless>
+                        <div class="wrap">
+                            @if (filled($banner->label))<span>{{ $banner->label }}</span>@endif
+                            @if ($loop->first)
+                                <h1>{{ $banner->heading }}</h1>
+                            @else
+                                <h2>{{ $banner->heading }}</h2>
+                            @endif
+                            @if (filled($banner->text))<p>{{ $banner->text }}</p>@endif
+                            @if ($banner->button_text && $banner->buttonUrl())<a class="btn light" href="{{ $banner->buttonUrl() }}">{{ $banner->button_text }}</a>@endif
+                        </div>
+                    </div>
+                @endforeach
+                <div class="dots" id="dots"></div>
             </div>
-            <div class="slide"><img src="{{ asset('images/banners/hero-4.webp') }}" alt="Design Your Own Hydromassage" loading="lazy">
-                <div class="wrap"><span>A Series Hydrotherapy</span>
-                    <h2>Design Your Own Hydromassage</h2>
-                    <p>Three packages: A1, A2 and A3.</p><a class="btn light"
-                        href="{{ route('products') }}?cat=bathtubs&sub=built-in">Shop Now</a>
-                </div>
-            </div>
-            <div class="slide"><img src="{{ asset('images/banners/hero-3.webp') }}" alt="Rich and Modern" loading="lazy">
-                <div class="wrap"><span>Free Standing</span>
-                    <h2>Rich and Modern</h2>
-                    <p>Quality for perfection, in 100% virgin acrylic.</p><a class="btn light"
-                        href="{{ route('products') }}?cat=bathtubs&sub=free-standing">Shop Now</a>
-                </div>
-            </div>
-            <div class="slide"><img src="{{ asset('images/banners/hero-2.webp') }}" alt="Bathtubs for Signature Spaces" loading="lazy">
-                <div class="wrap"><span>Corner and Round</span>
-                    <h2>Bathtubs for Signature Spaces</h2>
-                    <p>From 4 ft corner tubs to 6 ft round tubs.</p><a class="btn light"
-                        href="{{ route('products') }}?cat=bathtubs&sub=round">Shop Now</a>
-                </div>
-            </div>
-            <div class="dots" id="dots"></div>
-        </div>
+        @endif
         <div class="trust">
             <div><b>3 Decades</b>of bathing solutions</div>
             <div><b>15 Years</b>frame warranty</div>
@@ -257,69 +245,29 @@
             </section>
         @endif
 
-        <section class="block">
-            <div class="wrap">
-                <div class="title">
-                    <h2>Our Projects</h2>
+        @if ($projects->isNotEmpty())
+            <section class="block">
+                <div class="wrap">
+                    <div class="title">
+                        <h2>Our Projects</h2>
+                    </div>
+                    @include('partials.posts', ['posts' => $projects])
+                    <div class="center"><a class="btn ghost" href="{{ route('projects') }}">View All Projects</a></div>
                 </div>
-                <div class="info-grid">
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/spa.webp') }}" alt="Sample Project: Hotel" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Hotel</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/classic.webp') }}" alt="Sample Project: Residence" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Residence</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/pool.webp') }}" alt="Sample Project: Health Club" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Health Club</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="center"><a class="btn ghost" href="{{ route('projects') }}">View All Projects</a></div>
-            </div>
-        </section>
+            </section>
+        @endif
 
-        <section class="block soft">
-            <div class="wrap">
-                <div class="title">
-                    <h2>Latest News</h2>
+        @if ($news->isNotEmpty())
+            <section class="block soft">
+                <div class="wrap">
+                    <div class="title">
+                        <h2>Latest News</h2>
+                    </div>
+                    @include('partials.posts', ['posts' => $news])
+                    <div class="center"><a class="btn ghost" href="{{ route('news') }}">View All News</a></div>
                 </div>
-                <div class="info-grid">
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/chill.webp') }}" alt="Sample News 1" loading="lazy">
-                        <div>
-                            <h3>Sample News 1</h3>
-                            <p>Add a short news item about the company or a new product.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/star.webp') }}" alt="Sample News 2" loading="lazy">
-                        <div>
-                            <h3>Sample News 2</h3>
-                            <p>Add a short news item about an exhibition or event.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/sauna.webp') }}" alt="Sample News 3" loading="lazy">
-                        <div>
-                            <h3>Sample News 3</h3>
-                            <p>Add a short news item about an offer or announcement.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="center"><a class="btn ghost" href="{{ route('news') }}">View All News</a></div>
-            </div>
-        </section>
+            </section>
+        @endif
 
         <section class="block">
             <div class="wrap split">
@@ -342,7 +290,8 @@
         dots = document.getElementById('dots'),
         now = 0,
         t;
-    slides.forEach(function(_, i) {
+    /* one slide needs no dots and does not rotate */
+    if (slides.length > 1) slides.forEach(function(_, i) {
         var b = document.createElement('button');
         b.setAttribute('aria-label', 'Slide ' + (i + 1));
         b.onclick = function() {
@@ -352,6 +301,7 @@
     });
 
     function show(i) {
+        if (slides.length < 2) return;
         now = i;
         slides.forEach(function(s, k) {
             s.classList.toggle('on', k === i);

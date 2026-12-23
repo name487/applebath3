@@ -184,6 +184,18 @@ The shop is emailed each new request. Staff answer it under **Returns & cancella
 - **Refund:** for orders paid online, tick **Send the refund through Razorpay** to send it back to the customer's card, UPI or bank. For cash-on-delivery orders, pay the refund yourself and record the amount. A full refund marks the order's payment as **Refunded**.
 - Marking an order **Delivered** starts its return window.
 
+## Home banner, projects and news
+
+These are managed under **Website** in the admin panel. Changes show on the website straight away.
+
+| Section | What staff can set | Where it shows |
+| --- | --- | --- |
+| Home banner | Slides with a picture (about 1920 × 800, up to 6 MB), small label, heading, text and a button with its link, in any order, shown or hidden | The rotating banner at the top of the home page. With one slide it stays still; with none the banner is hidden |
+| Projects | Title, location, description, picture, optional "Read more" link, order | The Projects page, and the first 3 marked **Also show on the home page** under "Our Projects" |
+| News | Title, date, text, picture, optional "Read more" link | The News page (newest first), and the first 3 marked for the home page under "Latest News" |
+
+Links can be a page on this site starting with `/` (for example `/products?cat=bathtubs`) or a full `https://` address. Running `php artisan migrate` adds the four slides and the sample projects and news the site already showed; replace the samples with real ones. Uploads are saved in `public/images/uploads/`.
+
 ## Certificates
 
 Certificates are managed under **Website > Certificates** in the admin panel. Each one has a title, a description, an image (JPG, PNG or WebP, up to 4 MB) and an optional PDF (up to 10 MB) that opens when visitors click it.

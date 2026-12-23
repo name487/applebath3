@@ -25,29 +25,11 @@
         </div>
         <section class="block">
             <div class="wrap">
-                <div class="info-grid">
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/spa.webp') }}" alt="Sample Project: Hotel" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Hotel</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/classic.webp') }}" alt="Sample Project: Residence" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Residence</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                    <article class="info-card">
-                        <img src="{{ asset('images/banners/pool.webp') }}" alt="Sample Project: Health Club" loading="lazy">
-                        <div>
-                            <h3>Sample Project: Health Club</h3>
-                            <p>Add the project name, city and the products supplied.</p>
-                        </div>
-                    </article>
-                </div>
+                @if ($projects->isEmpty())
+                    <p class="center">Our projects will be shown here soon.</p>
+                @else
+                    @include('partials.posts', ['posts' => $projects])
+                @endif
             </div>
         </section>
     </main>

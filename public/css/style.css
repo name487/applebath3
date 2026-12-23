@@ -1748,3 +1748,6 @@ body {
 .hero {
   height: clamp(440px, calc(100vh - 110px), 1000px);
 }
+/* projects and news managed in the admin panel */
+.post-meta { display: block; color: var(--muted); font-size: .85rem; margin-bottom: 4px; letter-spacing: .02em; }
+.post-link { color: var(--kota); text-decoration: underline; }

@@ -7,7 +7,6 @@ use App\Models\Certificate;
 use App\Support\ImageUploader;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -66,7 +65,7 @@ class CertificateController extends Controller
 
         foreach ($old as $field => $path) {
             if ($path !== $certificate->{$field}) {
-                $this->deleteUpload($path);
+                ImageUploader::delete($path);
             }
         }
 
@@ -79,8 +78,8 @@ class CertificateController extends Controller
     public function destroy(Certificate $certificate): RedirectResponse
     {
         $certificate->delete();
-        $this->deleteUpload($certificate->image);
-        $this->deleteUpload($certificate->pdf);
+        ImageUploader::delete($certificate->image);
+        ImageUploader::delete($certificate->pdf);
 
         return redirect()->route('admin.certificates.index')->with('status', "{$certificate->title} was deleted.");
     }
@@ -126,15 +125,5 @@ class CertificateController extends Controller
         }
 
         return $attributes;
-    }
-
-    /**
-     * Delete a file uploaded in the admin panel. Files that came with the website are kept.
-     */
-    private function deleteUpload(?string $path): void
-    {
-        if ($path && str_starts_with($path, 'images/uploads/')) {
-            Storage::disk('site_images')->delete(Str::after($path, 'images/uploads/'));
-        }
     }
 }
