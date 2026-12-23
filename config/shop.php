@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'notify_email' => env('SHOP_NOTIFY_EMAIL', 'info@applebath.com'),
+    'notify_email' => env('SHOP_NOTIFY_EMAIL', 'gmtdeveloper1@gmail.com'),
 
     /*
     |--------------------------------------------------------------------------
@@ -96,7 +96,7 @@ return [
         'site' => [
             'brand' => 'AVIVO',
             'company' => 'Apple Thermo Sanitation Pvt Ltd',
-            'email' => 'info@applebath.com',
+            'email' => 'gmtdeveloper1@gmail.com',
             'phone' => '',
             'whatsapp' => '',
             'salesOffice' => '',
