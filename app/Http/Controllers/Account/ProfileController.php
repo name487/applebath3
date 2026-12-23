@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Account;
 
 use App\Http\Controllers\Controller;
+use App\Support\MailAfterResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use Throwable;
 
 class ProfileController extends Controller
 {
@@ -61,11 +61,7 @@ class ProfileController extends Controller
         $customer->save();
 
         if ($emailChanged) {
-            try {
-                $customer->sendEmailVerificationNotification();
-            } catch (Throwable $exception) {
-                report($exception);
-            }
+            MailAfterResponse::run(fn () => $customer->sendEmailVerificationNotification());
 
             return redirect()->route('account.profile.edit')
                 ->with('status', 'Your details were saved. Please confirm your new email address from the link we sent.');
@@ -93,6 +89,6 @@ class ProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with('signedOut', true);
     }
 }

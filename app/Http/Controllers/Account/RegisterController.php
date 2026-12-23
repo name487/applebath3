@@ -4,13 +4,13 @@ namespace App\Http\Controllers\Account;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
+use App\Support\MailAfterResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
-use Throwable;
 
 class RegisterController extends Controller
 {
@@ -48,11 +48,7 @@ class RegisterController extends Controller
         Auth::guard('customer')->login($customer);
         $request->session()->regenerate();
 
-        try {
-            $customer->sendEmailVerificationNotification();
-        } catch (Throwable $exception) {
-            report($exception);
-        }
+        MailAfterResponse::run(fn () => $customer->sendEmailVerificationNotification());
 
         return redirect()->intended(route('account.dashboard'))
             ->with('status', 'Welcome, '.$customer->name.'. We have sent you an email to confirm your address.');

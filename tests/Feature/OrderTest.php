@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OrderConfirmation;
 use App\Mail\OrderReceived;
 use App\Models\Coupon;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
@@ -212,5 +214,35 @@ class OrderTest extends TestCase
         }
 
         $this->postJson(route('orders.store'), $this->payload())->assertTooManyRequests();
+    }
+
+    public function test_the_customer_gets_a_confirmation_email(): void
+    {
+        Mail::fake();
+        config(['shop.notify_email' => 'orders@example.com']);
+
+        $this->postJson(route('orders.store'), $this->payload())->assertCreated();
+
+        $order = Order::sole();
+        Mail::assertSent(OrderConfirmation::class, fn (OrderConfirmation $mail): bool => $mail->hasTo('asha@example.com')
+            && $mail->hasReplyTo('orders@example.com')
+            && $mail->order->is($order));
+        Mail::assertSentCount(2);
+    }
+
+    public function test_the_confirmation_email_shows_the_order_and_what_happens_next(): void
+    {
+        $guestOrder = Order::factory()->create(['name' => 'Asha Patel']);
+
+        $mail = new OrderConfirmation($guestOrder);
+        $mail->assertHasSubject("We have your order request {$guestOrder->reference}");
+        $mail->assertSeeInHtml('Thank you, Asha Patel');
+        $mail->assertSeeInHtml('Rio (A1)');
+        $mail->assertSeeInHtml('₹1,18,000');
+        $mail->assertSeeInHtml('No payment has been taken');
+        $mail->assertSeeInHtml(route('register'));
+
+        $accountOrder = Order::factory()->for(Customer::factory())->create();
+        (new OrderConfirmation($accountOrder))->assertSeeInHtml(route('account.orders.show', $accountOrder->reference));
     }
 }

@@ -31,6 +31,7 @@ class Customer extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'wishlist' => 'array',
         ];
     }
 
@@ -66,6 +67,16 @@ class Customer extends Authenticatable implements MustVerifyEmail
 
         Order::whereNull('customer_id')->whereRaw('lower(email) = ?', [$email])->update(['customer_id' => $this->id]);
         Enquiry::whereNull('customer_id')->whereRaw('lower(email) = ?', [$email])->update(['customer_id' => $this->id]);
+    }
+
+    /**
+     * The product ids (slugs) on the customer's wishlist, in the order they were saved.
+     *
+     * @return list<string>
+     */
+    public function wishlistIds(): array
+    {
+        return array_values($this->wishlist ?? []);
     }
 
     /**

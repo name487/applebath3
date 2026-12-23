@@ -46,7 +46,7 @@ class LoginController extends Controller
     }
 
     /**
-     * Sign the customer out.
+     * Sign the customer out. The next page clears their wishlist, cart and checkout details from the browser.
      */
     public function destroy(Request $request): RedirectResponse
     {
@@ -55,7 +55,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with('signedOut', true);
     }
 
     /**

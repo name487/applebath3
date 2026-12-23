@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OrderStatusChanged;
 use App\Models\Category;
 use App\Models\Coupon;
+use App\Models\Customer;
 use App\Models\Enquiry;
 use App\Models\Order;
 use App\Models\Product;
@@ -14,6 +16,7 @@ use App\Support\Catalogue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -360,5 +363,44 @@ class AdminTest extends TestCase
         $this->artisan('admin:create', ['email' => 'short@example.com', '--name' => 'Short'])
             ->expectsQuestion('Password (at least 8 characters)', 'short')
             ->assertFailed();
+    }
+
+    public function test_the_customer_is_emailed_when_staff_change_the_status(): void
+    {
+        Mail::fake();
+        $order = Order::factory()->create(['email' => 'asha@example.com']);
+        $this->actingAs($this->staff());
+
+        $this->put(route('admin.orders.update', $order), ['status' => 'quoted', 'notify_customer' => '1'])
+            ->assertSessionHas('status', 'Order updated. asha@example.com was emailed about the change.');
+        Mail::assertSent(OrderStatusChanged::class, fn (OrderStatusChanged $mail): bool => $mail->hasTo('asha@example.com')
+            && $mail->order->is($order));
+
+        $this->put(route('admin.orders.update', $order), ['status' => 'quoted', 'admin_notes' => 'Called', 'notify_customer' => '1']);
+        $this->put(route('admin.orders.update', $order), ['status' => 'confirmed', 'notify_customer' => '0'])
+            ->assertSessionHas('status', 'Order updated.');
+        $this->put(route('admin.orders.update', $order), ['status' => 'new', 'notify_customer' => '1']);
+
+        Mail::assertSentCount(1);
+    }
+
+    public function test_the_status_email_explains_the_new_status(): void
+    {
+        $order = Order::factory()->create(['status' => 'quoted']);
+
+        $mail = new OrderStatusChanged($order);
+        $mail->assertHasSubject("Your quotation for order {$order->reference}");
+        $mail->assertSeeInHtml('We have prepared the quotation');
+        $mail->assertSeeInHtml('Quotation sent');
+
+        $order->status = 'delivered';
+        (new OrderStatusChanged($order))->assertHasSubject("Order {$order->reference} has been delivered");
+    }
+
+    public function test_the_customer_page_shows_their_wishlist(): void
+    {
+        $customer = Customer::factory()->create(['wishlist' => ['rio']]);
+
+        $this->actingAs($this->staff())->get(route('admin.customers.show', $customer))->assertSee('Rio');
     }
 }

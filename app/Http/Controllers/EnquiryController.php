@@ -5,9 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Mail\EnquiryReceived;
 use App\Models\Enquiry;
+use App\Support\MailAfterResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -31,11 +30,7 @@ class EnquiryController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        try {
-            Mail::to(config('shop.notify_email'))->send(new EnquiryReceived($enquiry));
-        } catch (Throwable $exception) {
-            report($exception);
-        }
+        MailAfterResponse::to(config('shop.notify_email'), new EnquiryReceived($enquiry));
 
         return response()->json(['id' => $enquiry->id], 201);
     }

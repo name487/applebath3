@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
+use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -36,7 +37,7 @@ class CustomerController extends Controller
     }
 
     /**
-     * Show a customer's details with their orders and enquiries.
+     * Show a customer's details with their orders, enquiries and wishlist.
      */
     public function show(Customer $customer): View
     {
@@ -44,6 +45,7 @@ class CustomerController extends Controller
             'customer' => $customer,
             'orders' => $customer->orders()->latest()->get(),
             'enquiries' => $customer->enquiries()->latest()->get(),
+            'wishlist' => Product::whereIn('slug', $customer->wishlistIds())->pluck('name'),
         ]);
     }
 }
