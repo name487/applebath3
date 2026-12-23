@@ -55,6 +55,10 @@ class OrderController extends Controller
             'admin_notes' => ['nullable', 'string', 'max:5000'],
         ]));
 
+        if ($order->isDirty('status') && $order->status === OrderStatus::Delivered && ! $order->delivered_at) {
+            $order->delivered_at = now();
+        }
+
         $emailCustomer = $order->isDirty('status')
             && $order->status !== OrderStatus::New
             && $request->boolean('notify_customer');

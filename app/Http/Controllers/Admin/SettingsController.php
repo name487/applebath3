@@ -50,6 +50,7 @@ class SettingsController extends Controller
             'youtube' => $socialUrl,
             'gst_rate' => ['required', 'numeric', 'min:0', 'max:100'],
             'gst_included' => ['boolean'],
+            'return_days' => ['nullable', 'integer', 'min:0', 'max:90'],
             'seller_name' => ['nullable', 'string', 'max:120'],
             'seller_address' => ['nullable', 'string', 'max:300'],
             'seller_gstin' => ['nullable', 'string', 'regex:/^[0-9A-Z]{15}$/'],
@@ -66,6 +67,7 @@ class SettingsController extends Controller
             'salesOffice' => 'sales office',
             'regdOffice' => 'registered office',
             'gst_rate' => 'GST rate',
+            'return_days' => 'return window',
             'seller_state' => 'seller state',
             'seller_phone' => 'invoice phone',
             'seller_email' => 'invoice email',
@@ -90,6 +92,7 @@ class SettingsController extends Controller
             Setting::put('shop', [
                 'gst_rate' => (float) $data['gst_rate'],
                 'gst_included' => $data['gst_included'],
+                'return_days' => (int) ($data['return_days'] ?? Setting::group('shop')['return_days']),
             ]);
 
             Setting::put('invoice', [

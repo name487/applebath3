@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ServiceRequestController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ShipmentController;
 use App\Http\Controllers\Admin\SubcategoryController;
@@ -50,6 +51,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('track', [ShipmentController::class, 'track'])->name('track');
             Route::delete('/', [ShipmentController::class, 'destroy'])->name('destroy');
         });
+
+        Route::get('requests', [ServiceRequestController::class, 'index'])->name('requests.index');
+        Route::put('requests/{serviceRequest}', [ServiceRequestController::class, 'update'])->name('requests.update');
+        Route::get('requests/{serviceRequest}/photos/{index}', [ServiceRequestController::class, 'photo'])
+            ->whereNumber('index')->name('requests.photo');
 
         Route::get('enquiries/export', [EnquiryController::class, 'export'])->name('enquiries.export');
         Route::resource('enquiries', EnquiryController::class)->only(['index', 'show', 'update']);

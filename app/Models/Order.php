@@ -5,12 +5,15 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Enums\ServiceRequestType;
+use Carbon\CarbonInterface;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -19,7 +22,7 @@ use Illuminate\Support\Str;
     'details', 'items', 'bill', 'total', 'ip_address', 'status', 'admin_notes',
     'payment_method', 'payment_status', 'payment_token', 'razorpay_order_id', 'razorpay_payment_id', 'paid_at',
     'shiprocket_order_id', 'shiprocket_shipment_id', 'awb_code', 'courier_name', 'shipping_status', 'label_url',
-    'pickup_scheduled_at',
+    'pickup_scheduled_at', 'delivered_at',
 ])]
 #[Hidden(['payment_token'])]
 class Order extends Model
@@ -57,6 +60,7 @@ class Order extends Model
             'shiprocket_order_id' => 'integer',
             'shiprocket_shipment_id' => 'integer',
             'pickup_scheduled_at' => 'datetime',
+            'delivered_at' => 'datetime',
         ];
     }
 
@@ -152,6 +156,63 @@ class Order extends Model
     public function trackingUrl(): ?string
     {
         return $this->awb_code ? 'https://shiprocket.co/tracking/'.rawurlencode($this->awb_code) : null;
+    }
+
+    /**
+     * @return HasMany<ServiceRequest, $this>
+     */
+    public function serviceRequests(): HasMany
+    {
+        return $this->hasMany(ServiceRequest::class)->latest();
+    }
+
+    /**
+     * The request the team is still working on, if any. Only one may be open at a time.
+     */
+    public function openServiceRequest(): ?ServiceRequest
+    {
+        return $this->serviceRequests->first(fn (ServiceRequest $request): bool => $request->status->isOpen());
+    }
+
+    /**
+     * What the customer may ask for now:
+     * - cancel until a courier has the parcel,
+     * - return or replacement within the return window after delivery,
+     * - another issue at any time while the order is not cancelled.
+     *
+     * @return list<ServiceRequestType>
+     */
+    public function allowedServiceRequests(): array
+    {
+        if ($this->status === OrderStatus::Cancelled || $this->openServiceRequest()) {
+            return [];
+        }
+
+        if ($this->status === OrderStatus::Delivered) {
+            $deliveredAt = $this->delivered_at ?? $this->updated_at;
+            $days = (int) Setting::group('shop')['return_days'];
+            $inWindow = $days > 0 && $deliveredAt->copy()->addDays($days)->isFuture();
+
+            return $inWindow
+                ? [ServiceRequestType::Return, ServiceRequestType::Replacement, ServiceRequestType::Other]
+                : [ServiceRequestType::Other];
+        }
+
+        return $this->awb_code
+            ? [ServiceRequestType::Other]
+            : [ServiceRequestType::Cancel, ServiceRequestType::Other];
+    }
+
+    /**
+     * The last day a return or replacement can be asked for, once delivered.
+     */
+    public function returnDeadline(): ?CarbonInterface
+    {
+        if ($this->status !== OrderStatus::Delivered) {
+            return null;
+        }
+
+        return ($this->delivered_at ?? $this->updated_at)->copy()->addDays((int) Setting::group('shop')['return_days']);
     }
 
     /**

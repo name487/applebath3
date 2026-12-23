@@ -61,7 +61,7 @@
         </section>
 
         <section class="card">
-            <h2>Tax</h2>
+            <h2>Tax and returns</h2>
             <div class="row2">
                 <div class="field">
                     <label for="gst_rate">GST rate (%)</label>
@@ -69,6 +69,11 @@
                 </div>
                 <div class="field">
                     <label class="check" style="margin-top:28px"><input type="checkbox" name="gst_included" value="1" @checked(old('gst_included', $shop['gst_included']))> Prices already include GST</label>
+                </div>
+                <div class="field">
+                    <label for="return_days">Return window (days after delivery)</label>
+                    <input id="return_days" name="return_days" type="number" min="0" max="90" value="{{ old('return_days', $shop['return_days']) }}">
+                    <div class="hint">Customers can ask for a return or replacement from their account for this many days. 0 turns it off. Cancelling is allowed until a courier has the order.</div>
                 </div>
             </div>
         </section>

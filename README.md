@@ -166,6 +166,24 @@ Switch to live keys (`rzp_live_...`) when you are ready to take real payments.
 
 Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page.
 
+## Returns, refunds and cancellations
+
+Signed-in customers can ask for help from their order page (**Need help with this order?**):
+
+| Request | When it is offered |
+| --- | --- |
+| Cancel the order | Until a courier has been assigned |
+| Return and refund, or Replacement | For the return window after delivery: 7 days, changed under **Settings > Tax and returns** |
+| Other issue | Any time, for example installation help, an invoice correction or a warranty claim |
+
+They pick a reason, can add details and up to 3 photos, and can withdraw the request until the team answers. Only one request per order can be open at a time. Photos are stored privately in `storage/app/private` and only staff can open them.
+
+The shop is emailed each new request. Staff answer it under **Returns & cancellations** in the admin panel (the menu shows how many are waiting), or on the order page:
+
+- **Approve** (approving a cancellation cancels the order; cancel it in Shiprocket too if it was sent), **Completed** or **Not approved**, with a message to the customer, who is emailed unless you untick the box.
+- **Refund:** for orders paid online, tick **Send the refund through Razorpay** to send it back to the customer's card, UPI or bank. For cash-on-delivery orders, pay the refund yourself and record the amount. A full refund marks the order's payment as **Refunded**.
+- Marking an order **Delivered** starts its return window.
+
 ## Invoices
 
 On an order in the admin panel, **Download invoice** saves a one-page tax invoice PDF with the AVIVO logo. It shows the seller and buyer (with GSTINs), the order and payment status, the products, the taxable value, GST and the total in words.

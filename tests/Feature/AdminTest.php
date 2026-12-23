@@ -319,7 +319,7 @@ class AdminTest extends TestCase
         ])->assertRedirect(route('admin.settings.edit'));
 
         $this->assertSame('919820012345', Setting::group('site')['whatsapp']);
-        $this->assertSame(['gst_rate' => 12, 'gst_included' => true], Setting::group('shop'));
+        $this->assertSame(['gst_rate' => 12, 'gst_included' => true, 'return_days' => 7], Setting::group('shop'));
         $this->get('/contact')->assertSee('sales@applebath.com')->assertSee('https://facebook.com/avivo', false);
         $this->assertStringContainsString('window.SHOP_CONFIG = {"gst":12,"gstIncluded":true', Catalogue::script());
     }

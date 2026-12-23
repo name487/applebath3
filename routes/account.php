@@ -9,6 +9,7 @@ use App\Http\Controllers\Account\PasswordController;
 use App\Http\Controllers\Account\PasswordResetController;
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Account\RegisterController;
+use App\Http\Controllers\Account\ServiceRequestController;
 use App\Http\Controllers\Account\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,10 @@ Route::middleware('auth:customer')->group(function () {
 
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{reference}', [OrderController::class, 'show'])->name('orders.show');
+        Route::post('orders/{reference}/requests', [ServiceRequestController::class, 'store'])
+            ->middleware('throttle:10,1')->name('orders.requests.store');
+        Route::delete('orders/{reference}/requests/{serviceRequest}', [ServiceRequestController::class, 'destroy'])
+            ->name('orders.requests.destroy');
 
         Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
 

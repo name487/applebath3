@@ -32,7 +32,13 @@
             </ol>
             <p class="note">
                 @switch($order->status)
-                    @case(OrderStatus::New) We have your order request. Our team will send you a written quotation. @break
+                    @case(OrderStatus::New)
+                        @if ($order->total > 0)
+                            We have your order. Our team will call you to confirm it and arrange delivery.
+                        @else
+                            We have your order request. Our team will send you a written quotation.
+                        @endif
+                        @break
                     @case(OrderStatus::Quoted) We have sent you a quotation. Reply to it or call us to confirm the order. @break
                     @case(OrderStatus::Confirmed) Your order is confirmed. Our team will call you to arrange delivery and installation. @break
                     @case(OrderStatus::Delivered) Your order was delivered. Thank you for choosing AVIVO. @break
@@ -123,6 +129,102 @@
             </dl>
         </section>
     </div>
+
+    <section class="acc-panel" id="help">
+        <h2>Need help with this order?</h2>
+        @if ($order->serviceRequests->isNotEmpty())
+            <ul class="requests">
+                @foreach ($order->serviceRequests as $serviceRequest)
+                    <li>
+                        <div class="panel-head">
+                            <b>{{ $serviceRequest->type->label() }}</b>
+                            <span class="status {{ in_array($serviceRequest->status->value, ['approved', 'completed'], true) ? 'confirmed' : ($serviceRequest->status->value === 'rejected' ? 'cancelled' : 'new') }}">{{ $serviceRequest->status->label() }}</span>
+                        </div>
+                        <small class="note">Sent {{ $serviceRequest->created_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }} · {{ $serviceRequest->reason }}</small>
+                        @if (filled($serviceRequest->details))<p>{{ $serviceRequest->details }}</p>@endif
+                        @if ($serviceRequest->refund_amount)
+                            <p><b>Refund:</b> {{ Money::format($serviceRequest->refund_amount) }}{{ $serviceRequest->razorpay_refund_id ? ' sent to your original payment method' : '' }}</p>
+                        @endif
+                        @if (filled($serviceRequest->reply))<p class="reply"><b>Our team:</b> {{ $serviceRequest->reply }}</p>@endif
+                        @if ($serviceRequest->status === \App\Enums\ServiceRequestStatus::Pending)
+                            <form method="POST" action="{{ route('account.orders.requests.destroy', [$order->reference, $serviceRequest]) }}" onsubmit="return confirm('Withdraw this request?')">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn ghost small" type="submit">Withdraw request</button>
+                            </form>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+
+        @if ($errors->service->any())
+            <div class="form-errors" role="alert">{{ $errors->service->first() }}</div>
+        @endif
+
+        @php($allowed = $order->allowedServiceRequests())
+        @if ($allowed)
+            <form class="request-form" method="POST" action="{{ route('account.orders.requests.store', $order->reference) }}" enctype="multipart/form-data">
+                @csrf
+                <p class="note">
+                    @if ($order->returnDeadline() && $order->returnDeadline()->isFuture())
+                        Returns and replacements can be asked for until {{ $order->returnDeadline()->timezone(config('shop.timezone'))->format('j M Y') }}.
+                    @elseif (in_array(\App\Enums\ServiceRequestType::Cancel, $allowed, true))
+                        You can cancel until the order is handed to the courier.
+                    @endif
+                </p>
+                <div class="request-types">
+                    @foreach ($allowed as $type)
+                        <label class="pay-option"><input type="radio" name="type" value="{{ $type->value }}" @checked(old('type', $allowed[0]->value) === $type->value)>
+                            <span><b>{{ $type->label() }}</b></span></label>
+                    @endforeach
+                </div>
+                @foreach ($allowed as $type)
+                    <div class="field reason" data-type="{{ $type->value }}">
+                        <label for="reason-{{ $type->value }}">Reason</label>
+                        <select id="reason-{{ $type->value }}" name="reason" required>
+                            <option value="">Choose a reason</option>
+                            @foreach ($type->reasons() as $reason)
+                                <option @selected(old('type') === $type->value && old('reason') === $reason)>{{ $reason }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                @endforeach
+                <div class="field">
+                    <label for="details">Tell us more <span>(required for "Other reason")</span></label>
+                    <textarea id="details" name="details" rows="3" maxlength="1500" placeholder="What happened, and what would you like us to do?">{{ old('details') }}</textarea>
+                </div>
+                <div class="field">
+                    <label for="photos">Photos <span>(optional, up to 3, for damage or wrong items)</span></label>
+                    <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                </div>
+                <button class="gold" type="submit">Send Request</button>
+            </form>
+            <script>
+                (function() {
+                    var form = document.querySelector('.request-form');
+                    function show() {
+                        var type = form.querySelector('input[name="type"]:checked').value;
+                        form.querySelectorAll('.reason').forEach(function(box) {
+                            var on = box.dataset.type === type;
+                            box.hidden = !on;
+                            box.querySelector('select').disabled = !on;
+                        });
+                    }
+                    form.querySelectorAll('input[name="type"]').forEach(function(r) { r.addEventListener('change', show); });
+                    show();
+                })();
+            </script>
+        @elseif (! $order->openServiceRequest())
+            <p class="note">
+                @if ($order->status === OrderStatus::Cancelled)
+                    This order is cancelled.
+                @else
+                    The time for returns and replacements has passed. For warranty questions, <a href="{{ route('contact') }}">contact us</a>.
+                @endif
+            </p>
+        @endif
+    </section>
 
     @if ($order->canBePaidOnline() && $onlinePayment)
         <script>

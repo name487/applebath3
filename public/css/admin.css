@@ -89,3 +89,6 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
   main { padding: 18px 14px 40px; }
 }
 .btn:disabled, button.btn:disabled { opacity: .45; cursor: not-allowed; }
+.request { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.request:last-child { border-bottom: 0; }
+.request p { margin: 6px 0; }

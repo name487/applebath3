@@ -46,6 +46,29 @@ class Razorpay
     }
 
     /**
+     * Refund part or all of a captured payment, in rupees, and return the refund id (rfnd_...).
+     * Razorpay sends the money back to the card, UPI or bank the customer paid with.
+     *
+     * @throws RuntimeException when Razorpay refuses the refund
+     */
+    public static function refund(string $paymentId, int $amountInRupees, string $reference): string
+    {
+        $response = Http::withBasicAuth(config('services.razorpay.key'), config('services.razorpay.secret'))
+            ->acceptJson()
+            ->timeout(20)
+            ->post(config('services.razorpay.base_url').'/payments/'.rawurlencode($paymentId).'/refund', [
+                'amount' => $amountInRupees * 100,
+                'notes' => ['reference' => $reference],
+            ]);
+
+        if ($response->failed() || ! is_string($response->json('id'))) {
+            throw new RuntimeException('Razorpay refused the refund: '.($response->json('error.description') ?? 'error '.$response->status()));
+        }
+
+        return $response->json('id');
+    }
+
+    /**
      * Check the signature Razorpay Checkout returns after a successful payment.
      */
     public static function paymentSignatureIsValid(string $razorpayOrderId, string $razorpayPaymentId, string $signature): bool

@@ -81,6 +81,10 @@
         </section>
     </div>
 
+    @if ($order->serviceRequests->isNotEmpty())
+        @include('admin.requests.panel')
+    @endif
+
     <div class="grid two">
         <section class="card">
             <h2>Payment</h2>

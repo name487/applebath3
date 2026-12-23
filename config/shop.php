@@ -110,6 +110,7 @@ return [
         'shop' => [
             'gst_rate' => 18,
             'gst_included' => false,
+            'return_days' => 7,
         ],
         'invoice' => [
             'seller_name' => '',
@@ -170,6 +171,24 @@ return [
         'Lakshadweep',
         'Puducherry',
         'Outside India',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cancel, return and replacement reasons
+    |--------------------------------------------------------------------------
+    |
+    | The reasons a customer can pick when they ask about an order from their
+    | account. The number of days after delivery that returns and replacements
+    | are allowed is set in the admin panel (Settings > Tax and returns).
+    |
+    */
+
+    'service_reasons' => [
+        'cancel' => ['Ordered by mistake', 'Found a better price', 'Delivery is taking too long', 'Bathroom is not ready', 'Changed my mind', 'Other reason'],
+        'return' => ['Damaged on arrival', 'Wrong product delivered', 'Not as described', 'Does not fit my bathroom', 'Quality problem', 'Other reason'],
+        'replacement' => ['Damaged on arrival', 'Wrong product or colour', 'Missing parts', 'Manufacturing defect', 'Other reason'],
+        'other' => ['Installation help', 'Invoice or GST correction', 'Change delivery address or date', 'Warranty claim', 'Other reason'],
     ],
 
 ];

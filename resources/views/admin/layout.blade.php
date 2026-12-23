@@ -21,6 +21,8 @@
                     @if ($newOrders)<span class="count" title="New orders">{{ $newOrders }}</span>@endif</a>
                 <a href="{{ route('admin.enquiries.index') }}" @class(['on' => request()->routeIs('admin.enquiries.*')])>Enquiries
                     @if ($newEnquiries)<span class="count" title="New enquiries">{{ $newEnquiries }}</span>@endif</a>
+                <a href="{{ route('admin.requests.index') }}" @class(['on' => request()->routeIs('admin.requests.*')])>Returns &amp; cancellations
+                    @if ($openRequests)<span class="count" title="Waiting for an answer">{{ $openRequests }}</span>@endif</a>
                 <a href="{{ route('admin.customers.index') }}" @class(['on' => request()->routeIs('admin.customers.*')])>Customers</a>
                 <div class="group">Catalogue</div>
                 <a href="{{ route('admin.products.index') }}" @class(['on' => request()->routeIs('admin.products.*')])>Products</a>

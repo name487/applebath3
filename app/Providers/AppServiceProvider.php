@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Enums\EnquiryStatus;
 use App\Enums\OrderStatus;
+use App\Enums\ServiceRequestStatus;
 use App\Models\Enquiry;
 use App\Models\Order;
+use App\Models\ServiceRequest;
 use App\Support\Catalogue;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -39,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'newOrders' => Order::where('status', OrderStatus::New)->count(),
                 'newEnquiries' => Enquiry::where('status', EnquiryStatus::New)->count(),
+                'openRequests' => ServiceRequest::where('status', ServiceRequestStatus::Pending)->count(),
             ]);
         });
 
