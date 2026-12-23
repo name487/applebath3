@@ -14,8 +14,10 @@ class LoginController extends Controller
     /**
      * Show the customer sign-in form.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
+        $this->rememberReturnPage($request);
+
         return view('account.login');
     }
 
@@ -54,5 +56,18 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    /**
+     * Remember the shop page to return to after signing in, e.g. after tapping a wishlist heart.
+     * Only paths on this site are accepted.
+     */
+    private function rememberReturnPage(Request $request): void
+    {
+        $return = (string) $request->query('return');
+
+        if (preg_match('#^/(?![/\\\\])[^\\s]*$#', $return)) {
+            redirect()->setIntendedUrl(url($return));
+        }
     }
 }

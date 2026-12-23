@@ -17,8 +17,10 @@ class RegisterController extends Controller
     /**
      * Show the sign-up form.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
+        $this->rememberReturnPage($request);
+
         return view('account.register');
     }
 
@@ -52,7 +54,20 @@ class RegisterController extends Controller
             report($exception);
         }
 
-        return redirect()->route('account.dashboard')
+        return redirect()->intended(route('account.dashboard'))
             ->with('status', 'Welcome, '.$customer->name.'. We have sent you an email to confirm your address.');
+    }
+
+    /**
+     * Remember the shop page to return to after signing in, e.g. after tapping a wishlist heart.
+     * Only paths on this site are accepted.
+     */
+    private function rememberReturnPage(Request $request): void
+    {
+        $return = (string) $request->query('return');
+
+        if (preg_match('#^/(?![/\\\\])[^\\s]*$#', $return)) {
+            redirect()->setIntendedUrl(url($return));
+        }
     }
 }

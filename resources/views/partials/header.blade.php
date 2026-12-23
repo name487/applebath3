@@ -1,5 +1,5 @@
 {{-- Common header (top bar, menu, search), included by every page inside <body>. The Products menu and contact details come from the admin panel. --}}
-<header id="site-header">
+<header id="site-header" data-customer="{{ auth('customer')->check() ? '1' : '0' }}">
     <div class="topbar">
         <div class="wrap">
             <div><a href="mailto:{{ $site['email'] }}"><svg viewBox="0 0 24 24" aria-hidden="true">

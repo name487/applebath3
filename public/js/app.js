@@ -95,6 +95,17 @@
     write('enquiry', cart);
     toast((byId(id) || {}).name + ' added to your cart', 'cart', 'View cart');
   }
+  /* The wishlist needs an account: guests are sent to sign in and the product is added when they come back */
+  var PENDING_WISH = 'pendingWish';
+  function signedIn() { var h = document.getElementById('site-header'); return !h || h.dataset.customer !== '0'; }
+  function askToSignIn(id) {
+    try { localStorage.setItem(PENDING_WISH, id); } catch (e) { /* storage blocked */ }
+    location.href = 'login?return=' + encodeURIComponent(location.pathname + location.search);
+  }
+  function addPendingWish() {
+    var id; try { id = localStorage.getItem(PENDING_WISH); localStorage.removeItem(PENDING_WISH); } catch (e) { return; }
+    if (id && byId(id) && read('wishlist').indexOf(id) === -1) toggleWish(id);
+  }
   function toggleWish(id) {
     var w = read('wishlist'), i = w.indexOf(id);
     if (i > -1) w.splice(i, 1); else w.push(id);
@@ -216,7 +227,10 @@
     if (e.target === m) m.classList.remove('open');
     if (!t) return;
     if (t.dataset.add) addToCart(t.dataset.add);
-    if (t.dataset.wish) toggleWish(t.dataset.wish);
+    if (t.dataset.wish) {
+      if (!signedIn() && read('wishlist').indexOf(t.dataset.wish) === -1) askToSignIn(t.dataset.wish);
+      else toggleWish(t.dataset.wish);
+    }
     if (t.dataset.quick) quickView(t.dataset.quick);
     if (t.dataset.qv) document.getElementById('qvMain').src = t.dataset.qv;
     if (t.hasAttribute('data-close')) m.classList.remove('open');
@@ -226,6 +240,7 @@
   });
 
   layout();
+  if (signedIn()) addPendingWish();
   window.addEventListener('pageshow', counts);
   window.addEventListener('storage', counts);
   window.APP = { addsGst: addsGst, gstClass: gstClass, money: money, price: price, total: total, contactButtons: contactButtons, esc: esc, icon: icon, card: card, byId: byId, catOf: catOf, subName: subName, inSub: inSub, sizeText: sizeText, read: read, write: write, addToCart: addToCart, matches: matches, bindForm: bindForm, url: url, post: post, firstError: firstError };

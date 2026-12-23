@@ -138,6 +138,62 @@ class CustomerAccountTest extends TestCase
             ->assertRedirect(route('account.orders.index'));
     }
 
+    public function test_signing_in_from_a_wishlist_heart_returns_to_that_product(): void
+    {
+        $this->customer();
+
+        $this->get(route('login', ['return' => '/product?id=kana']))->assertOk();
+
+        $this->post(route('login.store'), ['email' => 'asha@example.com', 'password' => 'password'])
+            ->assertRedirect(url('/product?id=kana'));
+    }
+
+    public function test_creating_an_account_from_a_wishlist_heart_returns_to_that_product(): void
+    {
+        Notification::fake();
+
+        $this->get(route('register', ['return' => '/products?cat=bathtubs']))->assertOk();
+
+        $this->post(route('register.store'), [
+            'name' => 'Asha Patel',
+            'email' => 'asha@example.com',
+            'phone' => '+91 98200 12345',
+            'password' => 'bathtime99',
+            'password_confirmation' => 'bathtime99',
+            'terms' => '1',
+        ])->assertRedirect(url('/products?cat=bathtubs'));
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function returnPagesOnOtherSites(): array
+    {
+        return [
+            'full address' => ['https://evil.example.com/'],
+            'protocol-relative' => ['//evil.example.com/'],
+            'backslash trick' => ['/\\evil.example.com/'],
+        ];
+    }
+
+    #[DataProvider('returnPagesOnOtherSites')]
+    public function test_signing_in_never_returns_to_another_website(string $return): void
+    {
+        $this->customer();
+
+        $this->get(route('login', ['return' => $return]))->assertOk();
+
+        $this->post(route('login.store'), ['email' => 'asha@example.com', 'password' => 'password'])
+            ->assertRedirect(route('account.dashboard'));
+    }
+
+    public function test_the_header_tells_the_page_whether_a_customer_is_signed_in(): void
+    {
+        $this->get(route('home'))->assertSee('data-customer="0"', false);
+
+        $this->actingAs($this->customer(), 'customer')->get(route('home'))->assertSee('data-customer="1"', false);
+    }
+
     public function test_customer_and_staff_accounts_are_kept_apart(): void
     {
         $customer = $this->customer();
