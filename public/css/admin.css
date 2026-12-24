@@ -252,3 +252,13 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: 
 /* Description tab picture upload */
 .desc-picture { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .desc-picture select { width: auto; }
+
+/* option set choices on the product form */
+.set-edit { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; padding: 14px 16px; margin-top: 14px; background: var(--soft, #f8f8f6); }
+.set-edit[hidden] { display: none; }
+.set-edit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.set-edit-head h3 { margin: 0 0 4px; font-size: 1rem; }
+.set-choice { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 110px minmax(0, 4fr); gap: 8px; margin-bottom: 8px; align-items: start; }
+.set-choice textarea { min-height: 42px; }
+.set-scope { display: grid; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #e5e7eb); }
+@media (max-width: 900px) { .set-choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .set-choice textarea { grid-column: 1 / -1; } }

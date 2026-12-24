@@ -77,6 +77,10 @@ class SaveProductRequest extends FormRequest
             'tags' => array_values(array_filter(array_map('trim', explode(',', (string) $this->input('tags_text'))), 'strlen')),
             'prices' => $prices,
             'series' => array_values((array) $this->input('series', [])),
+            'set_options' => collect((array) $this->input('set_options', []))
+                ->only((array) $this->input('series', []))
+                ->map(fn ($choices) => OptionSet::choicesFromForm((array) $choices))
+                ->all(),
             'subcategories' => array_values((array) $this->input('subcategories', [])),
             'images' => array_values((array) $this->input('images', [])),
             'remove_images' => array_values((array) $this->input('remove_images', [])),
@@ -187,6 +191,15 @@ class SaveProductRequest extends FormRequest
             'shape' => ['required', 'string', 'max:60', 'regex:/^[a-z0-9-]+$/'],
             'series' => ['array'],
             'series.*' => ['string', Rule::in(OptionSet::pluck('slug')->all())],
+            'set_options' => ['array'],
+            'set_options.*' => ['array', 'min:1', 'max:30'],
+            'set_options.*.*.name' => ['required', 'string', 'max:80'],
+            'set_options.*.*.box' => ['nullable', 'string', 'max:10'],
+            'set_options.*.*.price' => ['nullable', 'integer', 'min:0', 'max:29'],
+            'set_options.*.*.features' => ['array', 'max:20'],
+            'set_options.*.*.features.*' => ['string', 'max:120'],
+            'set_scope' => ['array'],
+            'set_scope.*' => [Rule::in(['all', 'product'])],
             'subcategories' => ['array'],
             'subcategories.*' => ['integer', Rule::exists('subcategories', 'id')],
             'description' => ['nullable', 'string', 'max:5000'],

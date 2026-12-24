@@ -42,6 +42,37 @@ class OptionSet extends Model
      *
      * @return array<string, array{name: string, prices: list<string>}>
      */
+    /**
+     * Turn choices from a form (price no. counted from 1, features one per line) into stored
+     * choices. Choices without a name are dropped.
+     *
+     * @param  array<int|string, mixed>  $input
+     * @return list<array{name: string, box: string|null, price: int|null, features: list<string>}>
+     */
+    public static function choicesFromForm(array $input): array
+    {
+        return collect($input)
+            ->filter(fn ($option) => is_array($option) && filled($option['name'] ?? null))
+            ->map(fn (array $option): array => [
+                'name' => trim((string) $option['name']),
+                'box' => filled($option['box'] ?? null) ? trim((string) $option['box']) : null,
+                'price' => ($option['price'] ?? '') === '' || ($option['price'] ?? null) === null ? null : (int) $option['price'] - 1,
+                'features' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($option['features'] ?? ''))))),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * How many products use each set.
+     *
+     * @return array<string, int>
+     */
+    public static function usage(): array
+    {
+        return Product::pluck('series')->flatten()->countBy()->all();
+    }
+
     public static function forAdmin(): array
     {
         return static::orderBy('position')->get()->mapWithKeys(fn (OptionSet $set): array => [

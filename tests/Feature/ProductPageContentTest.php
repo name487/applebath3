@@ -317,4 +317,70 @@ class ProductPageContentTest extends TestCase
         $this->postJson(route('admin.products.description-image'), ['image' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf')])
             ->assertUnprocessable()->assertJsonValidationErrors('image');
     }
+
+    /**
+     * The choices of a set as the product form sends them.
+     *
+     * @return list<array{name: string, box: string, price: string, features: string}>
+     */
+    private function choicesForm(OptionSet $set): array
+    {
+        return collect($set->options)->map(fn (array $option): array => [
+            'name' => $option['name'],
+            'box' => (string) $option['box'],
+            'price' => $option['price'] === null ? '' : (string) ($option['price'] + 1),
+            'features' => implode("\n", $option['features']),
+        ])->all();
+    }
+
+    public function test_option_set_choices_can_be_edited_on_the_product(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $rio = Product::where('slug', 'rio')->sole();
+        $set = OptionSet::where('slug', $rio->series[0])->sole();
+        $original = $set->options;
+
+        $this->get(route('admin.products.edit', $rio))->assertSee('Choices of '.$set->name)->assertSee('Change them only for this product');
+
+        // unchanged choices change nothing
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['set_options' => [$set->slug => $this->choicesForm($set)]]))
+            ->assertSessionHasNoErrors();
+        $this->assertSame([$set->slug], $rio->fresh()->series);
+        $this->assertSame(4, OptionSet::count());
+
+        // a shared set is copied for this product only, by default
+        $choices = $this->choicesForm($set);
+        $choices[1]['features'] = "Six body jets\nLED light";
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['set_options' => [$set->slug => $choices]]))
+            ->assertSessionHasNoErrors();
+        $copy = OptionSet::where('slug', $rio->fresh()->series[0])->sole();
+        $this->assertSame($set->slug.'-rio', $copy->slug);
+        $this->assertSame(['Six body jets', 'LED light'], $copy->options[1]['features']);
+        $this->assertSame($set->layout, $copy->layout);
+        $this->assertSame($original, $set->fresh()->options, 'the other products keep their choices');
+        $this->assertSame($copy->options[1]['features'], $this->globals()['PACKAGES'][$copy->slug][1][1]);
+
+        // a set only this product uses is changed in place
+        $choices = $this->choicesForm($copy);
+        $choices[] = ['name' => 'A5', 'box' => '', 'price' => '', 'features' => 'Everything'];
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio->fresh(), ['set_options' => [$copy->slug => $choices]]))
+            ->assertSessionHasNoErrors();
+        $this->assertSame([$copy->slug], $rio->fresh()->series);
+        $this->assertSame('A5', last($copy->fresh()->options)['name']);
+        $this->assertNull(last($copy->fresh()->options)['price']);
+
+        // or staff change the shared set for every product
+        $cello = Product::where('slug', 'cello')->sole();
+        $choices = $this->choicesForm($set);
+        $choices[0]['name'] = 'Plain Bathtub';
+        $this->put(route('admin.products.update', $cello), $this->productForm($cello, [
+            'set_options' => [$set->slug => $choices], 'set_scope' => [$set->slug => 'all'],
+        ]))->assertSessionHasNoErrors();
+        $this->assertSame([$set->slug], $cello->fresh()->series);
+        $this->assertSame('Plain Bathtub', $set->fresh()->options[0]['name']);
+
+        // a set needs at least one choice
+        $this->put(route('admin.products.update', $cello), $this->productForm($cello, ['set_options' => [$set->slug => [['name' => '']]]]))
+            ->assertSessionHasErrors('set_options.'.$set->slug);
+    }
 }

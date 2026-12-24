@@ -15,6 +15,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -59,7 +60,9 @@ class ProductController extends Controller
     public function store(SaveProductRequest $request): RedirectResponse
     {
         $product = DB::transaction(function () use ($request): Product {
-            $product = Product::create($this->attributes($request, new Product));
+            $attributes = $this->attributes($request, new Product);
+            $attributes['series'] = $this->saveSetChoices($request, $attributes, null);
+            $product = Product::create($attributes);
             $product->subcategories()->sync($request->validated('subcategories'));
 
             return $product;
@@ -82,7 +85,9 @@ class ProductController extends Controller
     public function update(SaveProductRequest $request, Product $product): RedirectResponse
     {
         DB::transaction(function () use ($request, $product): void {
-            $product->update($this->attributes($request, $product));
+            $attributes = $this->attributes($request, $product);
+            $attributes['series'] = $this->saveSetChoices($request, $attributes, $product);
+            $product->update($attributes);
             $product->subcategories()->sync($request->validated('subcategories'));
         });
 
@@ -113,6 +118,49 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('status', "{$product->name} was deleted.");
+    }
+
+    /**
+     * Save choices of the product's option sets edited on the product form. A set other
+     * products also use is changed for all of them, or copied for this product only,
+     * as staff chose. Returns the product's option sets, with any copy in place of its set.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return list<string>
+     */
+    private function saveSetChoices(SaveProductRequest $request, array $attributes, ?Product $product): array
+    {
+        $edited = $request->validated('set_options') ?? [];
+        $usage = OptionSet::usage();
+
+        return array_map(function (string $slug) use ($edited, $usage, $request, $attributes, $product): string {
+            $set = OptionSet::where('slug', $slug)->first();
+
+            if (! $set || ! isset($edited[$slug]) || $edited[$slug] == $set->options) {
+                return $slug;
+            }
+
+            $others = ($usage[$slug] ?? 0) - (in_array($slug, $product?->series ?? [], true) ? 1 : 0);
+
+            if ($others < 1 || $request->input("set_scope.{$slug}") === 'all') {
+                $set->update(['options' => $edited[$slug]]);
+
+                return $slug;
+            }
+
+            $copySlug = $base = Str::limit($slug.'-'.$attributes['slug'], 56, '');
+            for ($n = 2; OptionSet::where('slug', $copySlug)->exists(); $n++) {
+                $copySlug = $base.'-'.$n;
+            }
+
+            return OptionSet::create([
+                ...$set->only(['display_name', 'box_title', 'layout', 'intro_title', 'intro_text']),
+                'slug' => $copySlug,
+                'name' => Str::limit($set->name.' ('.$attributes['name'].')', 120, ''),
+                'position' => (int) OptionSet::max('position') + 1,
+                'options' => $edited[$slug],
+            ])->slug;
+        }, $attributes['series']);
     }
 
     /**
@@ -254,6 +302,8 @@ class ProductController extends Controller
             'categories' => $categories,
             'types' => $types,
             'series' => OptionSet::forAdmin(),
+            'optionSets' => OptionSet::orderBy('position')->get()->keyBy('slug'),
+            'setUsage' => OptionSet::usage(),
             'swatches' => Setting::group('colors')['swatches'],
             'categoryColors' => Setting::group('colors')['categories'],
             'optionBoxes' => OptionSet::where('slug', $product->series[0] ?? '')->first()?->boxes() ?? [],

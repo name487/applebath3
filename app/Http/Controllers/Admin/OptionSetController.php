@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\OptionSet;
-use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -92,7 +91,7 @@ class OptionSetController extends Controller
      */
     private function usage(): array
     {
-        return Product::pluck('series')->flatten()->countBy()->all();
+        return OptionSet::usage();
     }
 
     /**
@@ -102,16 +101,7 @@ class OptionSetController extends Controller
     {
         $request->merge([
             'slug' => $set->exists ? $set->slug : Str::slug((string) ($request->input('slug') ?: $request->input('name'))),
-            'options' => collect($request->input('options', []))
-                ->filter(fn ($option) => filled($option['name'] ?? null))
-                ->map(fn (array $option): array => [
-                    'name' => trim((string) $option['name']),
-                    'box' => filled($option['box'] ?? null) ? trim((string) $option['box']) : null,
-                    'price' => ($option['price'] ?? '') === '' ? null : (int) $option['price'] - 1,
-                    'features' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($option['features'] ?? ''))))),
-                ])
-                ->values()
-                ->all(),
+            'options' => OptionSet::choicesFromForm((array) $request->input('options', [])),
         ]);
 
         $data = $request->validate([

@@ -92,10 +92,44 @@
                 <span class="label" style="font-weight:600">Options on the product page</span>
                 <div class="checks">
                     @foreach ($series as $key => $info)
-                        <label><input type="checkbox" name="series[]" value="{{ $key }}" @checked(in_array($key, $pickedSeries, true))> {{ $info['name'] }}</label>
+                        <label><input type="checkbox" name="series[]" value="{{ $key }}" data-set-pick @checked(in_array($key, $pickedSeries, true))> {{ $info['name'] }}</label>
                     @endforeach
                 </div>
             </div>
+
+            @foreach ($optionSets as $key => $set)
+                @php
+                    $choices = old("set_options.$key") !== null
+                        ? collect(old("set_options.$key"))->map(fn ($option) => [...$option, 'features' => is_array($option['features'] ?? '') ? implode("\n", $option['features']) : ($option['features'] ?? '')])->all()
+                        : collect($set->options)->map(fn ($option) => [...$option, 'price' => $option['price'] === null ? '' : $option['price'] + 1, 'features' => implode("\n", $option['features'])])->all();
+                    $others = ($setUsage[$key] ?? 0) - (in_array($key, $product->series ?? [], true) ? 1 : 0);
+                @endphp
+                <div class="set-edit" data-set-edit="{{ $key }}" @unless (in_array($key, $pickedSeries, true)) hidden @endunless>
+                    <div class="set-edit-head">
+                        <h3>Choices of {{ $set->name }}</h3>
+                        <a class="small" href="{{ route('admin.option-sets.edit', $set) }}">Heading, layout and intro ›</a>
+                    </div>
+                    <p class="hint">In the order shown on the page. <b>Price no.</b> is which price of the list above the choice uses: 1 for the first price, 2 for the second. Leave it empty for "Price on Request". Clear a name to remove that choice.</p>
+                    <div class="set-choices" data-set-choices>
+                        @foreach ($choices as $index => $option)
+                            <div class="set-choice" data-set-choice>
+                                <input type="text" name="set_options[{{ $key }}][{{ $index }}][name]" maxlength="80" value="{{ $option['name'] ?? '' }}" placeholder="Name, e.g. A1" aria-label="Name">
+                                <input type="text" name="set_options[{{ $key }}][{{ $index }}][box]" maxlength="10" value="{{ $option['box'] ?? '' }}" placeholder="Box label" aria-label="Box label">
+                                <input type="number" name="set_options[{{ $key }}][{{ $index }}][price]" min="1" max="30" value="{{ $option['price'] ?? '' }}" placeholder="Price no." aria-label="Price no.">
+                                <textarea name="set_options[{{ $key }}][{{ $index }}][features]" rows="2" maxlength="2400" placeholder="Features, one per line" aria-label="Features">{{ $option['features'] ?? '' }}</textarea>
+                            </div>
+                        @endforeach
+                    </div>
+                    <button type="button" class="btn ghost small add-row" data-set-add>+ Add a choice</button>
+                    @if ($others > 0)
+                        <div class="set-scope">
+                            <span>{{ $others }} other {{ \Illuminate\Support\Str::plural('product', $others) }} also {{ $others === 1 ? 'uses' : 'use' }} this set. If you change the choices:</span>
+                            <label class="check"><input type="radio" name="set_scope[{{ $key }}]" value="product" @checked(old("set_scope.$key", 'product') === 'product')> Change them only for this product (saves a copy of the set for it)</label>
+                            <label class="check"><input type="radio" name="set_scope[{{ $key }}]" value="all" @checked(old("set_scope.$key") === 'all')> Change them for all {{ $others + 1 }} products</label>
+                        </div>
+                    @endif
+                </div>
+            @endforeach
         </section>
 
         <section class="card">
@@ -478,6 +512,32 @@
             })
             .catch(function (error) { note.textContent = error.message; })
             .finally(function () { button.disabled = false; });
+    });
+})();
+</script>
+
+<script>
+/* option set choices under Prices: show the editor of each ticked set; add choices */
+(function () {
+    document.querySelectorAll('[data-set-pick]').forEach(function (box) {
+        box.addEventListener('change', function () {
+            var editor = document.querySelector('[data-set-edit="' + box.value + '"]');
+            if (editor) editor.hidden = !box.checked;
+        });
+    });
+    document.querySelectorAll('[data-set-add]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var list = button.parentNode.querySelector('[data-set-choices]'),
+                rows = list.querySelectorAll('[data-set-choice]'),
+                copy = rows[rows.length - 1].cloneNode(true),
+                next = rows.length;
+            copy.querySelectorAll('input, textarea').forEach(function (field) {
+                field.name = field.name.replace(/\]\[\d+\]\[/, '][' + next + '][');
+                field.value = '';
+            });
+            list.appendChild(copy);
+            copy.querySelector('input').focus();
+        });
     });
 })();
 </script>
