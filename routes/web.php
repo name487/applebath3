@@ -27,6 +27,7 @@ Route::view('/customize', 'pages.customize')->name('customize');
 Route::view('/find-your-fit', 'pages.find-your-fit')->name('find-your-fit');
 Route::view('/hydrotherapy', 'pages.hydrotherapy')->name('hydrotherapy');
 Route::view('/steam', 'pages.steam')->name('steam');
+Route::view('/sauna', 'pages.sauna')->name('sauna');
 Route::view('/video-demo', 'pages.video-demo')->name('video-demo');
 Route::view('/plumbing-guide', 'pages.plumbing-guide')->name('plumbing-guide');
 Route::view('/product-care', 'pages.product-care')->name('product-care');
@@ -122,6 +123,7 @@ $oldAddresses = [
     'find-your-fit' => 'find-your-fit',
     'hydrotherapy' => 'hydrotherapy',
     'steam' => 'steam',
+    'sauna' => 'sauna',
     'video-demo' => 'video-demo',
     'plumbing-guide' => 'plumbing-guide',
     'product-care' => 'product-care',

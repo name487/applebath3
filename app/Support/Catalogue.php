@@ -112,6 +112,7 @@ class Catalogue
                 'faq' => array_values($product->faq ?? []),
                 'compare' => $product->show_comparison,
                 'compareTable' => $product->comparison,
+                'pickSize' => $product->pick_size,
             ];
 
             if (filled($product->care_text)) {

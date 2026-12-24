@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Setting;
 use App\Models\Subcategory;
 use App\Support\Catalogue;
+use App\Support\CatalogueAdditions;
 use App\Support\ProductPageDefaults;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -65,6 +66,8 @@ class CatalogueSeeder extends Seeder
                 $model->products()->sync(array_map(fn (string $slug): int => $products[$slug], $subcategory['products']));
             }
         });
+
+        CatalogueAdditions::import(database_path('data/shower-trays-and-saunas.json'));
 
         Catalogue::flush();
     }

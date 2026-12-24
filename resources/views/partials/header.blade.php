@@ -50,6 +50,7 @@
                             <li><a href="{{ route('find-your-fit') }}">Find Your Fit</a></li>
                             <li><a href="{{ route('hydrotherapy') }}">Hydrotherapy</a></li>
                             <li><a href="{{ route('steam') }}">Steam</a></li>
+                            <li><a href="{{ route('sauna') }}">Sauna</a></li>
                         </ul>
                     </li>
                     <li><a href="{{ route('contact') }}">Contact Us</a></li>

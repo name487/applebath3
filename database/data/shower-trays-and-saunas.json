@@ -1,0 +1,568 @@
+{
+ "subcategories": [
+  {
+   "category": "shower-trays",
+   "slug": "square",
+   "name": "Square Shower Trays",
+   "image": "images/shower-trays/square-shower-tray.webp",
+   "match_shapes": [
+    "square"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 1
+  },
+  {
+   "category": "shower-trays",
+   "slug": "rectangular",
+   "name": "Rectangular Shower Trays",
+   "image": "images/shower-trays/rectangular-shower-tray.webp",
+   "match_shapes": [
+    "rectangular"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 2
+  },
+  {
+   "category": "shower-trays",
+   "slug": "quadrant",
+   "name": "Quadrant Shower Trays",
+   "image": "images/shower-trays/quadrant-shower-tray.webp",
+   "match_shapes": [
+    "quadrant"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 3
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "traditional",
+   "name": "Traditional Saunas",
+   "image": "images/saunas/conventional-rock-sauna.webp",
+   "match_shapes": [
+    "traditional"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 4
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "infrared",
+   "name": "Infrared Saunas",
+   "image": "images/saunas/infrared-sauna-cabin.webp",
+   "match_shapes": [
+    "infrared"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 5
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "salt",
+   "name": "Himalayan Salt Saunas",
+   "image": "images/saunas/himalayan-salt-sauna.webp",
+   "match_shapes": [
+    "salt"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 6
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "portable",
+   "name": "Portable Saunas",
+   "image": "images/saunas/portable-sauna.webp",
+   "match_shapes": [
+    "portable"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 7
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "outdoor",
+   "name": "Outdoor Saunas",
+   "image": "images/saunas/outdoor-barrel-sauna.webp",
+   "match_shapes": [
+    "outdoor"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 8
+  },
+  {
+   "category": "sauna-rooms",
+   "slug": "sauna-accessories",
+   "name": "Sauna Accessories",
+   "image": "images/saunas/sauna-bucket-and-ladle.webp",
+   "match_shapes": [
+    "sauna-accessories"
+   ],
+   "match_series": [],
+   "products": [],
+   "position": 9
+  }
+ ],
+ "products": [
+  {
+   "slug": "square-shower-tray",
+   "name": "Square Acrylic Shower Tray",
+   "category": "shower-trays",
+   "shape": "square",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 150"
+    },
+    {
+     "mm": "1000 x 1000 x 150"
+    },
+    {
+     "mm": "1200 x 1200 x 150"
+    }
+   ],
+   "images": [
+    "images/shower-trays/square-shower-tray.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square acrylic shower tray for a neat, dry bathroom floor, with an anti-slip surface.",
+   "specs": {
+    "Material": "Acrylic",
+    "Surface": "Anti-slip dots or lines",
+    "Custom sizes": "Up to 2200 x 1500 mm",
+    "Installation": "Guidance from delivery to installation"
+   },
+   "tags": [
+    "shower tray",
+    "shower base",
+    "acrylic",
+    "square"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [
+    "White",
+    "Ivory"
+   ],
+   "warranty": "none",
+   "details_text": "# Square Acrylic Shower Tray\nAVIVO acrylic shower trays are made with the quality and strength of the acrylic in mind, and designed to suit modern bathroom interiors.\n- Strong, high-quality acrylic that keeps its finish\n- Anti-slip dots or lines, as you prefer\n- Easy to install, with our guidance from delivery to installation\n- Made to order in custom sizes up to 2200 x 1500 mm\n- Bulk orders for projects are welcome"
+  },
+  {
+   "slug": "rectangular-shower-tray",
+   "name": "Rectangular Acrylic Shower Tray",
+   "category": "shower-trays",
+   "shape": "rectangular",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1200 x 1200"
+    }
+   ],
+   "images": [
+    "images/shower-trays/rectangular-shower-tray.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rectangular acrylic shower base that fits the corner of your bathroom and keeps the wet area separate.",
+   "specs": {
+    "Material": "Acrylic",
+    "Surface": "Anti-slip dots or lines",
+    "Custom sizes": "Up to 2200 x 1500 mm",
+    "Installation": "Guidance from delivery to installation"
+   },
+   "tags": [
+    "shower tray",
+    "shower base",
+    "acrylic",
+    "rectangular"
+   ],
+   "prices": [],
+   "pick_size": false,
+   "colors": [
+    "White",
+    "Ivory"
+   ],
+   "warranty": "none",
+   "details_text": "# Rectangular Acrylic Shower Tray\nThis rectangular shower base fits the corner of your bathroom and separates the wet area from the rest of the room.\n- Strong, high-quality acrylic that keeps its finish\n- Anti-slip dots or lines, as you prefer\n- Easy to install, with our guidance from delivery to installation\n- Made to order in custom sizes up to 2200 x 1500 mm\n- Bulk orders for projects are welcome"
+  },
+  {
+   "slug": "quadrant-shower-tray",
+   "name": "Non-Slip Acrylic Curved Shower Tray",
+   "category": "shower-trays",
+   "shape": "quadrant",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900"
+    },
+    {
+     "mm": "1000 x 1000"
+    }
+   ],
+   "images": [
+    "images/shower-trays/quadrant-shower-tray.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A space-saving quadrant shower tray with a curved front and a non-slip textured surface.",
+   "specs": {
+    "Material": "Acrylic",
+    "Surface": "Anti-slip dots or lines",
+    "Custom sizes": "Up to 2200 x 1500 mm",
+    "Installation": "Guidance from delivery to installation"
+   },
+   "tags": [
+    "shower tray",
+    "shower base",
+    "acrylic",
+    "quadrant"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [
+    "White",
+    "Ivory"
+   ],
+   "warranty": "none",
+   "details_text": "# Non-Slip Acrylic Curved Shower Tray\nThe curved quadrant shape fits neatly into a corner, saving space in small and large bathrooms alike, with a gentle slope for quick drainage.\n- Strong, high-quality acrylic that keeps its finish\n- Anti-slip dots or lines, as you prefer\n- Easy to install, with our guidance from delivery to installation\n- Made to order in custom sizes up to 2200 x 1500 mm\n- Bulk orders for projects are welcome"
+  },
+  {
+   "slug": "traditional-sauna-model-1",
+   "name": "Traditional Sauna Model 1",
+   "category": "sauna-rooms",
+   "shape": "traditional",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1200 x 1200"
+    },
+    {
+     "mm": "1500 x 1200"
+    }
+   ],
+   "images": [
+    "images/saunas/traditional-sauna-model-1.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A traditional wooden sauna room for your home, with a glass front and benches for relaxing.",
+   "specs": {
+    "Type": "Traditional (heater and stones)",
+    "Wood": "Pine / Spruce"
+   },
+   "tags": [
+    "sauna",
+    "traditional",
+    "wooden sauna"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Traditional sauna\nA classic sauna room in natural wood, heated by a sauna heater with stones. Pour water over the hot stones for a burst of steam.\n- Prefabricated panels finished in pine or spruce\n- Insulated with mineral wool and an aluminium foil moisture barrier\n- Frameless glass door with a wooden handle\n- Rounded benches and backrest\n- Lamp shade and vents\n- Made to your size on request"
+  },
+  {
+   "slug": "traditional-sauna-model-2",
+   "name": "Traditional Sauna Model 2",
+   "category": "sauna-rooms",
+   "shape": "traditional",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1000 x 900"
+    },
+    {
+     "mm": "1200 x 900"
+    },
+    {
+     "mm": "1000 x 1200"
+    }
+   ],
+   "images": [
+    "images/saunas/traditional-sauna-model-2.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A compact wooden sauna room with a glass window, digital control panel and vent.",
+   "specs": {
+    "Type": "Traditional (heater and stones)",
+    "Wood": "Pine / Spruce",
+    "Control": "Digital control panel"
+   },
+   "tags": [
+    "sauna",
+    "traditional",
+    "compact sauna"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Traditional sauna\nA compact sauna room in natural wood with a digital control panel, ideal where space is limited.\n- Prefabricated panels finished in pine or spruce\n- Insulated with mineral wool and an aluminium foil moisture barrier\n- Frameless glass door with a wooden handle\n- Rounded benches and backrest\n- Lamp shade and vents\n- Made to your size on request"
+  },
+  {
+   "slug": "infrared-sauna",
+   "name": "Infrared Sauna",
+   "category": "sauna-rooms",
+   "shape": "infrared",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1200 x 1000"
+    },
+    {
+     "mm": "1200 x 1220"
+    },
+    {
+     "mm": "1500 x 1000"
+    }
+   ],
+   "images": [
+    "images/saunas/infrared-sauna.webp"
+   ],
+   "drawing_count": 0,
+   "description": "An infrared sauna that warms the body gently at a lower air temperature than a traditional sauna.",
+   "specs": {
+    "Type": "Infrared",
+    "Wood": "Natural wood"
+   },
+   "tags": [
+    "sauna",
+    "infrared",
+    "infrared sauna"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Infrared sauna\nInfrared heaters warm the body rather than the air, so the room stays comfortable while you relax.\n- Gentle, even heat\n- Wooden cabin with a glass door\n- Interior lighting and a control panel\n- Made to your size on request"
+  },
+  {
+   "slug": "conventional-rock-sauna",
+   "name": "Conventional Rock Sauna",
+   "category": "sauna-rooms",
+   "shape": "traditional",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1220 x 1220",
+     "label": "4.5 kW"
+    },
+    {
+     "mm": "1820 x 1220",
+     "label": "6 kW"
+    },
+    {
+     "mm": "1820 x 1820",
+     "label": "7.5 kW"
+    },
+    {
+     "mm": "1820 x 1820",
+     "label": "Corner, 7.5 kW"
+    }
+   ],
+   "images": [
+    "images/saunas/conventional-rock-sauna.webp",
+    "images/saunas/conventional-rock-sauna-bathroom.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A Finnish-style rock sauna with a heater and sauna stones, heating the room to 80 to 90 °C.",
+   "specs": {
+    "Heater": "4.5, 6 or 7.5 kW, by size",
+    "Temperature": "80 to 90 °C (175 to 195 °F)",
+    "External roof height": "2100 mm",
+    "Wood": "Pine / Spruce"
+   },
+   "tags": [
+    "sauna",
+    "rock sauna",
+    "finnish sauna",
+    "traditional"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Conventional rock sauna\nThe classic Finnish sauna. The heater warms the room to 80 to 90 °C, and water poured over the stones produces steam.\n- Prefabricated panels finished in pine or spruce\n- Insulated with mineral wool and an aluminium foil moisture barrier\n- Frameless glass door with a wooden handle\n- Rounded benches and backrest\n- Lamp shade and vents\n- Heater with a decorative heater guard\n- All models have an external roof height of 2100 mm\n- Custom sizes and finishes to your requirement"
+  },
+  {
+   "slug": "infrared-sauna-cabin",
+   "name": "Infrared Sauna Cabin",
+   "category": "sauna-rooms",
+   "shape": "infrared",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "914 x 914",
+     "label": "1.6 kW"
+    },
+    {
+     "mm": "1200 x 1000",
+     "label": "1.8 kW"
+    },
+    {
+     "mm": "1100 x 1100",
+     "label": "2 kW"
+    },
+    {
+     "mm": "1830 x 1143",
+     "label": "2.5 kW"
+    },
+    {
+     "mm": "1345 x 1345",
+     "label": "Corner, 2.5 kW"
+    }
+   ],
+   "images": [
+    "images/saunas/infrared-sauna-cabin.webp",
+    "images/saunas/infrared-sauna-cabin-corner.webp",
+    "images/saunas/infrared-sauna-cabin-heaters.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A prefabricated infrared sauna cabin with carbon or ceramic heaters, colour lights and a music system.",
+   "specs": {
+    "Heaters": "Carbon crystal or ceramic infrared",
+    "Power": "1.6 to 2.5 kW, by size",
+    "External roof height": "1900 mm",
+    "Wood": "Pine / Spruce"
+   },
+   "tags": [
+    "sauna",
+    "infrared",
+    "infrared cabin",
+    "carbon heater"
+   ],
+   "prices": [],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Infrared sauna cabin\nSit back and let the infrared heaters warm you gently, while you listen to music or read. Colour lights let you set the mood.\n- Carbon crystal or ceramic infrared heaters\n- Integrated music system\n- Colour lights\n- All models have an external roof height of 1900 mm\n- Custom sizes to your requirement"
+  },
+  {
+   "slug": "himalayan-salt-sauna",
+   "name": "Himalayan Salt Sauna",
+   "category": "sauna-rooms",
+   "shape": "salt",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/saunas/himalayan-salt-sauna.webp",
+    "images/saunas/himalayan-salt-brick.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A sauna lined with authentic Himalayan salt bricks and boulders, made to order.",
+   "specs": {
+    "Type": "Sauna with Himalayan salt walls",
+    "Size": "Made to order"
+   },
+   "tags": [
+    "sauna",
+    "salt sauna",
+    "himalayan salt"
+   ],
+   "prices": [],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Himalayan salt sauna\nA conventional sauna combined with a salt room: walls and fittings of authentic Himalayan salt bricks and boulders, softly lit for a warm glow.\n- Made to order for your space\n- Any of our saunas can be fitted with Himalayan salt\n- Salt bricks with lighting behind them"
+  },
+  {
+   "slug": "portable-sauna",
+   "name": "Portable Sauna",
+   "category": "sauna-rooms",
+   "shape": "portable",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1050 x 820 x 1340"
+    }
+   ],
+   "images": [
+    "images/saunas/portable-sauna.webp",
+    "images/saunas/portable-sauna-open.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A sleek single-seat sauna chamber that saves space and power.",
+   "specs": {
+    "Size (L x W x H)": "1050 x 820 x 1340 mm",
+    "Seat height": "457 to 584 mm",
+    "Supply": "220 V / 50 Hz, 1500 W",
+    "Heaters": "Silicon rod"
+   },
+   "tags": [
+    "sauna",
+    "portable",
+    "single seat"
+   ],
+   "prices": [],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Portable sauna\nA single-seat chamber that gives the warmth of a traditional sauna while saving space and power.\n- Solid frame on all sides\n- Rounded backrest and neck rest\n- Adjustable seat height\n- Digital temperature control\n- Power-saving silicon rod heaters"
+  },
+  {
+   "slug": "outdoor-barrel-sauna",
+   "name": "Outdoor Barrel Sauna",
+   "category": "sauna-rooms",
+   "shape": "outdoor",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/saunas/outdoor-barrel-sauna.webp",
+    "images/saunas/outdoor-barrel-sauna-inside.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rustic barrel sauna for your garden or terrace, made to suit your outdoor space.",
+   "specs": {
+    "Type": "Outdoor barrel or hut sauna",
+    "Size": "On request"
+   },
+   "tags": [
+    "sauna",
+    "outdoor",
+    "barrel sauna",
+    "garden sauna"
+   ],
+   "prices": [],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Outdoor sauna\nCrafted to suit your garden or terrace, so you can relax in the open air. From compact hut designs to rustic barrel saunas.\n- Barrel or hut design\n- Glass door and wooden benches\n- Sizes and heaters on request"
+  },
+  {
+   "slug": "sauna-accessories",
+   "name": "Sauna Accessories",
+   "category": "sauna-rooms",
+   "shape": "sauna-accessories",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/saunas/sauna-bucket-and-ladle.webp",
+    "images/saunas/sauna-backrest.webp",
+    "images/saunas/sauna-hygro-thermometer.webp",
+    "images/saunas/sauna-lamp-shade.webp",
+    "images/saunas/sauna-door-handles.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Handcrafted sauna accessories: bucket and ladle, sand timer, headrest, backrest, lamp shade and more.",
+   "specs": {
+    "Items": "Bucket and ladle, sand timer, headrest, backrest, lamp shade, ventilation window, hygro-thermometer, door handles"
+   },
+   "tags": [
+    "sauna",
+    "accessories",
+    "bucket",
+    "ladle",
+    "timer",
+    "headrest"
+   ],
+   "prices": [],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Sauna accessories\nThe finishing touches for your sauna, crafted in wood.\n- Wooden bucket and ladle\n- Sand timer\n- Headrest and backrest\n- Lamp shade\n- Ventilation window\n- Hygro-thermometer\n- Adjustable door handles without visible screws"
+  }
+ ]
+}

@@ -27,10 +27,35 @@ class CatalogueTest extends TestCase
         return collect($matches)->mapWithKeys(fn (array $match): array => [$match[1] => json_decode($match[2], true, flags: JSON_THROW_ON_ERROR)])->all();
     }
 
+    /**
+     * The globals without the products and sub-categories added later from
+     * database/data/shower-trays-and-saunas.json, to compare with the original website.
+     *
+     * @param  array<string, mixed>  $globals
+     * @return array<string, mixed>
+     */
+    private function withoutAdditions(array $globals): array
+    {
+        $additions = json_decode(file_get_contents(database_path('data/shower-trays-and-saunas.json')), true);
+        $products = array_column($additions['products'], 'slug');
+        $subs = array_column($additions['subcategories'], 'slug');
+
+        $globals['PRODUCTS'] = array_values(array_filter($globals['PRODUCTS'], fn (array $product) => ! in_array($product['id'], $products, true)));
+        $globals['PRICES'] = array_diff_key($globals['PRICES'], array_flip($products));
+        $globals['SUBMATCH'] = array_diff_key($globals['SUBMATCH'], array_flip($subs));
+        $globals['SUBIMAGES'] = array_diff_key($globals['SUBIMAGES'], array_flip($subs));
+        $globals['CATEGORIES'] = array_map(fn (array $category) => [
+            ...$category,
+            'subs' => array_values(array_filter($category['subs'], fn (array $sub) => ! in_array($sub[0], $subs, true))),
+        ], $globals['CATEGORIES']);
+
+        return $globals;
+    }
+
     public function test_the_imported_catalogue_matches_the_original_website_data(): void
     {
         $original = json_decode(file_get_contents(base_path('tests/Fixtures/original-catalogue.json')), true);
-        $globals = $this->globals();
+        $globals = $this->withoutAdditions($this->globals());
 
         foreach (['PRODUCTS', 'PRICES', 'CATEGORIES', 'SUBMATCH', 'SUBIMAGES', 'SHAPES', 'SITE'] as $name) {
             $this->assertEquals($original[$name], $globals[$name], "window.{$name} differs from the original data");
@@ -102,7 +127,7 @@ class CatalogueTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(55, Product::count());
+        $this->assertSame(55 + 12, Product::count());
         $this->assertSame(6, Category::count());
     }
 }

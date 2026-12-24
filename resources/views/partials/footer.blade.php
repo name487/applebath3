@@ -25,6 +25,7 @@
                 <li><a href="{{ route('find-your-fit') }}">Find Your Fit</a></li>
                 <li><a href="{{ route('hydrotherapy') }}">Hydrotherapy</a></li>
                 <li><a href="{{ route('steam') }}">Steam</a></li>
+                <li><a href="{{ route('sauna') }}">Sauna</a></li>
                 <li><a href="{{ route('professionals') }}">For Professionals</a></li>
                 <li><a href="{{ route('video-demo') }}">Video Demo</a></li>
                 <li><a href="{{ route('customize') }}">Customize Your Bathtub</a></li>

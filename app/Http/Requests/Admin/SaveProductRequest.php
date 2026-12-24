@@ -104,6 +104,7 @@ class SaveProductRequest extends FormRequest
                     ->all()
                 : ($current?->faq ?? []),
             'show_comparison' => $this->has('show_comparison') ? $this->boolean('show_comparison') : ($current?->show_comparison ?? true),
+            'pick_size' => $this->has('pick_size') ? $this->boolean('pick_size') : ($current?->pick_size ?? false),
         ]);
     }
 
@@ -227,6 +228,7 @@ class SaveProductRequest extends FormRequest
             'faq.*.question' => ['required', 'string', 'max:200'],
             'faq.*.answer' => ['required', 'string', 'max:1000'],
             'show_comparison' => ['boolean'],
+            'pick_size' => ['boolean'],
             'comparison' => ['nullable', 'array'],
             'comparison.columns' => ['required_with:comparison', 'array', 'min:1', 'max:8'],
             'comparison.columns.*' => ['string', 'max:60'],

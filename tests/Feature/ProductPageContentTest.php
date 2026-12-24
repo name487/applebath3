@@ -65,7 +65,9 @@ class ProductPageContentTest extends TestCase
         $this->assertSame($original['VARIATION_IMAGES'], $globals['VARIATION_IMAGES']);
         $this->assertSame($original['COLORS']['swatch'], $globals['COLORS']['swatch']);
 
-        foreach ($globals['PRODUCTS'] as $product) {
+        $originalProducts = array_column(json_decode(file_get_contents(base_path('tests/Fixtures/original-catalogue.json')), true)['PRODUCTS'], 'id');
+
+        foreach (array_filter($globals['PRODUCTS'], fn (array $product) => in_array($product['id'], $originalProducts, true)) as $product) {
             $this->assertSame($this->resolvedColors($original['COLORS'], $product), $this->resolvedColors($globals['COLORS'], $product), $product['id']);
 
             $hadWarranty = in_array($product['category'], ['bathtubs', 'spas'], true) && $product['sub'] !== 'metal';

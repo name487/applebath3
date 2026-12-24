@@ -227,7 +227,8 @@
             page = PRODUCT_PAGE,
             packs = series.length ? PACKAGES[series[0]] : [],
             grouped = packs.length && packs[0][3],
-            sizeChoice = p.sizes.length > 1 && !series.length && ranged,
+            /* a size picker when each size has its own price, or when the admin panel asks for one */
+            sizeChoice = p.sizes.length > 1 && !series.length && (ranged || details.pickSize),
             desc = p.desc || (p.category === 'bathtubs' ?
                 'The ' + p.name + ' bathtub from the Apple ' + p.series.map(APP.subName).join(', ') +
                 ' range is designed for comfort, relaxation and ' + (series.length ?

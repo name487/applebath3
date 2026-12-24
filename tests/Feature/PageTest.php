@@ -22,7 +22,7 @@ class PageTest extends TestCase
         return collect([
             '/', 'about', 'cart', 'certificates', 'checkout', 'contact', 'customize', 'find-your-fit', 'hydrotherapy',
             'news', 'our-story', 'plumbing-guide', 'privacy-policy', 'product', 'product-care', 'products',
-            'professionals', 'projects', 'steam', 'terms-and-conditions', 'thank-you', 'video-demo', 'warranty', 'wishlist',
+            'professionals', 'projects', 'sauna', 'steam', 'terms-and-conditions', 'thank-you', 'video-demo', 'warranty', 'wishlist',
         ])->mapWithKeys(fn (string $path): array => [$path => [$path]])->all();
     }
 

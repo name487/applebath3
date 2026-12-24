@@ -104,6 +104,9 @@
                 <label for="sizes_text">Sizes</label>
                 <textarea id="sizes_text" name="sizes_text" class="code" rows="3" placeholder="1380 x 770 x 385 | 4.5' x 2.5' | Rio-I">{{ old('sizes_text', $sizesText) }}</textarea>
                 <div class="hint">One size per line: size in mm | size in feet | name of the size. Feet and name are optional.</div>
+                <input type="hidden" name="pick_size" value="0">
+                <label class="check" style="margin-top:8px"><input type="checkbox" name="pick_size" value="1" @checked(old('pick_size', $product->pick_size))> Let customers choose a size</label>
+                <div class="hint">Shows "Select Size" on the product page, and the chosen size is added to the cart and order. Products with a price for each size show it anyway.</div>
             </div>
             <div class="field">
                 <label for="tags_text">Search words</label>

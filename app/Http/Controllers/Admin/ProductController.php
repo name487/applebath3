@@ -143,6 +143,7 @@ class ProductController extends Controller
             'details_text' => filled($data['details_text'] ?? null) ? trim($data['details_text']) : null,
             'faq' => array_map(fn (array $item): array => ['question' => trim($item['question']), 'answer' => trim($item['answer'])], $data['faq']) ?: null,
             'show_comparison' => $data['show_comparison'],
+            'pick_size' => $data['pick_size'],
             'variation_images' => $this->variationImages($request, $product, $data['slug']),
             'ship_weight' => $data['ship_weight'] ?? null,
             'ship_length' => $data['ship_length'] ?? null,
