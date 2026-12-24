@@ -1,0 +1,219 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\OptionSet;
+use App\Models\Product;
+use App\Models\Setting;
+use App\Models\User;
+use App\Support\Catalogue;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class ProductPageContentTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function globals(): array
+    {
+        preg_match_all('/^window\.(\w+) = (.*);$/m', Catalogue::script(), $matches, PREG_SET_ORDER);
+
+        return collect($matches)->mapWithKeys(fn (array $match): array => [$match[1] => json_decode($match[2], true, flags: JSON_THROW_ON_ERROR)])->all();
+    }
+
+    /**
+     * The colours a product page offered with the old public/js/config.js rule.
+     *
+     * @param  array<string, mixed>  $colors
+     * @param  array<string, mixed>  $product
+     * @return list<string>
+     */
+    private function resolvedColors(array $colors, array $product): array
+    {
+        return $colors['products'][$product['id']] ?? $colors['subs'][$product['sub']] ?? $colors['categories'][$product['category']] ?? [];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function productForm(Product $product, array $changes = []): array
+    {
+        return [
+            'name' => $product->name, 'slug' => $product->slug, 'category_id' => $product->category_id, 'shape' => $product->shape,
+            'description' => $product->description, 'position' => $product->position, 'drawing_count' => $product->drawing_count,
+            'is_active' => '1', 'images' => $product->images, 'series' => $product->series,
+            'prices_text' => implode(', ', $product->prices),
+            ...$changes,
+        ];
+    }
+
+    public function test_product_pages_get_the_same_options_as_before(): void
+    {
+        $original = json_decode(file_get_contents(base_path('tests/Fixtures/original-product-options.json')), true);
+        $globals = $this->globals();
+
+        $this->assertSame($original['PACKAGES'], $globals['PACKAGES']);
+        $this->assertSame($original['SERIES_NAMES'], $globals['SERIES_NAMES']);
+        $this->assertSame($original['PACK_TITLES'], $globals['PACK_TITLES']);
+        $this->assertSame($original['VARIATION_IMAGES'], $globals['VARIATION_IMAGES']);
+        $this->assertSame($original['COLORS']['swatch'], $globals['COLORS']['swatch']);
+
+        foreach ($globals['PRODUCTS'] as $product) {
+            $this->assertSame($this->resolvedColors($original['COLORS'], $product), $this->resolvedColors($globals['COLORS'], $product), $product['id']);
+
+            $hadWarranty = in_array($product['category'], ['bathtubs', 'spas'], true) && $product['sub'] !== 'metal';
+            $details = $globals['PRODUCT_DETAILS'][$product['id']];
+            $this->assertSame($hadWarranty, $details['warranty'] !== [], $product['id']);
+            $this->assertSame($product['sub'] === 'metal', $details['care'] !== null, $product['id']);
+        }
+
+        $this->assertCount(1, $globals['CARE_TEXTS']);
+        $this->assertSame('The A Series.'."\n".'Water that works.', $globals['PACK_INTROS']['a-series']['title']);
+        $this->assertSame('How can I pay?', $globals['PRODUCT_PAGE']['faq'][1]['question']);
+    }
+
+    public function test_staff_can_edit_an_option_set(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $set = OptionSet::where('slug', 'oslo')->sole();
+
+        $this->get(route('admin.option-sets.index'))->assertOk()->assertSee('Faucet option');
+        $this->get(route('admin.option-sets.edit', $set))->assertOk()->assertSee('Used by');
+
+        $this->put(route('admin.option-sets.update', $set), [
+            'name' => 'Faucet option', 'display_name' => 'Faucet', 'box_title' => 'Faucet', 'layout' => 'list', 'position' => 3,
+            'options' => [
+                ['name' => 'Without Faucet', 'box' => '', 'price' => '1', 'features' => "Pure acrylic\nOverflow set"],
+                ['name' => 'With Faucet', 'box' => '', 'price' => '2', 'features' => "Pure acrylic\nFaucet"],
+                ['name' => 'With Waterfall Faucet', 'box' => '', 'price' => '', 'features' => 'Waterfall faucet'],
+                ['name' => '', 'box' => '', 'price' => '', 'features' => ''],
+            ],
+        ])->assertRedirect(route('admin.option-sets.edit', $set));
+
+        $packages = $this->globals()['PACKAGES']['oslo'];
+        $this->assertSame([
+            ['Without Faucet', ['Pure acrylic', 'Overflow set']],
+            ['With Faucet', ['Pure acrylic', 'Faucet']],
+            ['With Waterfall Faucet', ['Waterfall faucet'], -1],
+        ], $packages);
+        $this->assertSame(['Without Faucet', 'With Faucet'], $set->fresh()->priceLabels());
+    }
+
+    public function test_new_option_sets_can_be_added_and_used_and_sets_in_use_are_kept(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->post(route('admin.option-sets.store'), [
+            'name' => 'B Series hydromassage', 'display_name' => 'B Series', 'layout' => 'list', 'position' => 9,
+            'options' => [['name' => 'B1', 'price' => '1', 'features' => 'Jets'], ['name' => 'B2', 'price' => '2', 'features' => "Jets\nLights"]],
+        ])->assertSessionHasNoErrors();
+
+        $set = OptionSet::where('slug', 'b-series-hydromassage')->sole();
+        $this->assertSame([['B1', ['Jets']], ['B2', ['Jets', 'Lights']]], $this->globals()['PACKAGES']['b-series-hydromassage']);
+        $this->get(route('admin.products.create'))->assertSee('B Series hydromassage');
+
+        $this->delete(route('admin.option-sets.destroy', OptionSet::where('slug', 'a-series')->sole()))->assertSessionHasErrors('set');
+        $this->delete(route('admin.option-sets.destroy', $set))->assertRedirect(route('admin.option-sets.index'));
+        $this->assertModelMissing($set);
+
+        $this->post(route('admin.option-sets.store'), ['name' => 'Empty', 'display_name' => 'Empty', 'layout' => 'list', 'position' => 1, 'options' => [['name' => '']]])
+            ->assertSessionHasErrors('options');
+    }
+
+    public function test_staff_can_change_the_product_page_settings(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->get(route('admin.product-page.edit'))->assertOk()->assertSee('How can I pay?');
+
+        $this->put(route('admin.product-page.update'), [
+            'delivery_note' => 'Free delivery in Mumbai.',
+            'option_note' => '',
+            'no_warranty_text' => 'See your invoice.',
+            'warranty_lines' => "10 years on frame\n3 years on body",
+            'warranty_strip' => [['title' => '10 Years', 'text' => 'Frame'], ['title' => '3 Years', 'text' => 'Body'], ['title' => '', 'text' => '']],
+            'general_strip' => [['title' => 'Since 1995', 'text' => 'Bathing'], ['title' => 'India', 'text' => 'Made here'], ['title' => 'Custom', 'text' => 'Ask us']],
+            'support_strip' => ['title' => 'Help', 'text' => 'Call us'],
+            'faq' => [['question' => 'Do you install?', 'answer' => 'Yes, in Mumbai.'], ['question' => '', 'answer' => '']],
+            'swatches' => [['name' => 'White', 'hex' => '#FFFFFF'], ['name' => 'Sand', 'hex' => '#d8c7a4'], ['name' => '', 'hex' => '#cccccc']],
+            'category_colors' => ['bathtubs' => ['White', 'Sand', 'Ivory']],
+        ])->assertSessionHasNoErrors()->assertRedirect(route('admin.product-page.edit'));
+
+        $page = $this->globals()['PRODUCT_PAGE'];
+        $this->assertSame([['question' => 'Do you install?', 'answer' => 'Yes, in Mumbai.']], $page['faq']);
+        $this->assertSame('Free delivery in Mumbai.', $page['deliveryNote']);
+        $this->assertSame(['10 years on frame', '3 years on body'], $this->globals()['PRODUCT_DETAILS']['rio']['warranty']);
+
+        $colors = $this->globals()['COLORS'];
+        $this->assertSame(['White' => '#ffffff', 'Sand' => '#d8c7a4'], $colors['swatch']);
+        $this->assertSame(['White', 'Sand'], $colors['categories']['bathtubs']);
+        $this->assertSame([], $colors['categories']['shower-trays']);
+
+        $this->put(route('admin.product-page.update'), [
+            'no_warranty_text' => 'x', 'warranty_lines' => 'x',
+            'warranty_strip' => [[], [], []], 'general_strip' => [[], [], []],
+            'swatches' => [['name' => 'White', 'hex' => 'white']],
+        ])->assertSessionHasErrors('swatches.0.hex');
+    }
+
+    public function test_a_product_can_have_its_own_colours_warranty_care_and_option_pictures(): void
+    {
+        Storage::fake('site_images');
+        $this->actingAs(User::factory()->create());
+        $rio = Product::where('slug', 'rio')->sole();
+
+        $this->get(route('admin.products.edit', $rio))->assertSee('Option pictures')->assertSee('A1')->assertSee('rio-a1.jpg');
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, [
+            'colors_mode' => 'custom', 'colors' => ['Ivory'],
+            'warranty' => 'custom', 'warranty_lines' => "Lifetime frame\n7 years body",
+            'care_text' => "# Cleaning\n- Mild soap only",
+            'variation_new' => ['b' => UploadedFile::fake()->image('b.jpg')],
+            'variation_remove' => ['a1'],
+        ]))->assertSessionHasNoErrors();
+
+        $rio->refresh();
+        $this->assertSame(['Ivory'], $rio->colors);
+        $this->assertArrayNotHasKey('a1', $rio->variation_images);
+        $this->assertStringStartsWith('images/uploads/variations/rio-b-', $rio->variation_images['b']);
+
+        $globals = $this->globals();
+        $this->assertSame(['Ivory'], $globals['COLORS']['products']['rio']);
+        $this->assertSame(['Lifetime frame', '7 years body'], $globals['PRODUCT_DETAILS']['rio']['warranty']);
+        $this->assertSame('general', $globals['PRODUCT_DETAILS']['rio']['strip']);
+        $this->assertSame("# Cleaning\n- Mild soap only", $globals['CARE_TEXTS'][$globals['PRODUCT_DETAILS']['rio']['care']]);
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['colors_mode' => 'none', 'warranty' => 'custom', 'warranty_lines' => '']))
+            ->assertSessionHasErrors('warranty_lines');
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['colors_mode' => 'custom', 'colors' => ['Gold']]))
+            ->assertSessionHasErrors('colors.0');
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['colors_mode' => 'category', 'warranty' => 'standard', 'care_text' => '']))
+            ->assertSessionHasNoErrors();
+        $this->assertNull($rio->fresh()->colors);
+        $this->assertNull($rio->fresh()->care_text);
+    }
+
+    public function test_saved_lists_replace_the_defaults(): void
+    {
+        Setting::put('product_page', ['faq' => [['question' => 'Only one?', 'answer' => 'Yes.']]]);
+
+        $this->assertSame([['question' => 'Only one?', 'answer' => 'Yes.']], Setting::group('product_page')['faq']);
+        $this->assertSame('Contact us for delivery and installation details', Setting::group('product_page')['delivery_note']);
+    }
+
+    public function test_the_product_page_no_longer_has_the_options_written_into_it(): void
+    {
+        $this->assertFileDoesNotExist(public_path('js/config.js'));
+        $this->get(route('product', ['id' => 'rio']))->assertOk()
+            ->assertDontSee('js/config.js')
+            ->assertDontSee('15 years on frame')
+            ->assertDontSee('No payment is taken online');
+    }
+}

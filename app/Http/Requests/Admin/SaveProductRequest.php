@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\OptionSet;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -27,6 +29,8 @@ class SaveProductRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        $current = $this->route('product') instanceof Product ? $this->route('product') : null;
+
         $lines = fn (?string $text): array => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text)), 'strlen'));
 
         $sizes = array_map(function (string $line): array {
@@ -63,6 +67,17 @@ class SaveProductRequest extends FormRequest
             'images' => array_values((array) $this->input('images', [])),
             'remove_images' => array_values((array) $this->input('remove_images', [])),
             'is_active' => $this->boolean('is_active'),
+            'colors' => array_values((array) $this->input('colors', $current?->colors ?? [])),
+            'variation_remove' => array_values((array) $this->input('variation_remove', [])),
+            // fields left out keep the product's current values
+            'colors_mode' => $this->input('colors_mode', match (true) {
+                $current?->colors === null => 'category',
+                $current->colors === [] => 'none',
+                default => 'custom',
+            }),
+            'warranty' => $this->input('warranty', $current?->warranty ?? 'none'),
+            'warranty_lines' => $this->input('warranty_lines', $current?->warranty_lines),
+            'care_text' => $this->input('care_text', $current?->care_text),
         ]);
     }
 
@@ -114,7 +129,7 @@ class SaveProductRequest extends FormRequest
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')],
             'shape' => ['required', 'string', 'max:60', 'regex:/^[a-z0-9-]+$/'],
             'series' => ['array'],
-            'series.*' => ['string', Rule::in(array_keys(config('shop.series')))],
+            'series.*' => ['string', Rule::in(OptionSet::pluck('slug')->all())],
             'subcategories' => ['array'],
             'subcategories.*' => ['integer', Rule::exists('subcategories', 'id')],
             'description' => ['nullable', 'string', 'max:5000'],
@@ -142,6 +157,16 @@ class SaveProductRequest extends FormRequest
             'ship_height' => ['nullable', 'integer', 'min:1', 'max:1000'],
             'position' => ['required', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['boolean'],
+            'colors_mode' => ['required', Rule::in(['category', 'custom', 'none'])],
+            'colors' => ['array', 'max:20'],
+            'colors.*' => ['string', Rule::in(collect(Setting::group('colors')['swatches'])->pluck('name')->all())],
+            'warranty' => ['required', Rule::in(['standard', 'custom', 'none'])],
+            'warranty_lines' => ['nullable', 'required_if:warranty,custom', 'string', 'max:1000'],
+            'care_text' => ['nullable', 'string', 'max:5000'],
+            'variation_new' => ['array', 'max:30'],
+            'variation_new.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'variation_remove' => ['array'],
+            'variation_remove.*' => ['string', 'max:60'],
         ];
     }
 
@@ -157,6 +182,8 @@ class SaveProductRequest extends FormRequest
             'sizes.*.mm.required' => 'Each size line needs the size in mm first.',
             'prices.*.min' => 'Prices must be whole rupees above 0.',
             'slug.regex' => 'The web address may use only lowercase letters, numbers and hyphens.',
+            'warranty_lines.required_if' => 'Write the warranty, one line per item, or choose another warranty option.',
+            'colors.*.in' => 'Choose colours from the list. Add new colours under Product page settings.',
         ];
     }
 

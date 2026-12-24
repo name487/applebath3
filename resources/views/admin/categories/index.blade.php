@@ -37,7 +37,7 @@
                                         @php
                                             $rules = array_filter([
                                                 $sub->match_shapes ? 'Shapes: '.collect($sub->match_shapes)->map(fn ($s) => config("shop.shapes.$s", $s))->implode(', ') : null,
-                                                $sub->match_series ? 'Options: '.collect($sub->match_series)->map(fn ($s) => config("shop.series.$s.name", $s))->implode(', ') : null,
+                                                $sub->match_series ? 'Options: '.collect($sub->match_series)->map(fn ($s) => ($optionSetNames[$s] ?? $s))->implode(', ') : null,
                                             ]);
                                         @endphp
                                         {{ $rules ? implode(' · ', $rules) : 'Products of type “'.$sub->name.'” and products picked by hand' }}

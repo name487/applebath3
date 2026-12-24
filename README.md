@@ -85,7 +85,6 @@ Installation-day settings and holidays are in `config/shop.php`. Checkout offers
 | `config/shop.php` | Notification email, installation days, holidays, product shapes and option sets |
 | `database/data/catalogue.json` | The catalogue imported by `php artisan db:seed` |
 | `public/css/` | Site, account and admin styles |
-| `public/js/config.js` | Hydromassage packages, steam generator models, colour choices |
 | `public/js/shop.js` | Bill and coupon helpers (GST and coupons come from the admin panel) |
 | `public/js/app.js` | Menu, search, product cards, wishlist, cart and form sending |
 | `public/images/` | Product, banner, category and brand images. Admin uploads go to `public/images/uploads/` |
@@ -237,7 +236,13 @@ Products, prices, categories, coupons, company details and GST are edited in the
 - **Coupons:** WELCOME5 and AVIVO1000 are samples. Change or switch them off under **Coupons**.
 - **Phone, WhatsApp and social links:** fill them in under **Settings**. Until then the WhatsApp and Call buttons open the contact page.
 
-Option sets (A Series packages, faucet option, steam generator models) and colour choices are still defined in `public/js/config.js`, with matching price labels in `config/shop.php`.
+Everything on a product page is set in the admin panel:
+
+| Where | What |
+| --- | --- |
+| **Products** | Name, description, prices, sizes, specifications, photos, colours (the category's, the product's own, or none), warranty (standard, the product's own, or as in the quotation), care instructions (shows a Care tab) and a picture for each option choice |
+| **Option sets** | The choices products offer, such as the A Series packages, faucet option and steam generator models: each choice's name, features and which of the product's prices it uses, the heading above the choices and the A Series intro card. A product picks its set under Prices. Add new choices at the end of a set so carts already filled keep their choice |
+| **Product page** | The notes under the price and option pictures, the standard warranty, the four-line strip under the buttons, the FAQ, the colours with their swatches, and each category's colours |
 
 ## Tests
 

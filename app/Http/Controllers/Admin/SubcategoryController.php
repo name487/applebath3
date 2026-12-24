@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\OptionSet;
 use App\Models\Subcategory;
 use App\Support\ImageUploader;
 use Illuminate\Http\RedirectResponse;
@@ -90,7 +91,7 @@ class SubcategoryController extends Controller
             'match_shapes' => ['array'],
             'match_shapes.*' => ['string', Rule::in(array_keys(config('shop.shapes')))],
             'match_series' => ['array'],
-            'match_series.*' => ['string', Rule::in(array_keys(config('shop.series')))],
+            'match_series.*' => ['string', Rule::in(OptionSet::pluck('slug')->all())],
             'new_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ], attributes: ['slug' => 'web address', 'category_id' => 'category', 'new_image' => 'image']);
 
@@ -112,7 +113,7 @@ class SubcategoryController extends Controller
             'subcategory' => $subcategory,
             'categories' => Category::orderBy('position')->get(),
             'shapes' => config('shop.shapes'),
-            'series' => config('shop.series'),
+            'series' => OptionSet::forAdmin(),
             'pickedProducts' => $subcategory->exists ? $subcategory->products()->orderBy('position')->get() : collect(),
         ];
     }

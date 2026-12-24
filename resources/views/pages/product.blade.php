@@ -53,7 +53,7 @@
                     <h1 id="pName"></h1>
                     <strong class="price" id="priceTop"></strong>
                     <p class="dim" id="dim"></p>
-                    <p class="note">Contact us for delivery and installation details</p>
+                    <p class="note" id="deliveryNote"></p>
                     <p class="desc" id="desc"></p>
 
                     <form id="options">
@@ -76,7 +76,7 @@
                         </fieldset>
                     </form>
 
-                    <p class="illus" id="illus" hidden>Option pictures are illustrative. Actual fittings may differ.</p>
+                    <p class="illus" id="illus" hidden></p>
                     <strong class="price now" id="price" aria-live="polite" hidden></strong>
                     <div class="chosen" id="chosen"></div>
 
@@ -148,24 +148,7 @@
                 <table id="infoTable"></table>
             </div>
 
-            <div class="panel" id="panel-faq">
-                <details class="faq">
-                    <summary>What warranty do I get?</summary>
-                    <p id="faqWarranty"></p>
-                </details>
-                <details class="faq">
-                    <summary>Does the price include delivery and installation?</summary>
-                    <p>Please contact us for delivery and installation details.</p>
-                </details>
-                <details class="faq">
-                    <summary>Do I pay online?</summary>
-                    <p>No payment is taken online. Final prices are confirmed in a written quotation.</p>
-                </details>
-                <details class="faq">
-                    <summary>Can I ask for a custom order?</summary>
-                    <p>Yes. Tell us your requirement on the Customize page.</p>
-                </details>
-            </div>
+            <div class="panel" id="panel-faq"></div>
 
             <div class="panel" id="panel-compare">
                 <div class="compare">
@@ -173,37 +156,11 @@
                 </div>
             </div>
 
-            <div class="panel" id="panel-care">
-                <h3>Maintenance of copper bathtubs</h3>
-                <ul>
-                    <li>Copper is naturally corrosion resistant, so copper bathtubs never rust.</li>
-                    <li>Each copper bath and brass bath is coated with a lacquer that keeps the finish. Clean it with a
-                        non-abrasive, everyday bathroom cleaner and wipe with a soft cloth. The coating is durable and
-                        flexible, so it stands up to regular use.</li>
-                    <li>Surfaces supplied plated with tin or nickel are not coated, because these metals do not oxidise.
-                        They need no special care other than cleaning with a non-abrasive cleaner.</li>
-                </ul>
-                <h3>Warnings</h3>
-                <ul>
-                    <li>Use a mild detergent or mild soap only. Degreasers, corrosive cleaners, and ammonia or
-                        acid-based cleaners can cause damage that cannot be repaired.</li>
-                    <li>Use a soft cloth only. Never use steel wool or brushes, which scratch the surface.</li>
-                    <li>Make sure anything you add to the bath water is suitable for a copper bath. For example, never
-                        add lemon.</li>
-                </ul>
-                <h3>Scratches</h3>
-                <p>It is not worth trying to repair scratches. Copper scratches easily, and as soon as you repair one
-                    another appears. Scratches, dings and dents give a copper bath its own rustic character, and
-                    scratches blend into the surface by themselves as copper changes appearance over time.</p>
-            </div>
+            <div class="panel" id="panel-care"></div>
 
             <div class="panel" id="panel-warranty">
-                <ul class="checks" id="warrantyOn">
-                    <li>15 years on frame</li>
-                    <li>5 years on acrylic body</li>
-                    <li>2 years on components (consumables are chargeable)</li>
-                </ul>
-                <p id="warrantyOff">The warranty for this product is as stated in your quotation or invoice.</p>
+                <ul class="checks" id="warrantyOn"></ul>
+                <p id="warrantyOff"></p>
                 <p><a href="{{ route('warranty') }}">Read the full warranty terms</a></p>
             </div>
         </div>
@@ -227,24 +184,8 @@
         </div>
     </main>
     @include('partials.footer')
-    <script src="{{ asset('js/config.js') }}"></script>
     @include('partials.catalogue-script')
     <script src="{{ asset('js/app.js') }}"></script>
-    <script>
-    /* Variation photos: put files in images/variations named <product>-<box>, e.g. rio-b.webp or rio-a1.jpg, then add
-   them here */
-    window.VARIATION_IMAGES = {
-        "rio-a": "images/variations/rio-a.jpg",
-        "rio-a1": "images/variations/rio-a1.jpg",
-        "rio-a2": "images/variations/rio-a2.jpg",
-        "rio-a3": "images/variations/rio-a3.jpg",
-        "rio-b": "images/variations/rio-b.jpg",
-        "rio-c": "images/variations/rio-c.jpg",
-        "rio-d": "images/variations/rio-d.jpg",
-        "rio-e": "images/variations/rio-e.jpg",
-        "rio-f": "images/variations/rio-f.jpg"
-    };
-    </script>
     <script>
     /* The page layout is written above in HTML. This script finds the product named in the address (?id=...)
    and fills in the names, prices, photos and options. */
@@ -281,7 +222,9 @@
             colors = COLORS.products[p.id] || COLORS.subs[p.sub] || COLORS.categories[p.category] || [],
             list = [].concat(PRICES[p.id] || []),
             ranged = list.length > 1,
-            warranty = (p.category === 'bathtubs' || p.category === 'spas') && p.sub !== 'metal',
+            details = PRODUCT_DETAILS[p.id] || { warranty: [], strip: 'general', care: null },
+            warranty = details.warranty.length > 0,
+            page = PRODUCT_PAGE,
             packs = series.length ? PACKAGES[series[0]] : [],
             grouped = packs.length && packs[0][3],
             sizeChoice = p.sizes.length > 1 && !series.length && ranged,
@@ -361,15 +304,16 @@
 
         /* A Series tubs: product photo beside a short guide to the A1-A4 massage packages */
         function hydroSplit() {
-            var rows = packs.filter(function(k) {
+            var intro = PACK_INTROS[series[0]] || {},
+                rows = packs.filter(function(k) {
                 return /^A\d$/.test(k[0]);
             });
             var block = document.createElement('div');
             block.className = 'hydro-split';
             block.innerHTML = '<div class="hydro-photo"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
                 '<div class="hydro-copy"><small class="hydro-eyebrow">Hydrotherapy</small>' +
-                '<h3>The A Series.<br>Water that works.</h3>' +
-                '<p class="hydro-intro">Hydromassage packages for any built-in or corner Avivo, assembled and tested in our factory.</p>' +
+                (intro.title ? '<h3>' + esc(intro.title).replace(/\n/g, '<br>') + '</h3>' : '') +
+                (intro.text ? '<p class="hydro-intro">' + esc(intro.text) + '</p>' : '') +
                 rows.map(function(k) {
                     var known = /^A[123]$/.test(k[0]);
                     return '<div class="hydro-row">' + (known ? jetLayout(k[0], k[1]) : '<span class="hydro-blank" aria-hidden="true"></span>') +
@@ -389,7 +333,8 @@
         $('wishBtn').dataset.wish = p.id;
         $('wishBtn').classList.toggle('on', APP.read('wishlist').indexOf(p.id) > -1);
         $('ask').innerHTML = SITE.whatsapp ? APP.icon('chat') + 'Ask on WhatsApp' : '';
-        $('illus').hidden = !Object.keys(VARIATION_IMAGES).some(function(k) {
+        $('illus').textContent = page.optionNote;
+        $('illus').hidden = !page.optionNote || !Object.keys(VARIATION_IMAGES).some(function(k) {
             return k.indexOf(p.id + '-') === 0;
         });
         $('price').hidden = !ranged;
@@ -402,22 +347,17 @@
         $('shPinterest').href = 'https://pinterest.com/pin/create/button/?url=' + u + '&media=' +
             encodeURIComponent(new URL(p.images[0], location.href).href) + '&description=' + t;
 
-        var assure = (warranty ? [
-                ['15 Years', 'Frame warranty'],
-                ['5 Years', 'Acrylic body warranty'],
-                ['2 Years', 'Component warranty']
-            ] : [
-                ['3 Decades', 'Of bathing solutions'],
-                ['Made for India', 'Designed to suit Indian conditions'],
-                ['Custom Orders', 'Tell us your requirement']
-            ])
-            .concat([
-                ['Assistance', 'Sales and after-sales support']
-            ]);
+        /* the four lines under the buttons, set in the admin panel (Product page settings) */
+        var assure = (details.strip === 'warranty' ? page.warrantyStrip : page.generalStrip).concat([page.supportStrip]);
         $('assure').querySelectorAll('div').forEach(function(d, i) {
-            d.querySelector('b').textContent = assure[i][0];
-            d.querySelector('span').textContent = assure[i][1];
+            var line = assure[i];
+            d.hidden = !line || !line.title;
+            if (!line) return;
+            d.querySelector('b').textContent = line.title;
+            d.querySelector('span').textContent = line.text;
         });
+        $('deliveryNote').textContent = page.deliveryNote;
+        $('deliveryNote').hidden = !page.deliveryNote;
 
         /* ---------- option boxes ---------- */
         var form = $('options');
@@ -467,11 +407,31 @@
             return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
         }).join('');
 
-        $('faqWarranty').textContent = warranty ?
-            '15 years on the frame, 5 years on the acrylic body and 2 years on components. Consumables are chargeable.' :
-            'The warranty for this product is as stated in your quotation or invoice.';
+        /* FAQ: the warranty question for this product first, then the questions set in the admin panel */
+        $('panel-faq').innerHTML = [{
+            question: 'What warranty do I get?',
+            answer: warranty ? details.warranty.join(', ') + '.' : page.noWarranty
+        }].concat(page.faq).map(function(f) {
+            return '<details class="faq"><summary>' + esc(f.question) + '</summary><p>' + esc(f.answer) + '</p></details>';
+        }).join('');
+        $('warrantyOn').innerHTML = details.warranty.map(function(line) {
+            return '<li>' + esc(line) + '</li>';
+        }).join('');
+        $('warrantyOff').textContent = page.noWarranty;
         $('warrantyOn').hidden = !warranty;
         $('warrantyOff').hidden = warranty;
+
+        /* Care tab: "# " starts a heading, "- " a bullet point, other lines are paragraphs */
+        var care = details.care === null ? '' : CARE_TEXTS[details.care] || '';
+        $('panel-care').innerHTML = care.split(/\r?\n/).reduce(function(html, line) {
+            line = line.trim();
+            if (!line) return html;
+            var item = /^- /.test(line), open = /<ul>$/.test(html) || /<\/li>$/.test(html);
+            if (!item && open) html += '</ul>';
+            if (/^# /.test(line)) return html + '<h3>' + esc(line.slice(2)) + '</h3>';
+            if (item) return html + (open ? '' : '<ul>') + '<li>' + esc(line.slice(2)) + '</li>';
+            return html + '<p>' + esc(line) + '</p>';
+        }, '').replace(/(<\/li>)$/, '$1</ul>');
 
         /* feature table: the best package first, the plain tub last */
         if (packs.length > 1) {
@@ -498,7 +458,7 @@
                 }).join('');
         }
         $('tabCompare').hidden = packs.length < 2;
-        $('tabCare').hidden = p.sub !== 'metal';
+        $('tabCare').hidden = !care;
 
         $('ptabs').onclick = function(e) {
             var tab = e.target.closest('button');

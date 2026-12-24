@@ -10,9 +10,11 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\OptionSetController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductPageController;
 use App\Http\Controllers\Admin\ServiceRequestController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ShipmentController;
@@ -66,6 +68,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('customers', CustomerController::class)->only(['index', 'show']);
 
         Route::resource('products', ProductController::class)->except(['show']);
+        Route::resource('option-sets', OptionSetController::class)->except(['show']);
+        Route::get('product-page', [ProductPageController::class, 'edit'])->name('product-page.edit');
+        Route::put('product-page', [ProductPageController::class, 'update'])->name('product-page.update');
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('subcategories', SubcategoryController::class)->except(['index', 'show']);
         Route::resource('coupons', CouponController::class)->except(['show']);

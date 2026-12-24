@@ -100,7 +100,6 @@
         </div>
     </main>
     @include('partials.footer')
-    <script src="{{ asset('js/config.js') }}"></script>
     @include('partials.catalogue-script')
     <script src="{{ asset('js/app.js') }}"></script>
 </body>

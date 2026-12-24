@@ -55,36 +55,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Product Series
-    |--------------------------------------------------------------------------
-    |
-    | Option sets defined in public/js/config.js (window.PACKAGES). "prices"
-    | names each position in a product's price list, so the admin panel can
-    | say which price is which.
-    |
-    */
-
-    'series' => [
-        'a-series' => [
-            'name' => 'A Series hydromassage (with panel)',
-            'prices' => ['Plain bathtub', 'A1', 'A2', 'A3', 'A4'],
-        ],
-        'a-series-round' => [
-            'name' => 'A Series hydromassage (round, no panel)',
-            'prices' => ['Plain bathtub', 'A1', 'A2', 'A3', 'A4'],
-        ],
-        'oslo' => [
-            'name' => 'Faucet option',
-            'prices' => ['Without faucet', 'With faucet'],
-        ],
-        'steam-gen' => [
-            'name' => 'Steam generator models',
-            'prices' => ['4.5 kW', '6 kW', '9 kW', '12 kW', '15 kW', '18 kW'],
-        ],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Setting Defaults
     |--------------------------------------------------------------------------
     |
@@ -111,6 +81,36 @@ return [
             'gst_rate' => 18,
             'gst_included' => false,
             'return_days' => 7,
+        ],
+        'product_page' => [
+            'delivery_note' => 'Contact us for delivery and installation details',
+            'option_note' => 'Option pictures are illustrative. Actual fittings may differ.',
+            'warranty_lines' => ['15 years on frame', '5 years on acrylic body', '2 years on components (consumables are chargeable)'],
+            'no_warranty_text' => 'The warranty for this product is as stated in your quotation or invoice.',
+            'warranty_strip' => [
+                ['title' => '15 Years', 'text' => 'Frame warranty'],
+                ['title' => '5 Years', 'text' => 'Acrylic body warranty'],
+                ['title' => '2 Years', 'text' => 'Component warranty'],
+            ],
+            'general_strip' => [
+                ['title' => '3 Decades', 'text' => 'Of bathing solutions'],
+                ['title' => 'Made for India', 'text' => 'Designed to suit Indian conditions'],
+                ['title' => 'Custom Orders', 'text' => 'Tell us your requirement'],
+            ],
+            'support_strip' => ['title' => 'Assistance', 'text' => 'Sales and after-sales support'],
+            'faq' => [
+                ['question' => 'Does the price include delivery and installation?', 'answer' => 'Please contact us for delivery and installation details.'],
+                ['question' => 'How can I pay?', 'answer' => 'Pay online with UPI, cards, net banking or wallets through Razorpay, or pay cash on delivery. Products priced on request are confirmed in a written quotation.'],
+                ['question' => 'Can I ask for a custom order?', 'answer' => 'Yes. Tell us your requirement on the Customize page.'],
+            ],
+        ],
+        'colors' => [
+            'swatches' => [
+                ['name' => 'White', 'hex' => '#ffffff'],
+                ['name' => 'Ivory', 'hex' => '#fff4d8'],
+                ['name' => 'Matt Black', 'hex' => '#222222'],
+            ],
+            'categories' => ['bathtubs' => ['White', 'Ivory']],
         ],
         'invoice' => [
             'seller_name' => '',

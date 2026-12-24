@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\OptionSet;
 use App\Support\ImageUploader;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,7 @@ class CategoryController extends Controller
     {
         return view('admin.categories.index', [
             'categories' => Category::with('subcategories')->withCount('products')->orderBy('position')->orderBy('id')->get(),
+            'optionSetNames' => OptionSet::pluck('name', 'slug')->all(),
         ]);
     }
 

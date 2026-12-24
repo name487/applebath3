@@ -1,0 +1,344 @@
+[
+ {
+  "slug": "a-series",
+  "name": "A Series hydromassage (with panel)",
+  "display_name": "A Series Hydrotherapy",
+  "box_title": null,
+  "layout": "hydro",
+  "intro_title": "The A Series.\nWater that works.",
+  "intro_text": "Hydromassage packages for any built-in or corner Avivo, assembled and tested in our factory.",
+  "position": 1,
+  "options": [
+   {
+    "name": "Plain Bathtub A",
+    "box": "A",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "A1",
+    "box": null,
+    "price": 1,
+    "features": [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage"
+    ]
+   },
+   {
+    "name": "A2",
+    "box": null,
+    "price": 2,
+    "features": [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage",
+     "Faucet / underwater lights"
+    ]
+   },
+   {
+    "name": "A3",
+    "box": null,
+    "price": 3,
+    "features": [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Spinal massage",
+     "Faucet / underwater lights",
+     "Air bubble massage"
+    ]
+   },
+   {
+    "name": "A4",
+    "box": null,
+    "price": 4,
+    "features": [
+     "Features on request"
+    ]
+   },
+   {
+    "name": "Plain Bathtub B",
+    "box": "B",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub C",
+    "box": "C",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub D",
+    "box": "D",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub E",
+    "box": "E",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub F",
+    "box": "F",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "a-series-round",
+  "name": "A Series hydromassage (round, no panel)",
+  "display_name": "A Series Hydrotherapy",
+  "box_title": null,
+  "layout": "hydro",
+  "intro_title": "The A Series.\nWater that works.",
+  "intro_text": "Hydromassage packages for any built-in or corner Avivo, assembled and tested in our factory.",
+  "position": 2,
+  "options": [
+   {
+    "name": "Plain Bathtub A",
+    "box": "A",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "A1",
+    "box": null,
+    "price": 1,
+    "features": [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage"
+    ]
+   },
+   {
+    "name": "A2",
+    "box": null,
+    "price": 2,
+    "features": [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage",
+     "Faucet / underwater lights"
+    ]
+   },
+   {
+    "name": "A3",
+    "box": null,
+    "price": 3,
+    "features": [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Spinal massage",
+     "Faucet / underwater lights",
+     "Air bubble massage"
+    ]
+   },
+   {
+    "name": "A4",
+    "box": null,
+    "price": 4,
+    "features": [
+     "Features on request"
+    ]
+   },
+   {
+    "name": "Plain Bathtub B",
+    "box": "B",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub C",
+    "box": "C",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub D",
+    "box": "D",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub E",
+    "box": "E",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   },
+   {
+    "name": "Plain Bathtub F",
+    "box": "F",
+    "price": 0,
+    "features": [
+     "Acrylic bathtub only, without massage system"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "oslo",
+  "name": "Faucet option",
+  "display_name": "Faucet option",
+  "box_title": "Faucet",
+  "layout": "list",
+  "intro_title": null,
+  "intro_text": null,
+  "position": 3,
+  "options": [
+   {
+    "name": "Without Faucet",
+    "box": null,
+    "price": 0,
+    "features": [
+     "Pure acrylic",
+     "Ergonomically designed",
+     "Bathtub overflow set",
+     "Fully covered decorative front apron",
+     "Stainless steel frame (bracket)"
+    ]
+   },
+   {
+    "name": "With Faucet",
+    "box": null,
+    "price": 1,
+    "features": [
+     "Pure acrylic",
+     "Ergonomically designed",
+     "Bathtub overflow set",
+     "Fully covered decorative front apron",
+     "Stainless steel frame (bracket)",
+     "Faucet"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "steam-gen",
+  "name": "Steam generator models",
+  "display_name": "Steam generator models",
+  "box_title": "Model",
+  "layout": "list",
+  "intro_title": null,
+  "intro_text": null,
+  "position": 4,
+  "options": [
+   {
+    "name": "4.5 kW",
+    "box": null,
+    "price": 0,
+    "features": [
+     "For up to 120 cubic feet",
+     "1 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   },
+   {
+    "name": "6 kW",
+    "box": null,
+    "price": 1,
+    "features": [
+     "For up to 200 cubic feet",
+     "1 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   },
+   {
+    "name": "9 kW",
+    "box": null,
+    "price": 2,
+    "features": [
+     "For up to 300 cubic feet",
+     "3 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   },
+   {
+    "name": "12 kW",
+    "box": null,
+    "price": 3,
+    "features": [
+     "For up to 450 cubic feet",
+     "3 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   },
+   {
+    "name": "15 kW",
+    "box": null,
+    "price": 4,
+    "features": [
+     "For up to 550 cubic feet",
+     "3 phase",
+     "Outer body in S.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   },
+   {
+    "name": "18 kW",
+    "box": null,
+    "price": 5,
+    "features": [
+     "For up to 650 cubic feet",
+     "3 phase",
+     "Outer body in S.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   }
+  ]
+ }
+]

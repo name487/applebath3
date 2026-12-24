@@ -1,0 +1,320 @@
+{
+ "PACKAGES": {
+  "a-series": [
+   [
+    "Plain Bathtub A",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "A"
+   ],
+   [
+    "A1",
+    [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage"
+    ],
+    1
+   ],
+   [
+    "A2",
+    [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage",
+     "Faucet / underwater lights"
+    ],
+    2
+   ],
+   [
+    "A3",
+    [
+     "Bathtub with front/side panel",
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Spinal massage",
+     "Faucet / underwater lights",
+     "Air bubble massage"
+    ],
+    3
+   ],
+   [
+    "A4",
+    [
+     "Features on request"
+    ],
+    4
+   ],
+   [
+    "Plain Bathtub B",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "B"
+   ],
+   [
+    "Plain Bathtub C",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "C"
+   ],
+   [
+    "Plain Bathtub D",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "D"
+   ],
+   [
+    "Plain Bathtub E",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "E"
+   ],
+   [
+    "Plain Bathtub F",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "F"
+   ]
+  ],
+  "a-series-round": [
+   [
+    "Plain Bathtub A",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "A"
+   ],
+   [
+    "A1",
+    [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage"
+    ],
+    1
+   ],
+   [
+    "A2",
+    [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Pneumatic controller",
+     "Spinal massage",
+     "Faucet / underwater lights"
+    ],
+    2
+   ],
+   [
+    "A3",
+    [
+     "Whirlpool massage",
+     "Bathtub overflow set",
+     "Headrest (pillow)",
+     "Spinal massage",
+     "Faucet / underwater lights",
+     "Air bubble massage"
+    ],
+    3
+   ],
+   [
+    "A4",
+    [
+     "Features on request"
+    ],
+    4
+   ],
+   [
+    "Plain Bathtub B",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "B"
+   ],
+   [
+    "Plain Bathtub C",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "C"
+   ],
+   [
+    "Plain Bathtub D",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "D"
+   ],
+   [
+    "Plain Bathtub E",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "E"
+   ],
+   [
+    "Plain Bathtub F",
+    [
+     "Acrylic bathtub only, without massage system"
+    ],
+    0,
+    "F"
+   ]
+  ],
+  "oslo": [
+   [
+    "Without Faucet",
+    [
+     "Pure acrylic",
+     "Ergonomically designed",
+     "Bathtub overflow set",
+     "Fully covered decorative front apron",
+     "Stainless steel frame (bracket)"
+    ]
+   ],
+   [
+    "With Faucet",
+    [
+     "Pure acrylic",
+     "Ergonomically designed",
+     "Bathtub overflow set",
+     "Fully covered decorative front apron",
+     "Stainless steel frame (bracket)",
+     "Faucet"
+    ]
+   ]
+  ],
+  "steam-gen": [
+   [
+    "4.5 kW",
+    [
+     "For up to 120 cubic feet",
+     "1 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ],
+   [
+    "6 kW",
+    [
+     "For up to 200 cubic feet",
+     "1 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ],
+   [
+    "9 kW",
+    [
+     "For up to 300 cubic feet",
+     "3 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ],
+   [
+    "12 kW",
+    [
+     "For up to 450 cubic feet",
+     "3 phase",
+     "Outer body in M.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ],
+   [
+    "15 kW",
+    [
+     "For up to 550 cubic feet",
+     "3 phase",
+     "Outer body in S.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ],
+   [
+    "18 kW",
+    [
+     "For up to 650 cubic feet",
+     "3 phase",
+     "Outer body in S.S., inner tank in S.S.",
+     "Feather touch control panel with time and temperature",
+     "Auto drain",
+     "Steam head not included"
+    ]
+   ]
+  ]
+ },
+ "SERIES_NAMES": {
+  "a-series": "A Series Hydrotherapy",
+  "a-series-round": "A Series Hydrotherapy",
+  "oslo": "Faucet option",
+  "steam-gen": "Steam generator models"
+ },
+ "PACK_TITLES": {
+  "oslo": "Faucet",
+  "steam-gen": "Model"
+ },
+ "COLORS": {
+  "categories": {
+   "bathtubs": [
+    "White",
+    "Ivory"
+   ]
+  },
+  "subs": {
+   "metal": []
+  },
+  "products": {},
+  "swatch": {
+   "White": "#ffffff",
+   "Ivory": "#fff4d8",
+   "Matt Black": "#222222"
+  }
+ },
+ "VARIATION_IMAGES": {
+  "rio-a": "images/variations/rio-a.jpg",
+  "rio-a1": "images/variations/rio-a1.jpg",
+  "rio-a2": "images/variations/rio-a2.jpg",
+  "rio-a3": "images/variations/rio-a3.jpg",
+  "rio-b": "images/variations/rio-b.jpg",
+  "rio-c": "images/variations/rio-c.jpg",
+  "rio-d": "images/variations/rio-d.jpg",
+  "rio-e": "images/variations/rio-e.jpg",
+  "rio-f": "images/variations/rio-f.jpg"
+ }
+}

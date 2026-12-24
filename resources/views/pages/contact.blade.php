@@ -52,7 +52,6 @@
             src="https://www.google.com/maps?q=C.D.+Barfiwala+Road,+Juhu+Lane,+Andheri+West,+Mumbai+400058&output=embed"></iframe>
     </main>
     @include('partials.footer')
-    <script src="{{ asset('js/config.js') }}"></script>
     @include('partials.catalogue-script')
     <script src="{{ asset('js/app.js') }}"></script>
     <script>

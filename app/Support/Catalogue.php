@@ -5,9 +5,11 @@ namespace App\Support;
 use App\Enums\CouponType;
 use App\Models\Category;
 use App\Models\Coupon;
+use App\Models\OptionSet;
 use App\Models\Product;
 use App\Models\Setting;
 use App\Models\Subcategory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
 use stdClass;
 
@@ -56,6 +58,92 @@ class Catalogue
     public static function version(): string
     {
         return self::payload()['version'];
+    }
+
+    /**
+     * What product pages show besides the product itself, all set in the admin panel:
+     * option sets (PACKAGES and their names), colours, option pictures, each product's
+     * warranty and care text (each different care text sent once, in CARE_TEXTS), and the page's notes, guarantee strips and FAQ.
+     *
+     * @param  Collection<int, Product>  $products
+     * @return array<string, mixed>
+     */
+    private static function productPage(Collection $products): array
+    {
+        $sets = OptionSet::orderBy('position')->orderBy('id')->get();
+        $page = Setting::group('product_page');
+        $colors = Setting::group('colors');
+
+        $packages = $names = $titles = $intros = [];
+
+        foreach ($sets as $set) {
+            $packages[$set->slug] = $set->packages();
+            $names[$set->slug] = $set->display_name;
+
+            if ($set->box_title) {
+                $titles[$set->slug] = $set->box_title;
+            }
+
+            if ($set->layout === 'hydro') {
+                $intros[$set->slug] = ['title' => (string) $set->intro_title, 'text' => (string) $set->intro_text];
+            }
+        }
+
+        $productColors = $variationImages = $details = $careTexts = [];
+
+        foreach ($products as $product) {
+            if ($product->colors !== null) {
+                $productColors[$product->slug] = array_values($product->colors);
+            }
+
+            foreach ($product->variation_images ?? [] as $box => $path) {
+                $variationImages[$product->slug.'-'.$box] = $path;
+            }
+
+            $details[$product->slug] = [
+                'warranty' => match ($product->warranty) {
+                    'standard' => array_values($page['warranty_lines']),
+                    'custom' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $product->warranty_lines)))),
+                    default => [],
+                },
+                'strip' => $product->warranty === 'standard' ? 'warranty' : 'general',
+                'care' => null,
+            ];
+
+            if (filled($product->care_text)) {
+                $details[$product->slug]['care'] = array_search($product->care_text, $careTexts, true);
+
+                if ($details[$product->slug]['care'] === false) {
+                    $careTexts[] = $product->care_text;
+                    $details[$product->slug]['care'] = count($careTexts) - 1;
+                }
+            }
+        }
+
+        return [
+            'PACKAGES' => (object) $packages,
+            'SERIES_NAMES' => (object) $names,
+            'PACK_TITLES' => (object) $titles,
+            'PACK_INTROS' => (object) $intros,
+            'COLORS' => [
+                'categories' => (object) $colors['categories'],
+                'subs' => new stdClass,
+                'products' => (object) $productColors,
+                'swatch' => (object) collect($colors['swatches'])->mapWithKeys(fn (array $swatch): array => [$swatch['name'] => $swatch['hex']])->all(),
+            ],
+            'VARIATION_IMAGES' => (object) $variationImages,
+            'PRODUCT_DETAILS' => (object) $details,
+            'CARE_TEXTS' => $careTexts,
+            'PRODUCT_PAGE' => [
+                'deliveryNote' => (string) $page['delivery_note'],
+                'optionNote' => (string) $page['option_note'],
+                'noWarranty' => (string) $page['no_warranty_text'],
+                'warrantyStrip' => array_values($page['warranty_strip']),
+                'generalStrip' => array_values($page['general_strip']),
+                'supportStrip' => $page['support_strip'],
+                'faq' => array_values($page['faq']),
+            ],
+        ];
     }
 
     /**
@@ -142,6 +230,7 @@ class Catalogue
                 'drawingCount' => $product->drawing_count,
             ])->all(),
             'PRICES' => $prices,
+            ...self::productPage($products),
             'SHOP_CONFIG' => [
                 'gst' => self::number($shop['gst_rate']),
                 'gstIncluded' => (bool) $shop['gst_included'],

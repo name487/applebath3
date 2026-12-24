@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveProductRequest;
 use App\Models\Category;
+use App\Models\OptionSet;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\Subcategory;
 use App\Support\ImageUploader;
 use Illuminate\Database\Eloquent\Builder;
@@ -56,7 +58,7 @@ class ProductController extends Controller
     public function store(SaveProductRequest $request): RedirectResponse
     {
         $product = DB::transaction(function () use ($request): Product {
-            $product = Product::create($this->attributes($request, []));
+            $product = Product::create($this->attributes($request, new Product));
             $product->subcategories()->sync($request->validated('subcategories'));
 
             return $product;
@@ -79,7 +81,7 @@ class ProductController extends Controller
     public function update(SaveProductRequest $request, Product $product): RedirectResponse
     {
         DB::transaction(function () use ($request, $product): void {
-            $product->update($this->attributes($request, $product->images));
+            $product->update($this->attributes($request, $product));
             $product->subcategories()->sync($request->validated('subcategories'));
         });
 
@@ -97,12 +99,12 @@ class ProductController extends Controller
     }
 
     /**
-     * @param  list<string>  $currentImages
      * @return array<string, mixed>
      */
-    private function attributes(SaveProductRequest $request, array $currentImages): array
+    private function attributes(SaveProductRequest $request, Product $product): array
     {
         $data = $request->validated();
+        $currentImages = $product->images ?? [];
 
         // Keep only images the product already had, in the order given, minus any marked for removal.
         $images = array_values(array_filter(
@@ -129,11 +131,54 @@ class ProductController extends Controller
             'prices' => $data['prices'],
             'is_active' => $data['is_active'],
             'position' => $data['position'],
+            'colors' => match ($data['colors_mode']) {
+                'category' => null,
+                'none' => [],
+                default => array_values(array_unique($data['colors'])),
+            },
+            'warranty' => $data['warranty'],
+            'warranty_lines' => $data['warranty'] === 'custom' ? trim((string) $data['warranty_lines']) : null,
+            'care_text' => filled($data['care_text'] ?? null) ? trim($data['care_text']) : null,
+            'variation_images' => $this->variationImages($request, $product, $data['slug']),
             'ship_weight' => $data['ship_weight'] ?? null,
             'ship_length' => $data['ship_length'] ?? null,
             'ship_breadth' => $data['ship_breadth'] ?? null,
             'ship_height' => $data['ship_height'] ?? null,
         ];
+    }
+
+    /**
+     * The product's option pictures after this save: removed ones are deleted, uploads are added,
+     * each under its option's box key (for example "a1"), as the product page looks them up.
+     *
+     * @return array<string, string>|null
+     */
+    private function variationImages(SaveProductRequest $request, Product $product, string $slug): ?array
+    {
+        $pictures = $product->variation_images ?? [];
+
+        foreach ($request->validated('variation_remove') as $key) {
+            if (isset($pictures[$key])) {
+                ImageUploader::delete($pictures[$key]);
+                unset($pictures[$key]);
+            }
+        }
+
+        foreach ($request->file('variation_new', []) as $key => $file) {
+            $key = OptionSet::boxKey((string) $key);
+
+            if ($key === '') {
+                continue;
+            }
+
+            if (isset($pictures[$key])) {
+                ImageUploader::delete($pictures[$key]);
+            }
+
+            $pictures[$key] = ImageUploader::store($file, 'variations', $slug.'-'.$key);
+        }
+
+        return $pictures ?: null;
     }
 
     /**
@@ -156,7 +201,10 @@ class ProductController extends Controller
             'product' => $product,
             'categories' => $categories,
             'types' => $types,
-            'series' => config('shop.series'),
+            'series' => OptionSet::forAdmin(),
+            'swatches' => Setting::group('colors')['swatches'],
+            'categoryColors' => Setting::group('colors')['categories'],
+            'optionBoxes' => OptionSet::where('slug', $product->series[0] ?? '')->first()?->boxes() ?? [],
             'pickedSubcategories' => $product->exists ? $product->subcategories->pluck('id')->all() : [],
         ];
     }

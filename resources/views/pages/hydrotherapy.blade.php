@@ -51,13 +51,12 @@
 </section>
 </main>
 @include('partials.footer')
-<script src="{{ asset('js/config.js') }}"></script>
 @include('partials.catalogue-script')
 <script src="{{ asset('js/app.js') }}"></script>
 <script>
 (function () {
-    /* read from js/config.js and the catalogue, so this table always matches the product pages */
-    var packs = PACKAGES['a-series'].filter(function (k) { return /^A[123]$/.test(k[0]); }), feats = [];
+    /* read from the catalogue (option sets in the admin panel), so this table always matches the product pages */
+    var packs = (PACKAGES['a-series'] || []).filter(function (k) { return /^A[123]$/.test(k[0]); }), feats = [];
     packs.forEach(function (k) { k[1].forEach(function (f) { if (feats.indexOf(f) < 0) feats.push(f); }); });
     document.getElementById('table').innerHTML = '<table><tr><th>Feature</th>' + packs.map(function (k) { return '<th>' + k[0] + '</th>'; }).join('') + '</tr>' +
         feats.map(function (f) {

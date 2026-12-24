@@ -46,14 +46,13 @@
         </section>
     </main>
     @include('partials.footer')
-    <script src="{{ asset('js/config.js') }}"></script>
     @include('partials.catalogue-script')
     <script src="{{ asset('js/app.js') }}"></script>
     <script>
     APP.bindForm(document.getElementById('form'), 'Steam enquiry');
     document.getElementById('models').innerHTML =
         '<table><tr><th>Model</th><th>Room size</th><th>Power supply</th></tr>' +
-        PACKAGES['steam-gen'].map(function(k) {
+        (PACKAGES['steam-gen'] || []).map(function(k) {
             return '<tr><th>' + k[0] + '</th><td>' + k[1][0] + '</td><td>' + k[1][1] + '</td></tr>';
         }).join('') + '</table>';
     </script>

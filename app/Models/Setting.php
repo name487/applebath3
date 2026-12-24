@@ -38,7 +38,26 @@ class Setting extends Model
     {
         $stored = static::find($key)?->value ?? [];
 
-        return array_replace_recursive(config("shop.defaults.{$key}", []), $stored);
+        return self::merge(config("shop.defaults.{$key}", []), $stored);
+    }
+
+    /**
+     * Saved values over the defaults. Named groups (such as social links) merge key by key;
+     * lists (such as FAQ questions) are replaced whole, so a removed item stays removed.
+     *
+     * @param  array<array-key, mixed>  $defaults
+     * @param  array<array-key, mixed>  $stored
+     * @return array<array-key, mixed>
+     */
+    private static function merge(array $defaults, array $stored): array
+    {
+        foreach ($stored as $key => $value) {
+            $defaults[$key] = is_array($value) && is_array($defaults[$key] ?? null) && ! array_is_list($value) && ! array_is_list($defaults[$key])
+                ? self::merge($defaults[$key], $value)
+                : $value;
+        }
+
+        return $defaults;
     }
 
     /**

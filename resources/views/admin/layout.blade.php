@@ -26,6 +26,8 @@
             ]],
             ['Catalogue', [
                 ['admin.products.index', 'Products', 'products', 'admin.products.*', null],
+                ['admin.option-sets.index', 'Option sets', 'options', 'admin.option-sets.*', null],
+                ['admin.product-page.edit', 'Product page', 'page', 'admin.product-page.*', null],
                 ['admin.categories.index', 'Categories', 'categories', ['admin.categories.*', 'admin.subcategories.*'], null],
                 ['admin.coupons.index', 'Coupons', 'coupons', 'admin.coupons.*', null],
             ]],

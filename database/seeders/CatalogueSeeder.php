@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Setting;
 use App\Models\Subcategory;
 use App\Support\Catalogue;
+use App\Support\ProductPageDefaults;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -42,11 +43,20 @@ class CatalogueSeeder extends Seeder
 
             $products = [];
 
+            $created = [];
+
             foreach ($data['products'] as $product) {
                 $attributes = collect($product)->except(['category'])->all();
                 $attributes['category_id'] = $categories[$product['category']];
-                $products[$product['slug']] = Product::updateOrCreate(['slug' => $product['slug']], $attributes)->id;
+                $model = Product::updateOrCreate(['slug' => $product['slug']], $attributes);
+                $products[$product['slug']] = $model->id;
+
+                if ($model->wasRecentlyCreated) {
+                    $created[] = $model->id;
+                }
             }
+
+            ProductPageDefaults::apply($created);
 
             foreach ($data['subcategories'] as $subcategory) {
                 $attributes = collect($subcategory)->except(['category', 'products'])->all();
