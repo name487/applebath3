@@ -201,6 +201,8 @@ Links can be a page on this site starting with `/` (for example `/products?cat=b
 
 They have placeholder prices, one for each size (a second migration adds them only to products that still have no price). Replace them with the real prices under **Products** before customers can order. The **Sauna** page (`/sauna`) explains traditional and infrared saunas and lists every sauna's sizes from the products.
 
+To show a picture beside text in a product's **Description** tab, click in the text where it should go, choose the picture under the text box and click **Insert picture**. The lines below it show beside the picture, up to the next picture or a line with only `---`.
+
 A product with several sizes but one price (or none) can still let customers choose a size: tick **Let customers choose a size** under Sizes.
 
 ## Certificates

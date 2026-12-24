@@ -299,4 +299,22 @@ class ProductPageContentTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertNull($tray->fresh()->comparison, 'an empty table falls back to the option set');
     }
+
+    public function test_staff_can_upload_a_picture_for_the_description(): void
+    {
+        Storage::fake('site_images');
+        $this->postJson(route('admin.products.description-image'), ['image' => UploadedFile::fake()->image('tray.jpg')])->assertUnauthorized();
+
+        $this->actingAs(User::factory()->create());
+        $path = $this->postJson(route('admin.products.description-image'), [
+            'image' => UploadedFile::fake()->image('tray.jpg', 800, 600),
+            'slug' => 'rectangular-shower-tray',
+        ])->assertOk()->json('path');
+
+        $this->assertMatchesRegularExpression('#^images/uploads/descriptions/rectangular-shower-tray-\w{6}\.jpg$#', $path);
+        Storage::disk('site_images')->assertExists(str_replace('images/uploads/', '', $path));
+
+        $this->postJson(route('admin.products.description-image'), ['image' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf')])
+            ->assertUnprocessable()->assertJsonValidationErrors('image');
+    }
 }

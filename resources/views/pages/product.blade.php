@@ -425,8 +425,24 @@
         $('warrantyOff').hidden = warranty;
 
         /* Text written in the admin panel: "# " starts a heading, "- " a bullet point, other lines are paragraphs */
+        /* text with "# " headings and "- " bullets; an [image: ...] line puts a picture beside the
+           lines after it, up to the next picture or a "---" line ([image right: ...] for the right side) */
         function rich(text) {
-            return String(text || '').split(/\r?\n/).reduce(function(html, line) {
+            var groups = [{ lines: [] }];
+            String(text || '').split(/\r?\n/).forEach(function(line) {
+                var picture = /^\[image( right)?:\s*(images\/[\w\/.-]+)\s*\]$/i.exec(line.trim());
+                if (picture) groups.push({ img: picture[2], right: !!picture[1], lines: [] });
+                else if (line.trim() === '---') groups.push({ lines: [] });
+                else groups[groups.length - 1].lines.push(line);
+            });
+            return groups.map(function(g) {
+                var body = lines(g.lines);
+                return g.img ? '<div class="desc-row' + (g.right ? ' right' : '') + '"><img src="' + esc(g.img) +
+                    '" alt="" loading="lazy"><div>' + body + '</div></div>' : body;
+            }).join('');
+        }
+        function lines(list) {
+            return list.reduce(function(html, line) {
                 line = line.trim();
                 if (!line) return html;
                 var item = /^- /.test(line), open = /<ul>$/.test(html) || /<\/li>$/.test(html);

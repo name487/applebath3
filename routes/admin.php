@@ -67,6 +67,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('customers', CustomerController::class)->only(['index', 'show']);
 
+        Route::post('products/description-image', [ProductController::class, 'descriptionImage'])->name('products.description-image');
         Route::resource('products', ProductController::class)->except(['show']);
         Route::resource('option-sets', OptionSetController::class)->except(['show']);
         Route::get('product-page', [ProductPageController::class, 'edit'])->name('product-page.edit');

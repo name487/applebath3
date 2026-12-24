@@ -260,3 +260,10 @@ body.pdp, .pdp .header { background: #fff; }
 .pdp #descTab p, .pdp #panel-care p { margin: 0 0 10px; }
 .pdp #descTab ul, .pdp #panel-care ul { list-style: disc; padding-left: 22px; margin: 4px 0 14px; }
 .pdp #descTab li, .pdp #panel-care li { margin: 4px 0; }
+
+/* a picture beside text in the Description tab */
+.pdp #descTab .desc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 18px 0; }
+.pdp #descTab .desc-row img { width: 100%; border-radius: 10px; display: block; }
+.pdp #descTab .desc-row.right img { order: 2; }
+.pdp #descTab:has(.desc-row) { max-width: 1100px; }
+@media (max-width: 760px) { .pdp #descTab .desc-row { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pdp #descTab .desc-row.right img { order: 0; } }

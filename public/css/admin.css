@@ -248,3 +248,7 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: 
 .compare-edit thead th { text-transform: none; letter-spacing: 0; }
 .compare-edit input { min-width: 110px; }
 .compare-edit .col-head { display: flex; gap: 6px; }
+
+/* Description tab picture upload */
+.desc-picture { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.desc-picture select { width: auto; }

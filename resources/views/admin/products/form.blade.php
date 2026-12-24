@@ -133,6 +133,16 @@
                 <h3>Description</h3>
                 <textarea id="details_text" name="details_text" rows="6" maxlength="10000" class="code" placeholder="# Designed for comfort&#10;A longer description of the product.&#10;- Reinforced with fibre layers&#10;- Ergonomic backrest">{{ old('details_text', $product->details_text) }}</textarea>
                 <div class="hint">Start a line with "# " for a heading and "- " for a bullet point. Leave empty to show the short description from Basics.</div>
+                <div class="desc-picture" data-upload="{{ route('admin.products.description-image') }}">
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-desc-file>
+                    <select data-desc-side>
+                        <option value="">Picture on the left, text on the right</option>
+                        <option value="right">Picture on the right, text on the left</option>
+                    </select>
+                    <button type="button" class="btn ghost small" data-desc-insert>Insert picture</button>
+                    <span class="hint" data-desc-note role="status"></span>
+                </div>
+                <div class="hint">Click in the text where the picture should go, choose a picture and click "Insert picture". It adds an [image: ...] line: the lines below it show beside the picture, up to the next picture or a line with only ---. Delete the line to remove the picture.</div>
             </div>
 
             <div class="tab-edit">
@@ -430,4 +440,45 @@
             <button class="btn danger" type="submit">Delete {{ $product->name }}</button>
         </form>
     @endif
+
+<script>
+/* Description tab: upload a picture and put an [image: ...] line where the cursor is */
+(function () {
+    var box = document.querySelector('.desc-picture');
+    if (!box) return;
+    var text = document.getElementById('details_text'),
+        file = box.querySelector('[data-desc-file]'),
+        note = box.querySelector('[data-desc-note]'),
+        button = box.querySelector('[data-desc-insert]');
+    button.addEventListener('click', function () {
+        if (!file.files.length) { note.textContent = 'Choose a picture first.'; return; }
+        var form = text.form, data = new FormData();
+        data.append('image', file.files[0]);
+        data.append('slug', (form.querySelector('[name=slug]') || {}).value || '');
+        data.append('_token', form.querySelector('[name=_token]').value);
+        button.disabled = true;
+        note.textContent = 'Uploading...';
+        fetch(box.dataset.upload, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+            .then(function (response) {
+                return response.json().then(function (json) {
+                    if (!response.ok) throw new Error(json.errors && json.errors.image ? json.errors.image[0] : (json.message || 'Upload failed.'));
+                    return json;
+                });
+            })
+            .then(function (json) {
+                var side = box.querySelector('[data-desc-side]').value,
+                    line = '[image' + (side ? ' ' + side : '') + ': ' + json.path + ']',
+                    at = text.selectionStart || 0,
+                    start = text.value.lastIndexOf('\n', at - 1) + 1;
+                text.value = text.value.slice(0, start) + line + '\n' + text.value.slice(start);
+                text.focus();
+                text.selectionStart = text.selectionEnd = start + line.length + 1;
+                file.value = '';
+                note.textContent = 'Picture added. Type the text for beside it on the lines below, then save the product.';
+            })
+            .catch(function (error) { note.textContent = error.message; })
+            .finally(function () { button.disabled = false; });
+    });
+})();
+</script>
 @endsection

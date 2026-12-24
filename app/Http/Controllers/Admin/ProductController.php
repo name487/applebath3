@@ -11,6 +11,7 @@ use App\Models\Setting;
 use App\Models\Subcategory;
 use App\Support\ImageUploader;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -91,6 +92,22 @@ class ProductController extends Controller
     /**
      * Delete a product. Past orders keep their own copy of the product's name and price.
      */
+    /**
+     * Upload a picture for a product's Description tab. The form puts it into the text
+     * as an [image: ...] line, so it shows beside the lines that follow it.
+     */
+    public function descriptionImage(Request $request): JsonResponse
+    {
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpeg,png,webp', 'max:4096'],
+            'slug' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        $path = ImageUploader::store($request->file('image'), 'descriptions', $request->input('slug') ?: 'description');
+
+        return response()->json(['path' => $path, 'url' => asset($path)]);
+    }
+
     public function destroy(Product $product): RedirectResponse
     {
         $product->delete();
