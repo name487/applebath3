@@ -140,7 +140,7 @@
             </div>
 
             <div class="panel on" id="panel-desc">
-                <p id="descTab"></p>
+                <div id="descTab"></div>
                 <div id="optionList"></div>
             </div>
 
@@ -276,7 +276,9 @@
                 return (s.label ? s.label + ': ' : '') + dim(s);
             }).join(' | ');
         $('dim').hidden = !p.sizes.length;
-        $('desc').textContent = $('descTab').textContent = desc;
+        $('desc').textContent = desc;
+        /* the Description tab shows the product's longer description when it has one */
+        $('descTab').innerHTML = details.about ? rich(details.about) : '<p>' + esc(desc) + '</p>';
         if (grouped) hydroSplit();
 
         /* Small top view of a tub showing roughly where each package's jets sit (an approximation) */
@@ -407,11 +409,11 @@
             return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
         }).join('');
 
-        /* FAQ: the warranty question for this product first, then the questions set in the admin panel */
-        $('panel-faq').innerHTML = [{
+        /* FAQ: this product's questions, then the warranty question, then the general questions (all set in the admin panel) */
+        $('panel-faq').innerHTML = (details.faq || []).concat([{
             question: 'What warranty do I get?',
             answer: warranty ? details.warranty.join(', ') + '.' : page.noWarranty
-        }].concat(page.faq).map(function(f) {
+        }], page.faq).map(function(f) {
             return '<details class="faq"><summary>' + esc(f.question) + '</summary><p>' + esc(f.answer) + '</p></details>';
         }).join('');
         $('warrantyOn').innerHTML = details.warranty.map(function(line) {
@@ -421,17 +423,20 @@
         $('warrantyOn').hidden = !warranty;
         $('warrantyOff').hidden = warranty;
 
-        /* Care tab: "# " starts a heading, "- " a bullet point, other lines are paragraphs */
+        /* Text written in the admin panel: "# " starts a heading, "- " a bullet point, other lines are paragraphs */
+        function rich(text) {
+            return String(text || '').split(/\r?\n/).reduce(function(html, line) {
+                line = line.trim();
+                if (!line) return html;
+                var item = /^- /.test(line), open = /<ul>$/.test(html) || /<\/li>$/.test(html);
+                if (!item && open) html += '</ul>';
+                if (/^# /.test(line)) return html + '<h3>' + esc(line.slice(2)) + '</h3>';
+                if (item) return html + (open ? '' : '<ul>') + '<li>' + esc(line.slice(2)) + '</li>';
+                return html + '<p>' + esc(line) + '</p>';
+            }, '').replace(/(<\/li>)$/, '$1</ul>');
+        }
         var care = details.care === null ? '' : CARE_TEXTS[details.care] || '';
-        $('panel-care').innerHTML = care.split(/\r?\n/).reduce(function(html, line) {
-            line = line.trim();
-            if (!line) return html;
-            var item = /^- /.test(line), open = /<ul>$/.test(html) || /<\/li>$/.test(html);
-            if (!item && open) html += '</ul>';
-            if (/^# /.test(line)) return html + '<h3>' + esc(line.slice(2)) + '</h3>';
-            if (item) return html + (open ? '' : '<ul>') + '<li>' + esc(line.slice(2)) + '</li>';
-            return html + '<p>' + esc(line) + '</p>';
-        }, '').replace(/(<\/li>)$/, '$1</ul>');
+        $('panel-care').innerHTML = rich(care);
 
         /* feature table: the best package first, the plain tub last */
         if (packs.length > 1) {
@@ -457,7 +462,7 @@
                     }).join('') + '</tr>';
                 }).join('');
         }
-        $('tabCompare').hidden = packs.length < 2;
+        $('tabCompare').hidden = packs.length < 2 || details.compare === false;
         $('tabCare').hidden = !care;
 
         $('ptabs').onclick = function(e) {

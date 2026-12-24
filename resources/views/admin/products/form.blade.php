@@ -99,16 +99,11 @@
         </section>
 
         <section class="card">
-            <h2>Sizes and specifications</h2>
+            <h2>Sizes and search</h2>
             <div class="field">
                 <label for="sizes_text">Sizes</label>
                 <textarea id="sizes_text" name="sizes_text" class="code" rows="3" placeholder="1380 x 770 x 385 | 4.5' x 2.5' | Rio-I">{{ old('sizes_text', $sizesText) }}</textarea>
                 <div class="hint">One size per line: size in mm | size in feet | name of the size. Feet and name are optional.</div>
-            </div>
-            <div class="field">
-                <label for="specs_text">Specifications</label>
-                <textarea id="specs_text" name="specs_text" class="code" rows="5" placeholder="Model code: A0001">{{ old('specs_text', $specsText) }}</textarea>
-                <div class="hint">One per line, as Name: value.</div>
             </div>
             <div class="field">
                 <label for="tags_text">Search words</label>
@@ -148,64 +143,126 @@
 
         @php
             $colorsMode = old('colors_mode', $product->colors === null ? 'category' : ($product->colors === [] ? 'none' : 'custom'));
-            $pickedColors = old('colors', $product->colors ?? []);
             $defaultColors = $categoryColors[$product->category?->slug ?? ''] ?? [];
+            $pickedColors = old('colors', $colorsMode === 'category' ? $defaultColors : ($product->colors ?? []));
             $warranty = old('warranty', $product->warranty ?? 'none');
+            $productFaq = old('faq', $product->faq ?? []);
+            $productFaq[] = ['question' => '', 'answer' => ''];
         @endphp
-        <section class="card">
-            <h2>Product page</h2>
-            <div class="row2">
-                <div class="field">
-                    <label>Colours</label>
-                    <label class="check"><input type="radio" name="colors_mode" value="category" @checked($colorsMode === 'category')>
-                        The category's colours{{ $defaultColors ? ' ('.implode(', ', $defaultColors).')' : ' (none set)' }}</label>
-                    <label class="check" style="margin-top:6px"><input type="radio" name="colors_mode" value="custom" @checked($colorsMode === 'custom')> Choose for this product:</label>
-                    <div class="checks" style="margin:6px 0 0 24px">
-                        @foreach ($swatches as $swatch)
-                            <label><input type="checkbox" name="colors[]" value="{{ $swatch['name'] }}" @checked(in_array($swatch['name'], $pickedColors, true))>
-                                <span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--line-strong);background:{{ $swatch['hex'] }}"></span> {{ $swatch['name'] }}</label>
-                        @endforeach
-                    </div>
-                    <label class="check" style="margin-top:6px"><input type="radio" name="colors_mode" value="none" @checked($colorsMode === 'none')> No colour choice (fixed finish)</label>
-                    <div class="hint">Colours and category defaults are set under <a href="{{ route('admin.product-page.edit') }}">Product page settings</a>.</div>
-                </div>
-                <div class="field">
-                    <label for="warranty">Warranty</label>
-                    <select id="warranty" name="warranty">
-                        <option value="standard" @selected($warranty === 'standard')>Standard warranty (from Product page settings)</option>
-                        <option value="custom" @selected($warranty === 'custom')>Warranty for this product only</option>
-                        <option value="none" @selected($warranty === 'none')>As stated in the quotation or invoice</option>
-                    </select>
-                    <textarea name="warranty_lines" rows="3" maxlength="1000" style="margin-top:8px" placeholder="One line per item, e.g. 10 years on body">{{ old('warranty_lines', $product->warranty_lines) }}</textarea>
-                    <div class="hint">The lines are used only for "Warranty for this product only". The standard warranty also shows the warranty strip under the price.</div>
-                </div>
+        <section class="card" id="colours">
+            <h2>Colours</h2>
+            <div class="checks" style="flex-direction:column;gap:8px">
+                <label class="check"><input type="radio" name="colors_mode" value="category" @checked($colorsMode === 'category')>
+                    The category's colours{{ $defaultColors ? ' ('.implode(', ', $defaultColors).')' : ' (none set)' }}</label>
+                <label class="check"><input type="radio" name="colors_mode" value="custom" @checked($colorsMode === 'custom')> Choose colours for this product</label>
+                <label class="check"><input type="radio" name="colors_mode" value="none" @checked($colorsMode === 'none')> No colour choice (fixed finish)</label>
             </div>
-            <div class="field">
-                <label for="care_text">Care instructions <span class="hint">(optional: shows a Care tab)</span></label>
-                <textarea id="care_text" name="care_text" rows="6" maxlength="5000" class="code" placeholder="# Cleaning&#10;- Use a mild soap and a soft cloth.&#10;A line without # or - is a paragraph.">{{ old('care_text', $product->care_text) }}</textarea>
-                <div class="hint">Start a line with "# " for a heading and "- " for a bullet point.</div>
+            <div class="checks colour-picks" style="margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)" data-category-colors="{{ json_encode($defaultColors) }}">
+                @foreach ($swatches as $swatch)
+                    <label><input type="checkbox" name="colors[]" value="{{ $swatch['name'] }}" @checked(in_array($swatch['name'], $pickedColors, true))>
+                        <span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);background:{{ $swatch['hex'] }}"></span> {{ $swatch['name'] }}</label>
+                @endforeach
+            </div>
+            <div class="hint">Ticking a colour switches to "Choose colours for this product". Add colours, and set each category's colours, under <a href="{{ route('admin.product-page.edit') }}">Product page settings</a>.</div>
+        </section>
+
+        <section class="card" id="tabs">
+            <h2>Tabs on the product page</h2>
+            <p class="hint" style="margin:-6px 0 16px">What each tab under the product shows. In the long texts, start a line with "# " for a heading and "- " for a bullet point.</p>
+
+            <div class="tab-edit">
+                <h3>Description</h3>
+                <textarea id="details_text" name="details_text" rows="6" maxlength="10000" class="code" placeholder="# Designed for comfort&#10;A longer description of the product.&#10;- Reinforced with fibre layers&#10;- Ergonomic backrest">{{ old('details_text', $product->details_text) }}</textarea>
+                <div class="hint">Leave empty to show the short description from Basics. The A Series card is added below it for products with that option set.</div>
             </div>
 
-            <div class="field">
-                <label>Option pictures</label>
-                @if ($optionBoxes)
-                    <div class="hint" style="margin:0 0 8px">The picture shown when a customer picks that choice. Without one, the main photo is shown.</div>
-                    <div class="images">
-                        @foreach ($optionBoxes as $key => $label)
-                            @php($picture = $product->variation_images[$key] ?? null)
-                            <figure>
-                                @if ($picture)<img src="{{ asset($picture) }}" alt="">@else<div style="height:110px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">No picture</div>@endif
-                                <figcaption class="small"><b>{{ $label }}</b></figcaption>
-                                <input type="file" name="variation_new[{{ $key }}]" accept="image/jpeg,image/png,image/webp" style="margin-top:6px">
-                                @if ($picture)<label class="check small" style="margin-top:6px"><input type="checkbox" name="variation_remove[]" value="{{ $key }}"> Remove</label>@endif
-                            </figure>
-                        @endforeach
+            <div class="tab-edit">
+                <h3>Additional Information</h3>
+                <textarea id="specs_text" name="specs_text" class="code" rows="6" placeholder="Model code: A0001&#10;Material: 100% virgin acrylic">{{ old('specs_text', $specsText) }}</textarea>
+                <div class="hint">One per line, as Name: value. The tab also lists the category, sizes, colours and option set automatically.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>FAQ</h3>
+                <div class="hint" style="margin:0 0 10px">Questions about this product, shown first. "What warranty do I get?" and the general questions from <a href="{{ route('admin.product-page.edit') }}">Product page settings</a> follow. Clear a question and its answer to remove it.</div>
+                @foreach ($productFaq as $index => $item)
+                    <div class="row2" style="margin-bottom:10px">
+                        <input type="text" name="faq[{{ $index }}][question]" maxlength="200" value="{{ $item['question'] }}" placeholder="{{ $loop->last ? 'Add a question…' : 'Question' }}" aria-label="Question {{ $index + 1 }}">
+                        <textarea name="faq[{{ $index }}][answer]" rows="2" maxlength="1000" placeholder="Answer" aria-label="Answer {{ $index + 1 }}" style="min-height:44px">{{ $item['answer'] }}</textarea>
                     </div>
-                @else
-                    <div class="hint" style="margin:0">Choose an option set under Prices and save. Then you can add a picture for each choice here.</div>
-                @endif
+                @endforeach
+            </div>
+
+            <div class="tab-edit">
+                <h3>Comparison</h3>
+                <input type="hidden" name="show_comparison" value="0">
+                <label class="check"><input type="checkbox" name="show_comparison" value="1" @checked(old('show_comparison', $product->show_comparison ?? true))> Show the Comparison tab</label>
+                <div class="hint">A table of the choices in the product's option set and their features.
+                    @if ($product->series)
+                        Edit the features in <a href="{{ route('admin.option-sets.edit', \App\Models\OptionSet::where('slug', $product->series[0])->value('id') ?? 0) }}">{{ $series[$product->series[0]]['name'] ?? 'the option set' }}</a>.
+                    @else
+                        This product has no option set, so the tab is not shown.
+                    @endif
+                </div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Warranty</h3>
+                <select id="warranty" name="warranty" style="max-width:520px">
+                    <option value="standard" @selected($warranty === 'standard')>Standard warranty (from Product page settings)</option>
+                    <option value="custom" @selected($warranty === 'custom')>Warranty for this product only</option>
+                    <option value="none" @selected($warranty === 'none')>As stated in the quotation or invoice</option>
+                </select>
+                <textarea name="warranty_lines" id="warranty_lines" rows="3" maxlength="1000" style="margin-top:8px" placeholder="One line per item, e.g. 10 years on body" @if ($warranty !== 'custom') hidden @endif>{{ old('warranty_lines', $product->warranty_lines) }}</textarea>
+                <div class="hint">The standard warranty also shows the warranty strip under the price.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Care <span class="hint">(optional: shows a Care tab)</span></h3>
+                <textarea id="care_text" name="care_text" rows="6" maxlength="5000" class="code" placeholder="# Cleaning&#10;- Use a mild soap and a soft cloth.&#10;A line without # or - is a paragraph.">{{ old('care_text', $product->care_text) }}</textarea>
             </div>
         </section>
+
+        <section class="card">
+            <h2>Option pictures</h2>
+            @if ($optionBoxes)
+                <div class="hint" style="margin:-6px 0 10px">The picture shown when a customer picks that choice. Without one, the main photo is shown.</div>
+                <div class="images">
+                    @foreach ($optionBoxes as $key => $label)
+                        @php($picture = $product->variation_images[$key] ?? null)
+                        <figure>
+                            @if ($picture)<img src="{{ asset($picture) }}" alt="">@else<div style="height:110px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">No picture</div>@endif
+                            <figcaption class="small"><b>{{ $label }}</b></figcaption>
+                            <input type="file" name="variation_new[{{ $key }}]" accept="image/jpeg,image/png,image/webp" style="margin-top:6px">
+                            @if ($picture)<label class="check small" style="margin-top:6px"><input type="checkbox" name="variation_remove[]" value="{{ $key }}"> Remove</label>@endif
+                        </figure>
+                    @endforeach
+                </div>
+            @else
+                <div class="hint" style="margin:0">Choose an option set under Prices and save. Then you can add a picture for each choice here.</div>
+            @endif
+        </section>
+
+        <script>
+            (function() {
+                var form = document.currentScript.closest('form'),
+                    picks = form.querySelector('.colour-picks'),
+                    defaults = JSON.parse(picks.dataset.categoryColors || '[]'),
+                    mode = function(value) { return form.querySelector('input[name="colors_mode"][value="' + value + '"]'); };
+                /* ticking a colour means "choose for this product" */
+                picks.addEventListener('change', function() { mode('custom').checked = true; });
+                form.querySelectorAll('input[name="colors_mode"]').forEach(function(radio) {
+                    radio.addEventListener('change', function() {
+                        picks.querySelectorAll('input').forEach(function(box) {
+                            if (radio.value === 'category') box.checked = defaults.indexOf(box.value) > -1;
+                            if (radio.value === 'none') box.checked = false;
+                        });
+                    });
+                });
+                var warranty = form.querySelector('#warranty'), lines = form.querySelector('#warranty_lines');
+                warranty.addEventListener('change', function() { lines.hidden = warranty.value !== 'custom'; if (!lines.hidden) lines.focus(); });
+            })();
+        </script>
 
         <section class="card">
             <h2>Packed size for delivery</h2>

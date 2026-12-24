@@ -254,3 +254,9 @@ body.pdp, .pdp .header { background: #fff; }
     padding: 24px 20px;
   }
 }
+/* long texts written in the admin panel (Description and Care tabs) */
+.pdp #descTab, .pdp #panel-care { max-width: 860px; margin: 0 auto; text-align: left; }
+.pdp #descTab h3:first-child, .pdp #panel-care h3:first-child { margin-top: 0; }
+.pdp #descTab p, .pdp #panel-care p { margin: 0 0 10px; }
+.pdp #descTab ul, .pdp #panel-care ul { list-style: disc; padding-left: 22px; margin: 4px 0 14px; }
+.pdp #descTab li, .pdp #panel-care li { margin: 4px 0; }

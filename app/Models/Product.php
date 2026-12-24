@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
     'description', 'specs', 'tags', 'prices', 'is_active', 'position',
     'ship_weight', 'ship_length', 'ship_breadth', 'ship_height',
     'colors', 'warranty', 'warranty_lines', 'care_text', 'variation_images',
+    'details_text', 'faq', 'show_comparison',
 ])]
 class Product extends Model
 {
@@ -53,6 +54,8 @@ class Product extends Model
             'ship_weight' => 'float',
             'colors' => 'array',
             'variation_images' => 'array',
+            'faq' => 'array',
+            'show_comparison' => 'boolean',
             'ship_length' => 'integer',
             'ship_breadth' => 'integer',
             'ship_height' => 'integer',

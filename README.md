@@ -240,7 +240,7 @@ Everything on a product page is set in the admin panel:
 
 | Where | What |
 | --- | --- |
-| **Products** | Name, description, prices, sizes, specifications, photos, colours (the category's, the product's own, or none), warranty (standard, the product's own, or as in the quotation), care instructions (shows a Care tab) and a picture for each option choice |
+| **Products** | Name, short description, prices, sizes, photos, colours (the category's, the product's own, or none), a picture for each option choice, and the tabs under the product: **Description** (a longer text), **Additional Information** (specifications), **FAQ** (questions for this product, shown before the general ones), **Comparison** (shown or hidden), **Warranty** (standard, the product's own, or as in the quotation) and **Care** (shows a Care tab). In the long texts a line starting with `# ` is a heading and `- ` a bullet point |
 | **Option sets** | The choices products offer, such as the A Series packages, faucet option and steam generator models: each choice's name, features and which of the product's prices it uses, the heading above the choices and the A Series intro card. A product picks its set under Prices. Add new choices at the end of a set so carts already filled keep their choice |
 | **Product page** | The notes under the price and option pictures, the standard warranty, the four-line strip under the buttons, the FAQ, the colours with their swatches, and each category's colours |
 

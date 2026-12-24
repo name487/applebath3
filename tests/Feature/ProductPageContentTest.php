@@ -216,4 +216,37 @@ class ProductPageContentTest extends TestCase
             ->assertDontSee('15 years on frame')
             ->assertDontSee('No payment is taken online');
     }
+
+    public function test_each_tab_can_be_filled_in_on_the_product(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $rio = Product::where('slug', 'rio')->sole();
+
+        $this->get(route('admin.products.edit', $rio))
+            ->assertSee('Tabs on the product page')
+            ->assertSeeInOrder(['Description', 'Additional Information', 'FAQ', 'Comparison', 'Warranty', 'Care']);
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, [
+            'details_text' => "# Built to last\n- Fibre reinforced",
+            'specs_text' => "Material: Acrylic\nModel code: RIO",
+            'faq' => [
+                ['question' => 'Does Rio fit a 5 ft bathroom?', 'answer' => 'Yes, the 1500 mm size does.'],
+                ['question' => '', 'answer' => ''],
+            ],
+            'show_comparison' => '0',
+        ]))->assertSessionHasNoErrors();
+
+        $details = $this->globals()['PRODUCT_DETAILS']['rio'];
+        $this->assertSame("# Built to last\n- Fibre reinforced", $details['about']);
+        $this->assertSame([['question' => 'Does Rio fit a 5 ft bathroom?', 'answer' => 'Yes, the 1500 mm size does.']], $details['faq']);
+        $this->assertFalse($details['compare']);
+        $this->assertSame(['Material' => 'Acrylic', 'Model code' => 'RIO'], $rio->fresh()->specs);
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['faq' => [['question' => 'Only a question', 'answer' => '']]]))
+            ->assertSessionHasErrors('faq.0.answer');
+
+        $this->put(route('admin.products.update', $rio), $this->productForm($rio))->assertSessionHasNoErrors();
+        $this->assertCount(1, $rio->fresh()->faq, 'fields left out keep their values');
+        $this->assertFalse($rio->fresh()->show_comparison);
+    }
 }

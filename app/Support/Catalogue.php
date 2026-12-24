@@ -108,6 +108,9 @@ class Catalogue
                 },
                 'strip' => $product->warranty === 'standard' ? 'warranty' : 'general',
                 'care' => null,
+                'about' => (string) $product->details_text,
+                'faq' => array_values($product->faq ?? []),
+                'compare' => $product->show_comparison,
             ];
 
             if (filled($product->care_text)) {

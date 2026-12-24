@@ -78,6 +78,14 @@ class SaveProductRequest extends FormRequest
             'warranty' => $this->input('warranty', $current?->warranty ?? 'none'),
             'warranty_lines' => $this->input('warranty_lines', $current?->warranty_lines),
             'care_text' => $this->input('care_text', $current?->care_text),
+            'details_text' => $this->input('details_text', $current?->details_text),
+            'faq' => $this->has('faq')
+                ? collect((array) $this->input('faq'))
+                    ->filter(fn ($row) => filled($row['question'] ?? null) || filled($row['answer'] ?? null))
+                    ->values()
+                    ->all()
+                : ($current?->faq ?? []),
+            'show_comparison' => $this->has('show_comparison') ? $this->boolean('show_comparison') : ($current?->show_comparison ?? true),
         ]);
     }
 
@@ -163,6 +171,11 @@ class SaveProductRequest extends FormRequest
             'warranty' => ['required', Rule::in(['standard', 'custom', 'none'])],
             'warranty_lines' => ['nullable', 'required_if:warranty,custom', 'string', 'max:1000'],
             'care_text' => ['nullable', 'string', 'max:5000'],
+            'details_text' => ['nullable', 'string', 'max:10000'],
+            'faq' => ['array', 'max:20'],
+            'faq.*.question' => ['required', 'string', 'max:200'],
+            'faq.*.answer' => ['required', 'string', 'max:1000'],
+            'show_comparison' => ['boolean'],
             'variation_new' => ['array', 'max:30'],
             'variation_new.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'variation_remove' => ['array'],
@@ -184,6 +197,8 @@ class SaveProductRequest extends FormRequest
             'slug.regex' => 'The web address may use only lowercase letters, numbers and hyphens.',
             'warranty_lines.required_if' => 'Write the warranty, one line per item, or choose another warranty option.',
             'colors.*.in' => 'Choose colours from the list. Add new colours under Product page settings.',
+            'faq.*.question.required' => 'Each FAQ needs a question and an answer.',
+            'faq.*.answer.required' => 'Each FAQ needs a question and an answer.',
         ];
     }
 
