@@ -134,8 +134,9 @@ class ProductController extends Controller
             'colors' => match ($data['colors_mode']) {
                 'category' => null,
                 'none' => [],
-                default => array_values(array_unique($data['colors'])),
+                default => array_values(array_unique([...$data['colors'], ...$this->addColors($data['new_colors'])])),
             },
+            'comparison' => $data['comparison'] ?? null,
             'warranty' => $data['warranty'],
             'warranty_lines' => $data['warranty'] === 'custom' ? trim((string) $data['warranty_lines']) : null,
             'care_text' => filled($data['care_text'] ?? null) ? trim($data['care_text']) : null,
@@ -148,6 +149,36 @@ class ProductController extends Controller
             'ship_breadth' => $data['ship_breadth'] ?? null,
             'ship_height' => $data['ship_height'] ?? null,
         ];
+    }
+
+    /**
+     * Add colours typed on the product form to the colour list (Product page settings),
+     * so other products can pick them too. Returns their names, which this product gets.
+     *
+     * @param  list<array{name: string, hex: string}>  $colors
+     * @return list<string>
+     */
+    private function addColors(array $colors): array
+    {
+        if ($colors === []) {
+            return [];
+        }
+
+        $settings = Setting::group('colors');
+        $known = collect($settings['swatches'])->pluck('name')->map(fn ($name) => mb_strtolower($name))->all();
+
+        foreach ($colors as $color) {
+            if (! in_array(mb_strtolower(trim($color['name'])), $known, true)) {
+                $settings['swatches'][] = ['name' => trim($color['name']), 'hex' => strtolower($color['hex'])];
+                $known[] = mb_strtolower(trim($color['name']));
+            }
+        }
+
+        Setting::put('colors', $settings);
+
+        return array_map(fn (array $color): string => collect($settings['swatches'])->first(
+            fn (array $swatch) => mb_strtolower($swatch['name']) === mb_strtolower(trim($color['name']))
+        )['name'], $colors);
     }
 
     /**

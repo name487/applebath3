@@ -42,7 +42,21 @@ class SaveProductRequest extends FormRequest
         $specs = [];
         $badSpecs = [];
 
-        foreach ($lines($this->input('specs_text')) as $line) {
+        // the form sends specification rows; older forms and tests send "Name: value" lines
+        if ($this->has('spec_rows')) {
+            foreach ((array) $this->input('spec_rows') as $row) {
+                $name = trim((string) ($row['name'] ?? ''));
+                $value = trim((string) ($row['value'] ?? ''));
+
+                if ($name !== '' && $value !== '') {
+                    $specs[$name] = $value;
+                } elseif ($name !== '' || $value !== '') {
+                    $badSpecs[] = $name.$value;
+                }
+            }
+        }
+
+        foreach ($this->has('spec_rows') ? [] : $lines($this->input('specs_text')) as $line) {
             if (! str_contains($line, ':')) {
                 $badSpecs[] = $line;
 
@@ -76,7 +90,11 @@ class SaveProductRequest extends FormRequest
                 default => 'custom',
             }),
             'warranty' => $this->input('warranty', $current?->warranty ?? 'none'),
-            'warranty_lines' => $this->input('warranty_lines', $current?->warranty_lines),
+            'warranty_lines' => $this->has('warranty_rows')
+                ? implode("\n", array_filter(array_map('trim', (array) $this->input('warranty_rows')), 'strlen'))
+                : $this->input('warranty_lines', $current?->warranty_lines),
+            'comparison' => $this->has('comparison') ? self::comparisonTable((array) $this->input('comparison')) : $current?->comparison,
+            'new_colors' => collect((array) $this->input('new_colors', []))->filter(fn ($row) => filled($row['name'] ?? null))->values()->all(),
             'care_text' => $this->input('care_text', $current?->care_text),
             'details_text' => $this->input('details_text', $current?->details_text),
             'faq' => $this->has('faq')
@@ -87,6 +105,36 @@ class SaveProductRequest extends FormRequest
                 : ($current?->faq ?? []),
             'show_comparison' => $this->has('show_comparison') ? $this->boolean('show_comparison') : ($current?->show_comparison ?? true),
         ]);
+    }
+
+    /**
+     * Tidy the comparison table from the form: drop empty columns and rows, keep one value per
+     * column. Null when nothing is left, so the option set's table is used.
+     *
+     * @param  array<string, mixed>  $table
+     * @return array{columns: list<string>, rows: list<array{feature: string, values: list<string>}>}|null
+     */
+    private static function comparisonTable(array $table): ?array
+    {
+        $columns = array_map(fn ($column) => trim((string) $column), (array) ($table['columns'] ?? []));
+        $keep = array_keys(array_filter($columns, 'strlen'));
+
+        $rows = [];
+
+        foreach ((array) ($table['rows'] ?? []) as $row) {
+            $feature = trim((string) ($row['feature'] ?? ''));
+            $values = array_map(fn (int $index) => trim((string) (($row['values'] ?? [])[$index] ?? '')), $keep);
+
+            if ($feature !== '' || array_filter($values, 'strlen')) {
+                $rows[] = ['feature' => $feature, 'values' => $values];
+            }
+        }
+
+        if ($keep === [] || $rows === []) {
+            return null;
+        }
+
+        return ['columns' => array_values(array_intersect_key($columns, array_flip($keep))), 'rows' => $rows];
     }
 
     /**
@@ -167,7 +215,10 @@ class SaveProductRequest extends FormRequest
             'is_active' => ['boolean'],
             'colors_mode' => ['required', Rule::in(['category', 'custom', 'none'])],
             'colors' => ['array', 'max:20'],
-            'colors.*' => ['string', Rule::in(collect(Setting::group('colors')['swatches'])->pluck('name')->all())],
+            'colors.*' => ['string', Rule::in([
+                ...collect(Setting::group('colors')['swatches'])->pluck('name')->all(),
+                ...collect($this->input('new_colors', []))->pluck('name')->map(fn ($name) => trim((string) $name))->all(),
+            ])],
             'warranty' => ['required', Rule::in(['standard', 'custom', 'none'])],
             'warranty_lines' => ['nullable', 'required_if:warranty,custom', 'string', 'max:1000'],
             'care_text' => ['nullable', 'string', 'max:5000'],
@@ -176,6 +227,16 @@ class SaveProductRequest extends FormRequest
             'faq.*.question' => ['required', 'string', 'max:200'],
             'faq.*.answer' => ['required', 'string', 'max:1000'],
             'show_comparison' => ['boolean'],
+            'comparison' => ['nullable', 'array'],
+            'comparison.columns' => ['required_with:comparison', 'array', 'min:1', 'max:8'],
+            'comparison.columns.*' => ['string', 'max:60'],
+            'comparison.rows' => ['required_with:comparison', 'array', 'min:1', 'max:40'],
+            'comparison.rows.*.feature' => ['required', 'string', 'max:120'],
+            'comparison.rows.*.values' => ['array'],
+            'comparison.rows.*.values.*' => ['nullable', 'string', 'max:120'],
+            'new_colors' => ['array', 'max:10'],
+            'new_colors.*.name' => ['required', 'string', 'max:30'],
+            'new_colors.*.hex' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'variation_new' => ['array', 'max:30'],
             'variation_new.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'variation_remove' => ['array'],
@@ -191,7 +252,8 @@ class SaveProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'bad_specs.max' => 'Write each specification as "Name: value", one per line.',
+            'bad_specs.max' => 'Each specification needs a name and a value.',
+            'new_colors.*.hex.regex' => 'Pick the new colour with the colour box.',
             'sizes.*.mm.required' => 'Each size line needs the size in mm first.',
             'prices.*.min' => 'Prices must be whole rupees above 0.',
             'slug.regex' => 'The web address may use only lowercase letters, numbers and hyphens.',

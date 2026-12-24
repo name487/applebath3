@@ -249,4 +249,52 @@ class ProductPageContentTest extends TestCase
         $this->assertCount(1, $rio->fresh()->faq, 'fields left out keep their values');
         $this->assertFalse($rio->fresh()->show_comparison);
     }
+
+    public function test_details_are_added_row_by_row_with_a_comparison_table_and_new_colours(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $tray = Product::where('series', '[]')->firstOrFail();
+
+        $this->get(route('admin.products.edit', $tray))->assertSee('+ Add row')->assertSee('+ Add column')->assertSee('Add a new colour');
+
+        $this->put(route('admin.products.update', $tray), $this->productForm($tray, [
+            'spec_rows' => [['name' => 'Material', 'value' => 'Acrylic'], ['name' => 'Thickness', 'value' => '8 mm'], ['name' => '', 'value' => '']],
+            'warranty' => 'custom',
+            'warranty_rows' => ['10 years on body', '', '1 year on fittings'],
+            'comparison' => [
+                'columns' => ['900 mm', '', '1200 mm'],
+                'rows' => [
+                    ['feature' => 'Anti-skid', 'values' => ['Yes', 'ignored', 'Yes']],
+                    ['feature' => 'Weight', 'values' => ['12 kg', '', '16 kg']],
+                    ['feature' => '', 'values' => ['', '', '']],
+                ],
+            ],
+            'colors_mode' => 'custom',
+            'colors' => ['White'],
+            'new_colors' => [['name' => 'Champagne Gold', 'hex' => '#D4B483'], ['name' => '', 'hex' => '#cccccc']],
+        ]))->assertSessionHasNoErrors();
+
+        $tray->refresh();
+        $this->assertSame(['Material' => 'Acrylic', 'Thickness' => '8 mm'], $tray->specs);
+        $this->assertSame("10 years on body\n1 year on fittings", $tray->warranty_lines);
+        $this->assertSame([
+            'columns' => ['900 mm', '1200 mm'],
+            'rows' => [['feature' => 'Anti-skid', 'values' => ['Yes', 'Yes']], ['feature' => 'Weight', 'values' => ['12 kg', '16 kg']]],
+        ], $tray->comparison);
+        $this->assertSame(['White', 'Champagne Gold'], $tray->colors);
+        $this->assertContains(['name' => 'Champagne Gold', 'hex' => '#d4b483'], Setting::group('colors')['swatches']);
+
+        $details = $this->globals()['PRODUCT_DETAILS'][$tray->slug];
+        $this->assertSame(['900 mm', '1200 mm'], $details['compareTable']['columns']);
+        $this->assertSame(['10 years on body', '1 year on fittings'], $details['warranty']);
+
+        $this->put(route('admin.products.update', $tray), $this->productForm($tray, ['spec_rows' => [['name' => 'Material', 'value' => '']]]))
+            ->assertSessionHasErrors('bad_specs');
+        $this->put(route('admin.products.update', $tray), $this->productForm($tray, ['comparison' => ['columns' => ['A'], 'rows' => [['feature' => '', 'values' => ['Yes']]]]]))
+            ->assertSessionHasErrors('comparison.rows.0.feature');
+
+        $this->put(route('admin.products.update', $tray), $this->productForm($tray, ['comparison' => ['columns' => ['', ''], 'rows' => [['feature' => '', 'values' => ['', '']]]]]))
+            ->assertSessionHasNoErrors();
+        $this->assertNull($tray->fresh()->comparison, 'an empty table falls back to the option set');
+    }
 }

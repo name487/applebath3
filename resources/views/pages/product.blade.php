@@ -438,8 +438,21 @@
         var care = details.care === null ? '' : CARE_TEXTS[details.care] || '';
         $('panel-care').innerHTML = rich(care);
 
-        /* feature table: the best package first, the plain tub last */
-        if (packs.length > 1) {
+        /* a comparison table filled in on the product in the admin panel comes first */
+        var own = details.compareTable;
+        if (own && own.columns && own.columns.length) {
+            $('compareTable').innerHTML = '<tr><th>Feature</th>' + own.columns.map(function(c) {
+                    return '<th>' + esc(c) + '</th>';
+                }).join('') + '</tr>' +
+                own.rows.map(function(r) {
+                    return '<tr><th>' + esc(r.feature) + '</th>' + own.columns.map(function(c, i) {
+                        var v = (r.values || [])[i] || '';
+                        return /^(yes|✓|y)$/i.test(v) ? '<td class="yes">✓</td>' : /^(no|-|n)?$/i.test(v) ? '<td>-</td>' : '<td>' + esc(v) + '</td>';
+                    }).join('') + '</tr>';
+                }).join('');
+        }
+        /* otherwise the option set's features: the best package first, the plain tub last */
+        else if (packs.length > 1) {
             var cols = grouped ? packs.filter(function(k) {
                     return k[2] > 0;
                 }).reverse().concat([
@@ -462,7 +475,7 @@
                     }).join('') + '</tr>';
                 }).join('');
         }
-        $('tabCompare').hidden = packs.length < 2 || details.compare === false;
+        $('tabCompare').hidden = details.compare === false || !(own && own.columns && own.columns.length) && packs.length < 2;
         $('tabCare').hidden = !care;
 
         $('ptabs').onclick = function(e) {

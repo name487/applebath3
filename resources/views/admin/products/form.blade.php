@@ -112,6 +112,223 @@
             </div>
         </section>
 
+        @php
+            $colorsMode = old('colors_mode', $product->colors === null ? 'category' : ($product->colors === [] ? 'none' : 'custom'));
+            $defaultColors = $categoryColors[$product->category?->slug ?? ''] ?? [];
+            $pickedColors = old('colors', $colorsMode === 'category' ? $defaultColors : ($product->colors ?? []));
+            $warranty = old('warranty', $product->warranty ?? 'none');
+            $specRows = old('spec_rows', collect($product->specs ?? [])->map(fn ($value, $name) => ['name' => $name, 'value' => $value])->values()->all()) ?: [['name' => '', 'value' => '']];
+            $faqRows = old('faq', $product->faq ?? []) ?: [['question' => '', 'answer' => '']];
+            $warrantyRows = old('warranty_rows', array_values(array_filter(preg_split('/\R/', (string) $product->warranty_lines)))) ?: [''];
+            $comparison = old('comparison', $product->comparison) ?: ['columns' => ['', ''], 'rows' => [['feature' => '', 'values' => ['', '']]]];
+        @endphp
+        <section class="card" id="tabs">
+            <h2>Tabs on the product page</h2>
+            <p class="hint" style="margin:-6px 0 16px">What each tab under the product shows: Description, Additional Information, FAQ, Comparison, Warranty and Care. Use "+ Add" to add as many rows as you need.</p>
+
+            <div class="tab-edit">
+                <h3>Description</h3>
+                <textarea id="details_text" name="details_text" rows="6" maxlength="10000" class="code" placeholder="# Designed for comfort&#10;A longer description of the product.&#10;- Reinforced with fibre layers&#10;- Ergonomic backrest">{{ old('details_text', $product->details_text) }}</textarea>
+                <div class="hint">Start a line with "# " for a heading and "- " for a bullet point. Leave empty to show the short description from Basics.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Additional Information</h3>
+                <div class="rows" data-repeater="spec_rows">
+                    @foreach ($specRows as $index => $row)
+                        <div data-row>
+                            <input type="text" name="spec_rows[{{ $index }}][name]" maxlength="80" value="{{ $row['name'] }}" placeholder="Name, e.g. Material" aria-label="Specification name">
+                            <input type="text" name="spec_rows[{{ $index }}][value]" maxlength="300" value="{{ $row['value'] }}" placeholder="Value, e.g. 100% virgin acrylic" aria-label="Specification value">
+                            <button type="button" class="row-x" data-remove-row aria-label="Remove this row">✕</button>
+                        </div>
+                    @endforeach
+                    <div><button type="button" class="btn ghost small add-row" data-add-row>+ Add row</button></div>
+                </div>
+                <div class="hint">Category, sizes, colours and option set are added to the tab automatically.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>FAQ</h3>
+                <div class="rows" data-repeater="faq">
+                    @foreach ($faqRows as $index => $row)
+                        <div data-row>
+                            <input type="text" name="faq[{{ $index }}][question]" maxlength="200" value="{{ $row['question'] }}" placeholder="Question" aria-label="Question">
+                            <textarea name="faq[{{ $index }}][answer]" rows="2" maxlength="1000" placeholder="Answer" aria-label="Answer" style="min-height:40px">{{ $row['answer'] }}</textarea>
+                            <button type="button" class="row-x" data-remove-row aria-label="Remove this question">✕</button>
+                        </div>
+                    @endforeach
+                    <div><button type="button" class="btn ghost small add-row" data-add-row>+ Add question</button></div>
+                </div>
+                <div class="hint">Shown first. "What warranty do I get?" and the general questions from <a href="{{ route('admin.product-page.edit') }}">Product page settings</a> follow.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Comparison</h3>
+                <input type="hidden" name="show_comparison" value="0">
+                <label class="check" style="margin-bottom:10px"><input type="checkbox" name="show_comparison" value="1" @checked(old('show_comparison', $product->show_comparison ?? true))> Show the Comparison tab</label>
+                <div class="compare-edit" id="compareEdit">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:26%">Feature</th>
+                                @foreach ($comparison['columns'] as $column)
+                                    <th><div class="col-head"><input type="text" name="comparison[columns][]" maxlength="60" value="{{ $column }}" placeholder="Column, e.g. A1" aria-label="Column name"><button type="button" class="row-x" data-remove-col aria-label="Remove this column">✕</button></div></th>
+                                @endforeach
+                                <th style="width:48px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($comparison['rows'] as $index => $row)
+                                <tr data-compare-row>
+                                    <td><input type="text" name="comparison[rows][{{ $index }}][feature]" maxlength="120" value="{{ $row['feature'] }}" placeholder="Feature, e.g. Whirlpool jets" aria-label="Feature"></td>
+                                    @foreach ($comparison['columns'] as $column)
+                                        <td><input type="text" name="comparison[rows][{{ $index }}][values][]" maxlength="120" value="{{ $row['values'][$loop->index] ?? '' }}" placeholder="Yes / No / 6" aria-label="Value"></td>
+                                    @endforeach
+                                    <td><button type="button" class="row-x" data-remove-compare-row aria-label="Remove this row">✕</button></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                <div class="actions" style="margin-top:10px">
+                    <button type="button" class="btn ghost small" id="addCompareRow">+ Add feature row</button>
+                    <button type="button" class="btn ghost small" id="addCompareCol">+ Add column</button>
+                </div>
+                <div class="hint">Write "Yes" for a tick and "No" for a dash, or any text. Leave the table empty to use the option set's features{{ $product->series ? ' ('.($series[$product->series[0]]['name'] ?? $product->series[0]).')' : '' }}; without an option set, an empty table hides the tab.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Warranty</h3>
+                <select id="warranty" name="warranty" style="max-width:520px">
+                    <option value="standard" @selected($warranty === 'standard')>Standard warranty (from Product page settings)</option>
+                    <option value="custom" @selected($warranty === 'custom')>Warranty for this product only</option>
+                    <option value="none" @selected($warranty === 'none')>As stated in the quotation or invoice</option>
+                </select>
+                <div class="rows" data-repeater="warranty_rows" id="warrantyRows" style="margin-top:10px" @if ($warranty !== 'custom') hidden @endif>
+                    @foreach ($warrantyRows as $index => $line)
+                        <div data-row>
+                            <input type="text" name="warranty_rows[{{ $index }}]" maxlength="200" value="{{ $line }}" placeholder="e.g. 10 years on body" aria-label="Warranty line">
+                            <button type="button" class="row-x" data-remove-row aria-label="Remove this line">✕</button>
+                        </div>
+                    @endforeach
+                    <div><button type="button" class="btn ghost small add-row" data-add-row>+ Add warranty line</button></div>
+                </div>
+                <div class="hint">The standard warranty also shows the warranty strip under the price.</div>
+            </div>
+
+            <div class="tab-edit">
+                <h3>Care <span class="hint">(optional: shows a Care tab)</span></h3>
+                <textarea id="care_text" name="care_text" rows="5" maxlength="5000" class="code" placeholder="# Cleaning&#10;- Use a mild soap and a soft cloth.&#10;A line without # or - is a paragraph.">{{ old('care_text', $product->care_text) }}</textarea>
+            </div>
+        </section>
+
+        <section class="card" id="colours">
+            <h2>Colours</h2>
+            <div class="checks" style="flex-direction:column;gap:8px">
+                <label class="check"><input type="radio" name="colors_mode" value="category" @checked($colorsMode === 'category')>
+                    The category's colours{{ $defaultColors ? ' ('.implode(', ', $defaultColors).')' : ' (none set)' }}</label>
+                <label class="check"><input type="radio" name="colors_mode" value="custom" @checked($colorsMode === 'custom')> Choose colours for this product</label>
+                <label class="check"><input type="radio" name="colors_mode" value="none" @checked($colorsMode === 'none')> No colour choice (fixed finish)</label>
+            </div>
+            <div class="checks colour-picks" style="margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)" data-category-colors="{{ json_encode($defaultColors) }}">
+                @foreach ($swatches as $swatch)
+                    <label><input type="checkbox" name="colors[]" value="{{ $swatch['name'] }}" @checked(in_array($swatch['name'], $pickedColors, true))>
+                        <span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);background:{{ $swatch['hex'] }}"></span> {{ $swatch['name'] }}</label>
+                @endforeach
+            </div>
+            <div class="field" style="margin-top:14px">
+                <label>Add a new colour</label>
+                <div class="rows" data-repeater="new_colors" id="newColors">
+                    @foreach (old('new_colors', [['name' => '', 'hex' => '#cccccc']]) as $index => $row)
+                        <div data-row style="max-width:520px">
+                            <input type="color" name="new_colors[{{ $index }}][hex]" value="{{ $row['hex'] ?? '#cccccc' }}" aria-label="New colour swatch" style="flex:none;width:46px;height:40px;padding:3px;border:1px solid var(--line-strong);border-radius:9px;background:#fff">
+                            <input type="text" name="new_colors[{{ $index }}][name]" maxlength="30" value="{{ $row['name'] ?? '' }}" placeholder="Name, e.g. Champagne Gold" aria-label="New colour name">
+                            <button type="button" class="row-x" data-remove-row aria-label="Remove this colour">✕</button>
+                        </div>
+                    @endforeach
+                    <div><button type="button" class="btn ghost small add-row" data-add-row>+ Add another colour</button></div>
+                </div>
+                <div class="hint">New colours are offered on this product and added to the colour list, so other products can pick them too. Each category's colours are set under <a href="{{ route('admin.product-page.edit') }}">Product page settings</a>.</div>
+            </div>
+        </section>
+
+        <script>
+            (function() {
+                var form = document.currentScript.closest('form'),
+                    picks = form.querySelector('.colour-picks'),
+                    defaults = JSON.parse(picks.dataset.categoryColors || '[]'),
+                    mode = function(value) { return form.querySelector('input[name="colors_mode"][value="' + value + '"]'); };
+                /* ticking a colour or typing a new one means "choose for this product" */
+                picks.addEventListener('change', function() { mode('custom').checked = true; });
+                document.getElementById('newColors').addEventListener('input', function(e) {
+                    if (e.target.type === 'text' && e.target.value.trim()) mode('custom').checked = true;
+                });
+                form.querySelectorAll('input[name="colors_mode"]').forEach(function(radio) {
+                    radio.addEventListener('change', function() {
+                        picks.querySelectorAll('input').forEach(function(box) {
+                            if (radio.value === 'category') box.checked = defaults.indexOf(box.value) > -1;
+                            if (radio.value === 'none') box.checked = false;
+                        });
+                    });
+                });
+                var warranty = form.querySelector('#warranty'), lines = document.getElementById('warrantyRows');
+                warranty.addEventListener('change', function() {
+                    lines.hidden = warranty.value !== 'custom';
+                    if (!lines.hidden) lines.querySelector('input').focus();
+                });
+
+                /* comparison table: columns and rows */
+                var table = document.getElementById('compareEdit').querySelector('table'),
+                    head = table.querySelector('thead tr'),
+                    body = table.querySelector('tbody');
+                function rowIndex() {
+                    return Math.max.apply(null, [-1].concat([].map.call(body.rows, function(r) {
+                        return +(r.querySelector('input').name.match(/\[rows\]\[(\d+)\]/) || [0, -1])[1];
+                    }))) + 1;
+                }
+                function cell(i) {
+                    var td = document.createElement('td');
+                    td.innerHTML = '<input type="text" name="comparison[rows][' + i + '][values][]" maxlength="120" placeholder="Yes / No / 6" aria-label="Value">';
+                    return td;
+                }
+                document.getElementById('addCompareRow').addEventListener('click', function() {
+                    var i = rowIndex(), tr = document.createElement('tr'), columns = head.cells.length - 2;
+                    tr.setAttribute('data-compare-row', '');
+                    tr.innerHTML = '<td><input type="text" name="comparison[rows][' + i + '][feature]" maxlength="120" placeholder="Feature" aria-label="Feature"></td>';
+                    for (var c = 0; c < columns; c++) tr.appendChild(cell(i));
+                    var x = document.createElement('td');
+                    x.innerHTML = '<button type="button" class="row-x" data-remove-compare-row aria-label="Remove this row">✕</button>';
+                    tr.appendChild(x);
+                    body.appendChild(tr);
+                    tr.querySelector('input').focus();
+                });
+                document.getElementById('addCompareCol').addEventListener('click', function() {
+                    if (head.cells.length - 2 >= 8) return alert('A comparison table can have up to 8 columns.');
+                    var th = document.createElement('th');
+                    th.innerHTML = '<div class="col-head"><input type="text" name="comparison[columns][]" maxlength="60" placeholder="Column" aria-label="Column name"><button type="button" class="row-x" data-remove-col aria-label="Remove this column">✕</button></div>';
+                    head.insertBefore(th, head.lastElementChild);
+                    [].forEach.call(body.rows, function(r) {
+                        var i = +(r.querySelector('input').name.match(/\[rows\]\[(\d+)\]/) || [0, 0])[1];
+                        r.insertBefore(cell(i), r.lastElementChild);
+                    });
+                    th.querySelector('input').focus();
+                });
+                table.addEventListener('click', function(e) {
+                    var col = e.target.closest('[data-remove-col]'), row = e.target.closest('[data-remove-compare-row]');
+                    if (col) {
+                        var at = [].indexOf.call(head.cells, col.closest('th'));
+                        if (head.cells.length <= 3) { head.cells[at].querySelector('input').value = ''; [].forEach.call(body.rows, function(r) { r.cells[at].querySelector('input').value = ''; }); return; }
+                        head.deleteCell(at);
+                        [].forEach.call(body.rows, function(r) { r.deleteCell(at); });
+                    }
+                    if (row) {
+                        if (body.rows.length > 1) row.closest('tr').remove();
+                        else row.closest('tr').querySelectorAll('input').forEach(function(f) { f.value = ''; });
+                    }
+                });
+            })();
+        </script>
+
         <section class="card">
             <h2>Images</h2>
             @if ($product->images)
@@ -141,88 +358,6 @@
             </div>
         </section>
 
-        @php
-            $colorsMode = old('colors_mode', $product->colors === null ? 'category' : ($product->colors === [] ? 'none' : 'custom'));
-            $defaultColors = $categoryColors[$product->category?->slug ?? ''] ?? [];
-            $pickedColors = old('colors', $colorsMode === 'category' ? $defaultColors : ($product->colors ?? []));
-            $warranty = old('warranty', $product->warranty ?? 'none');
-            $productFaq = old('faq', $product->faq ?? []);
-            $productFaq[] = ['question' => '', 'answer' => ''];
-        @endphp
-        <section class="card" id="colours">
-            <h2>Colours</h2>
-            <div class="checks" style="flex-direction:column;gap:8px">
-                <label class="check"><input type="radio" name="colors_mode" value="category" @checked($colorsMode === 'category')>
-                    The category's colours{{ $defaultColors ? ' ('.implode(', ', $defaultColors).')' : ' (none set)' }}</label>
-                <label class="check"><input type="radio" name="colors_mode" value="custom" @checked($colorsMode === 'custom')> Choose colours for this product</label>
-                <label class="check"><input type="radio" name="colors_mode" value="none" @checked($colorsMode === 'none')> No colour choice (fixed finish)</label>
-            </div>
-            <div class="checks colour-picks" style="margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)" data-category-colors="{{ json_encode($defaultColors) }}">
-                @foreach ($swatches as $swatch)
-                    <label><input type="checkbox" name="colors[]" value="{{ $swatch['name'] }}" @checked(in_array($swatch['name'], $pickedColors, true))>
-                        <span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);background:{{ $swatch['hex'] }}"></span> {{ $swatch['name'] }}</label>
-                @endforeach
-            </div>
-            <div class="hint">Ticking a colour switches to "Choose colours for this product". Add colours, and set each category's colours, under <a href="{{ route('admin.product-page.edit') }}">Product page settings</a>.</div>
-        </section>
-
-        <section class="card" id="tabs">
-            <h2>Tabs on the product page</h2>
-            <p class="hint" style="margin:-6px 0 16px">What each tab under the product shows. In the long texts, start a line with "# " for a heading and "- " for a bullet point.</p>
-
-            <div class="tab-edit">
-                <h3>Description</h3>
-                <textarea id="details_text" name="details_text" rows="6" maxlength="10000" class="code" placeholder="# Designed for comfort&#10;A longer description of the product.&#10;- Reinforced with fibre layers&#10;- Ergonomic backrest">{{ old('details_text', $product->details_text) }}</textarea>
-                <div class="hint">Leave empty to show the short description from Basics. The A Series card is added below it for products with that option set.</div>
-            </div>
-
-            <div class="tab-edit">
-                <h3>Additional Information</h3>
-                <textarea id="specs_text" name="specs_text" class="code" rows="6" placeholder="Model code: A0001&#10;Material: 100% virgin acrylic">{{ old('specs_text', $specsText) }}</textarea>
-                <div class="hint">One per line, as Name: value. The tab also lists the category, sizes, colours and option set automatically.</div>
-            </div>
-
-            <div class="tab-edit">
-                <h3>FAQ</h3>
-                <div class="hint" style="margin:0 0 10px">Questions about this product, shown first. "What warranty do I get?" and the general questions from <a href="{{ route('admin.product-page.edit') }}">Product page settings</a> follow. Clear a question and its answer to remove it.</div>
-                @foreach ($productFaq as $index => $item)
-                    <div class="row2" style="margin-bottom:10px">
-                        <input type="text" name="faq[{{ $index }}][question]" maxlength="200" value="{{ $item['question'] }}" placeholder="{{ $loop->last ? 'Add a question…' : 'Question' }}" aria-label="Question {{ $index + 1 }}">
-                        <textarea name="faq[{{ $index }}][answer]" rows="2" maxlength="1000" placeholder="Answer" aria-label="Answer {{ $index + 1 }}" style="min-height:44px">{{ $item['answer'] }}</textarea>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="tab-edit">
-                <h3>Comparison</h3>
-                <input type="hidden" name="show_comparison" value="0">
-                <label class="check"><input type="checkbox" name="show_comparison" value="1" @checked(old('show_comparison', $product->show_comparison ?? true))> Show the Comparison tab</label>
-                <div class="hint">A table of the choices in the product's option set and their features.
-                    @if ($product->series)
-                        Edit the features in <a href="{{ route('admin.option-sets.edit', \App\Models\OptionSet::where('slug', $product->series[0])->value('id') ?? 0) }}">{{ $series[$product->series[0]]['name'] ?? 'the option set' }}</a>.
-                    @else
-                        This product has no option set, so the tab is not shown.
-                    @endif
-                </div>
-            </div>
-
-            <div class="tab-edit">
-                <h3>Warranty</h3>
-                <select id="warranty" name="warranty" style="max-width:520px">
-                    <option value="standard" @selected($warranty === 'standard')>Standard warranty (from Product page settings)</option>
-                    <option value="custom" @selected($warranty === 'custom')>Warranty for this product only</option>
-                    <option value="none" @selected($warranty === 'none')>As stated in the quotation or invoice</option>
-                </select>
-                <textarea name="warranty_lines" id="warranty_lines" rows="3" maxlength="1000" style="margin-top:8px" placeholder="One line per item, e.g. 10 years on body" @if ($warranty !== 'custom') hidden @endif>{{ old('warranty_lines', $product->warranty_lines) }}</textarea>
-                <div class="hint">The standard warranty also shows the warranty strip under the price.</div>
-            </div>
-
-            <div class="tab-edit">
-                <h3>Care <span class="hint">(optional: shows a Care tab)</span></h3>
-                <textarea id="care_text" name="care_text" rows="6" maxlength="5000" class="code" placeholder="# Cleaning&#10;- Use a mild soap and a soft cloth.&#10;A line without # or - is a paragraph.">{{ old('care_text', $product->care_text) }}</textarea>
-            </div>
-        </section>
-
         <section class="card">
             <h2>Option pictures</h2>
             @if ($optionBoxes)
@@ -243,26 +378,6 @@
             @endif
         </section>
 
-        <script>
-            (function() {
-                var form = document.currentScript.closest('form'),
-                    picks = form.querySelector('.colour-picks'),
-                    defaults = JSON.parse(picks.dataset.categoryColors || '[]'),
-                    mode = function(value) { return form.querySelector('input[name="colors_mode"][value="' + value + '"]'); };
-                /* ticking a colour means "choose for this product" */
-                picks.addEventListener('change', function() { mode('custom').checked = true; });
-                form.querySelectorAll('input[name="colors_mode"]').forEach(function(radio) {
-                    radio.addEventListener('change', function() {
-                        picks.querySelectorAll('input').forEach(function(box) {
-                            if (radio.value === 'category') box.checked = defaults.indexOf(box.value) > -1;
-                            if (radio.value === 'none') box.checked = false;
-                        });
-                    });
-                });
-                var warranty = form.querySelector('#warranty'), lines = form.querySelector('#warranty_lines');
-                warranty.addEventListener('change', function() { lines.hidden = warranty.value !== 'custom'; if (!lines.hidden) lines.focus(); });
-            })();
-        </script>
 
         <section class="card">
             <h2>Packed size for delivery</h2>

@@ -234,3 +234,17 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: 
 .tab-edit { padding: 16px 0; border-top: 1px solid var(--line); }
 .tab-edit:first-of-type { border-top: 0; padding-top: 4px; }
 .tab-edit h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+/* repeating rows with + Add and ✕ */
+.rows { display: flex; flex-direction: column; gap: 8px; }
+.rows[hidden], [data-row][hidden] { display: none; }
+.rows [data-row] { display: flex; gap: 8px; align-items: flex-start; }
+.rows [data-row] > input, .rows [data-row] > textarea { flex: 1; min-width: 0; }
+.row-x { flex: none; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
+.row-x:hover { color: var(--bad); border-color: #f0c5bf; background: var(--bad-soft); }
+.add-row { margin-top: 10px; }
+.compare-edit { overflow-x: auto; }
+.compare-edit table { min-width: 520px; }
+.compare-edit th, .compare-edit td { padding: 6px; background: none; border-bottom: 0; vertical-align: middle; }
+.compare-edit thead th { text-transform: none; letter-spacing: 0; }
+.compare-edit input { min-width: 110px; }
+.compare-edit .col-head { display: flex; gap: 6px; }

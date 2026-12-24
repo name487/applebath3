@@ -129,6 +129,35 @@
             document.querySelectorAll('[data-menu-open]').forEach(function(b) { b.addEventListener('click', function() { body.classList.add('menu-open'); }); });
             document.querySelectorAll('[data-menu-close]').forEach(function(b) { b.addEventListener('click', function() { body.classList.remove('menu-open'); }); });
             document.addEventListener('keydown', function(e) { if (e.key === 'Escape') body.classList.remove('menu-open'); });
+            /* Repeating rows (data-repeater="field name"): "+ Add" copies the last row, empty and numbered
+               next; the ✕ button removes a row, or empties it when it is the only one. */
+            document.addEventListener('click', function(e) {
+                var add = e.target.closest('[data-add-row]'), remove = e.target.closest('[data-remove-row]');
+                if (!add && !remove) return;
+                var list = (add || remove).closest('[data-repeater]');
+                if (!list) return;
+                var rows = list.querySelectorAll('[data-row]');
+                if (remove) {
+                    var row = remove.closest('[data-row]');
+                    if (rows.length > 1) row.remove();
+                    else row.querySelectorAll('input:not([type=color]):not([type=hidden]), textarea').forEach(function(f) { f.value = ''; });
+                    return;
+                }
+                var base = list.dataset.repeater.replace(/[\[\]]/g, '\\$&'),
+                    next = Math.max.apply(null, [-1].concat([].map.call(rows, function(r) {
+                        var m = (r.querySelector('[name]') || { name: '' }).name.match(new RegExp('^' + base + '\\[(\\d+)\\]'));
+                        return m ? +m[1] : -1;
+                    }))) + 1,
+                    copy = rows[rows.length - 1].cloneNode(true);
+                copy.querySelectorAll('[name]').forEach(function(f) {
+                    f.name = f.name.replace(new RegExp('^' + base + '\\[\\d+\\]'), list.dataset.repeater + '[' + next + ']');
+                    if (f.type === 'color') f.value = '#cccccc';
+                    else if (f.type !== 'hidden' && f.type !== 'checkbox') f.value = '';
+                });
+                rows[rows.length - 1].after(copy);
+                var first = copy.querySelector('input:not([type=color]), textarea');
+                if (first) first.focus();
+            });
             /* close the account menu when clicking elsewhere */
             document.addEventListener('click', function(e) {
                 document.querySelectorAll('details.user-menu[open]').forEach(function(d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
