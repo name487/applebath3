@@ -220,6 +220,7 @@ PDFs are made with [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel
 - Checkout sends `POST /orders`. The order is saved in the `orders` table with a reference such as `ABT-20261221-K7Q2` and emailed to `SHOP_NOTIFY_EMAIL` (online orders once they are paid).
 - Every contact form (Contact, Customize, Steam, For Professionals, the product page popup) sends `POST /enquiries`, saved in the `enquiries` table and emailed the same way.
 - Replying to either email answers the customer.
+- Every email (orders, status updates, shipping, returns, enquiries, account confirmation and password reset) uses the AVIVO design in `resources/views/mail/layout.blade.php`. The logo and product pictures are attached to the email itself, so they show in Gmail and Outlook even while the site runs on your computer. Set `APP_NAME=AVIVO` in `.env` so emails come from "AVIVO" rather than "Laravel"
 - The customer also gets an email confirming their order request, with the products, the estimated total and what happens next. Replying to it reaches `SHOP_NOTIFY_EMAIL`.
 - When staff change an order's status to quotation sent, confirmed, delivered or cancelled, the customer is emailed. Staff can untick **Email the customer** on the order page to skip it.
 - Emails are sent just after the page has answered the visitor, so a slow mail server never makes checkout or sign-up wait. No queue worker is needed.

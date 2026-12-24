@@ -1,20 +1,24 @@
+@extends('mail.layout')
+
 @php($order = $serviceRequest->order)
-<x-mail::message>
-# {{ $serviceRequest->type->label() }} request
 
-**Order:** {{ $order->reference }} ({{ \App\Support\Money::format($order->total ?: null) }}, {{ $order->payment_method->label() }}, {{ strtolower($order->payment_status->label()) }})<br>
-**Customer:** {{ $order->name }}, {{ $order->phone }}<br>
-**Reason:** {{ $serviceRequest->reason }}
+@section('preheader', "{$order->name}: {$serviceRequest->reason}")
+@section('eyebrow', 'Order '.$order->reference)
+@section('title', $serviceRequest->type->label().' request')
 
-@if (filled($serviceRequest->details))
-{{ $serviceRequest->details }}
-@endif
+@section('content')
+    <p style="margin:0;"><b>{{ $order->name }}</b> asked about order {{ $order->reference }}. Reply to this email to answer them.</p>
 
-@if ($serviceRequest->photoPaths())
-The customer added {{ count($serviceRequest->photoPaths()) }} {{ Str::plural('photo', count($serviceRequest->photoPaths())) }}. See them on the order page.
-@endif
+    @include('mail.partials.facts', [
+        'rows' => [
+            'Request' => $serviceRequest->type->label(),
+            'Reason' => $serviceRequest->reason,
+            'Details' => $serviceRequest->details,
+            'Photos' => $serviceRequest->photoPaths() ? count($serviceRequest->photoPaths()).' '.\Illuminate\Support\Str::plural('photo', count($serviceRequest->photoPaths())).', on the order page' : null,
+            'Order' => $order->reference.', '.\App\Support\Money::format($order->total ?: null).', '.$order->payment_method->label().', '.strtolower($order->payment_status->label()),
+            'Phone' => $order->phone,
+        ],
+    ])
 
-<x-mail::button :url="route('admin.orders.show', $order)">
-Open the order
-</x-mail::button>
-</x-mail::message>
+    @include('mail.partials.button', ['url' => route('admin.orders.show', $order).'#requests', 'label' => 'Open the order'])
+@endsection

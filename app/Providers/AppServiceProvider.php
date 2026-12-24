@@ -13,6 +13,9 @@ use App\Models\Order;
 use App\Models\Post;
 use App\Models\ServiceRequest;
 use App\Support\Catalogue;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -71,5 +74,39 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Paginator::defaultView('admin.partials.pagination');
+
+        $this->brandAccountEmails();
+    }
+
+    /**
+     * Send the customer's confirm-email and reset-password emails in the AVIVO email design.
+     */
+    private function brandAccountEmails(): void
+    {
+        VerifyEmail::toMailUsing(fn (object $notifiable, string $url): MailMessage => (new MailMessage)
+            ->subject('Confirm your email address')
+            ->action('Confirm my email', $url)
+            ->view('mail.account.action', [
+                'heading' => 'Confirm your email address',
+                'intro' => 'Hello '.$notifiable->name.', please confirm this email address for your AVIVO account. Orders you placed before signing up then appear in your account.',
+                'actionText' => 'Confirm my email',
+                'actionUrl' => $url,
+                'note' => 'The link works for 60 minutes. If you did not create an account, you can ignore this email.',
+            ]));
+
+        ResetPassword::toMailUsing(function (object $notifiable, string $token): MailMessage {
+            $url = route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]);
+
+            return (new MailMessage)
+                ->subject('Choose a new password')
+                ->action('Choose a new password', $url)
+                ->view('mail.account.action', [
+                    'heading' => 'Choose a new password',
+                    'intro' => 'Hello '.$notifiable->name.', we received a request to reset the password of your AVIVO account.',
+                    'actionText' => 'Choose a new password',
+                    'actionUrl' => $url,
+                    'note' => 'The link works for '.config('auth.passwords.customers.expire').' minutes. If you did not ask for this, you can ignore this email: your password stays the same.',
+                ]);
+        });
     }
 }

@@ -1,54 +1,39 @@
+@extends('mail.layout')
+
 @php
-    $cell = fn (mixed $value): string => str_replace(['|', "\r", "\n"], ['\|', '', '<br>'], e((string) $value));
-    $money = fn (?int $amount): string => \App\Support\Money::format($amount);
     $labels = [
-        'name' => 'Name', 'company' => 'Company', 'phone' => 'Phone', 'email' => 'Email',
-        'address' => 'Address', 'city' => 'City', 'state' => 'State', 'pin' => 'PIN', 'gstin' => 'GSTIN',
-        'floor' => 'Floor', 'lift' => 'Lift', 'install' => 'Installation help',
+        'company' => 'Company', 'gstin' => 'GSTIN', 'floor' => 'Floor', 'lift' => 'Lift', 'install' => 'Installation help',
         'ready_water' => 'Water inlet and drain ready', 'ready_floor' => 'Floor tiled and level',
         'ready_power' => 'Power socket ready', 'ready_geyser' => 'Geyser 35 L or more',
         'day' => 'Preferred day', 'slot' => 'Preferred time', 'photos' => 'Bathroom photos', 'notes' => 'Order notes',
     ];
+    $paid = $order->payment_status === \App\Enums\PaymentStatus::Paid;
 @endphp
-<x-mail::message>
-# New order request {{ $order->reference }}
 
-Placed on {{ $order->created_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }}. Reply to this email to answer the customer.
+@section('preheader', "{$order->name}, {$order->city}: ".\App\Support\Money::format($order->total ?: null))
+@section('eyebrow', 'New order')
+@section('title', "Order {$order->reference}")
 
-<x-mail::table>
-| Product | Qty | Amount |
-| :------ | :-: | -----: |
-@foreach ($order->items as $item)
-| {!! $cell($item['name'].(filled($item['options'] ?? null) ? ' ('.$item['options'].')' : '')) !!} | {{ $item['qty'] }} | {{ $money(isset($item['price']) ? $item['price'] * $item['qty'] : null) }} |
-@endforeach
-</x-mail::table>
+@section('content')
+    <p style="margin:0;">Placed on {{ $order->created_at->timezone(config('shop.timezone'))->format('j M Y, g:i a') }} by <b>{{ $order->name }}</b>. Reply to this email to answer the customer.</p>
+    <p style="margin:14px 0 0;">
+        @include('mail.partials.pill', ['text' => $order->payment_method->label().', '.strtolower($order->payment_status->label()), 'tone' => $paid ? 'ok' : 'warn'])
+    </p>
+    <p style="margin:10px 0 0;font-size:13px;color:#6b7874;">Payment: {{ $order->payment_method->label() }}, {{ strtolower($order->payment_status->label()) }}{{ $order->razorpay_payment_id ? ' (Razorpay payment '.$order->razorpay_payment_id.')' : '' }}</p>
 
-@if ($order->bill && ! empty($order->bill['subtotal']))
-**Subtotal:** {{ $money($order->bill['subtotal']) }}<br>
-@if (! empty($order->bill['discount']))
-**Coupon {{ $order->bill['code'] }}:** - {{ $money($order->bill['discount']) }}<br>
-@endif
-@foreach (\App\Support\Invoice::taxes($order) as $tax)
-**{{ ! empty($order->bill['included']) ? 'Includes ' : '' }}{{ $tax['label'] }}:** {{ $tax['amount'] ? $money($tax['amount']) : '₹0' }}<br>
-@endforeach
-**Total:** {{ $money($order->bill['total']) }}
-@else
-**Total:** {{ $money($order->total) }}
-@endif
+    @include('mail.partials.items')
 
-**Payment:** {{ $order->payment_method->label() }}, {{ strtolower($order->payment_status->label()) }}{{ $order->razorpay_payment_id ? ' (Razorpay payment '.$order->razorpay_payment_id.')' : '' }}
+    @include('mail.partials.facts', [
+        'heading' => 'Customer',
+        'rows' => [
+            'Name' => $order->name,
+            'Phone' => $order->phone,
+            'Email' => $order->email,
+            'Address' => $order->address."\n".$order->city.', '.$order->state.' '.$order->pin,
+            ...collect($labels)->mapWithKeys(fn ($label, $key) => [$label => $order->details[$key] ?? null])->all(),
+        ],
+    ])
 
-Prices are as shown on the website when the order was placed.
-
-## Customer details
-
-<x-mail::table>
-| | |
-| :-- | :-- |
-@foreach ($labels as $key => $label)
-@if (filled($order->details[$key] ?? null))
-| {{ $label }} | {!! $cell($order->details[$key]) !!} |
-@endif
-@endforeach
-</x-mail::table>
-</x-mail::message>
+    @include('mail.partials.button', ['url' => route('admin.orders.show', $order), 'label' => 'Open in the admin panel'])
+    <p style="margin:14px 0 0;font-size:13px;color:#6b7874;">Prices are as shown on the website when the order was placed.</p>
+@endsection

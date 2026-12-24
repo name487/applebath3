@@ -36,7 +36,7 @@ class EnquiryReceived extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.enquiries.received',
+            view: 'mail.enquiries.received',
         );
     }
 }

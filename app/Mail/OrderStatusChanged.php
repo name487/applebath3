@@ -49,7 +49,7 @@ class OrderStatusChanged extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.orders.status',
+            view: 'mail.orders.status',
             with: ['site' => Catalogue::payload()['site']],
         );
     }

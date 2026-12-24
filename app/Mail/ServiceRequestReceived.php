@@ -40,6 +40,6 @@ class ServiceRequestReceived extends Mailable
      */
     public function content(): Content
     {
-        return new Content(markdown: 'mail.requests.received');
+        return new Content(view: 'mail.requests.received');
     }
 }

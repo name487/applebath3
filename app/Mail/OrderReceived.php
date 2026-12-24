@@ -36,7 +36,7 @@ class OrderReceived extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.orders.received',
+            view: 'mail.orders.received',
         );
     }
 }

@@ -40,7 +40,7 @@ class OrderShipped extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.orders.shipped',
+            view: 'mail.orders.shipped',
             with: ['site' => Catalogue::payload()['site']],
         );
     }

@@ -40,7 +40,7 @@ class ServiceRequestUpdated extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.requests.updated',
+            view: 'mail.requests.updated',
             with: ['site' => Catalogue::payload()['site'], 'kind' => $this->lower()],
         );
     }

@@ -40,7 +40,7 @@ class OrderConfirmation extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.orders.confirmation',
+            view: 'mail.orders.confirmation',
             with: ['site' => Catalogue::payload()['site']],
         );
     }
