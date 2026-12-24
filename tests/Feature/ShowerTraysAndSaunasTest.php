@@ -45,13 +45,14 @@ class ShowerTraysAndSaunasTest extends TestCase
         $this->assertSame(['sub' => ['quadrant']], $globals['SUBMATCH']['quadrant']);
     }
 
-    public function test_trays_offer_a_size_choice_without_prices(): void
+    public function test_trays_offer_a_size_choice_with_a_price_for_each_size(): void
     {
         $details = $this->globals()['PRODUCT_DETAILS'];
 
         $this->assertTrue($details['square-shower-tray']['pickSize']);
         $this->assertFalse($details['rectangular-shower-tray']['pickSize'], 'one size needs no choice');
-        $this->assertArrayNotHasKey('square-shower-tray', $this->globals()['PRICES']);
+        $this->assertSame([14500, 16500, 21500], $this->globals()['PRICES']['square-shower-tray']);
+        $this->assertSame(65000, $this->globals()['PRICES']['portable-sauna']);
         $this->assertStringContainsString('- Anti-slip dots or lines, as you prefer', $details['square-shower-tray']['about']);
         $this->assertSame(['White', 'Ivory'], $this->globals()['COLORS']['products']['square-shower-tray']);
 

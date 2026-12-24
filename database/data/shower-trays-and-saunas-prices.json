@@ -1,0 +1,53 @@
+{
+ "square-shower-tray": [
+  14500,
+  16500,
+  21500
+ ],
+ "rectangular-shower-tray": [
+  18500
+ ],
+ "quadrant-shower-tray": [
+  15500,
+  17500
+ ],
+ "traditional-sauna-model-1": [
+  245000,
+  285000
+ ],
+ "traditional-sauna-model-2": [
+  195000,
+  215000,
+  225000
+ ],
+ "infrared-sauna": [
+  185000,
+  210000,
+  235000
+ ],
+ "conventional-rock-sauna": [
+  265000,
+  345000,
+  425000,
+  445000
+ ],
+ "infrared-sauna-cabin": [
+  155000,
+  185000,
+  195000,
+  265000,
+  275000
+ ],
+ "himalayan-salt-sauna": [
+  495000
+ ],
+ "portable-sauna": [
+  65000
+ ],
+ "outdoor-barrel-sauna": [
+  385000
+ ],
+ "sauna-accessories": [
+  2500
+ ]
+}

@@ -144,7 +144,11 @@
     "acrylic",
     "square"
    ],
-   "prices": [],
+   "prices": [
+    14500,
+    16500,
+    21500
+   ],
    "pick_size": true,
    "colors": [
     "White",
@@ -181,7 +185,9 @@
     "acrylic",
     "rectangular"
    ],
-   "prices": [],
+   "prices": [
+    18500
+   ],
    "pick_size": false,
    "colors": [
     "White",
@@ -221,7 +227,10 @@
     "acrylic",
     "quadrant"
    ],
-   "prices": [],
+   "prices": [
+    15500,
+    17500
+   ],
    "pick_size": true,
    "colors": [
     "White",
@@ -258,7 +267,10 @@
     "traditional",
     "wooden sauna"
    ],
-   "prices": [],
+   "prices": [
+    245000,
+    285000
+   ],
    "pick_size": true,
    "colors": [],
    "warranty": "none",
@@ -296,7 +308,11 @@
     "traditional",
     "compact sauna"
    ],
-   "prices": [],
+   "prices": [
+    195000,
+    215000,
+    225000
+   ],
    "pick_size": true,
    "colors": [],
    "warranty": "none",
@@ -333,7 +349,11 @@
     "infrared",
     "infrared sauna"
    ],
-   "prices": [],
+   "prices": [
+    185000,
+    210000,
+    235000
+   ],
    "pick_size": true,
    "colors": [],
    "warranty": "none",
@@ -381,7 +401,12 @@
     "finnish sauna",
     "traditional"
    ],
-   "prices": [],
+   "prices": [
+    265000,
+    345000,
+    425000,
+    445000
+   ],
    "pick_size": true,
    "colors": [],
    "warranty": "none",
@@ -434,7 +459,13 @@
     "infrared cabin",
     "carbon heater"
    ],
-   "prices": [],
+   "prices": [
+    155000,
+    185000,
+    195000,
+    265000,
+    275000
+   ],
    "pick_size": true,
    "colors": [],
    "warranty": "none",
@@ -462,7 +493,9 @@
     "salt sauna",
     "himalayan salt"
    ],
-   "prices": [],
+   "prices": [
+    495000
+   ],
    "pick_size": false,
    "colors": [],
    "warranty": "none",
@@ -496,7 +529,9 @@
     "portable",
     "single seat"
    ],
-   "prices": [],
+   "prices": [
+    65000
+   ],
    "pick_size": false,
    "colors": [],
    "warranty": "none",
@@ -525,7 +560,9 @@
     "barrel sauna",
     "garden sauna"
    ],
-   "prices": [],
+   "prices": [
+    385000
+   ],
    "pick_size": false,
    "colors": [],
    "warranty": "none",
@@ -558,7 +595,9 @@
     "timer",
     "headrest"
    ],
-   "prices": [],
+   "prices": [
+    2500
+   ],
    "pick_size": false,
    "colors": [],
    "warranty": "none",

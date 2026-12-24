@@ -199,7 +199,7 @@ Links can be a page on this site starting with `/` (for example `/products?cat=b
 
 `php artisan migrate` adds 3 shower trays (square, rectangular, quadrant) and 9 saunas (traditional, rock, infrared, Himalayan salt, portable, outdoor barrel and accessories) with their sub-categories, from `database/data/shower-trays-and-saunas.json`. Only missing items are added, so it never changes products you have edited. Their photos are in `public/images/shower-trays/` and `public/images/saunas/`.
 
-They have no prices yet, so they show "Price on Request" and customers send an order request. Add the real prices under **Products**. The **Sauna** page (`/sauna`) explains traditional and infrared saunas and lists every sauna's sizes from the products.
+They have placeholder prices, one for each size (a second migration adds them only to products that still have no price). Replace them with the real prices under **Products** before customers can order. The **Sauna** page (`/sauna`) explains traditional and infrared saunas and lists every sauna's sizes from the products.
 
 A product with several sizes but one price (or none) can still let customers choose a size: tick **Let customers choose a size** under Sizes.
 
