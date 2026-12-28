@@ -16,7 +16,7 @@ class Invoice
     /**
      * @return array{
      *     number: string, date: string, seller: array<string, string>, buyer: array<string, string|null>,
-     *     lines: list<array{name: string, options: string, qty: int, price: int, amount: int}>,
+     *     lines: list<array{name: string, image: string|null, options: string, qty: int, price: int, amount: int}>,
      *     subtotal: int, discount: int, code: string, taxable: int, rate: float|int, included: bool,
      *     taxes: list<array{label: string, amount: int}>, gst: int, total: int, words: string, footer: string,
      *     logo: string|null
@@ -63,13 +63,14 @@ class Invoice
                 'email' => $order->email,
                 'gstin' => $order->gstin ? strtoupper($order->gstin) : null,
             ],
-            'lines' => array_map(fn (array $item): array => [
+            'lines' => array_map(fn (array $item, ?string $picture): array => [
                 'name' => $item['name'],
+                'image' => MailImage::dataUri($picture, 120),
                 'options' => (string) ($item['options'] ?? ''),
                 'qty' => (int) $item['qty'],
                 'price' => (int) ($item['price'] ?? 0),
                 'amount' => (int) ($item['price'] ?? 0) * (int) $item['qty'],
-            ], $order->items),
+            ], $order->items, $order->itemPictures()),
             'subtotal' => $subtotal,
             'discount' => $discount,
             'code' => (string) ($bill['code'] ?? ''),

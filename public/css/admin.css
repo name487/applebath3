@@ -262,3 +262,7 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: 
 .set-choice textarea { min-height: 42px; }
 .set-scope { display: grid; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #e5e7eb); }
 @media (max-width: 900px) { .set-choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .set-choice textarea { grid-column: 1 / -1; } }
+
+/* product photos in an order */
+.item-cell { display: flex; align-items: center; gap: 12px; }
+.item-thumb { width: 56px; height: 56px; flex: none; border-radius: 8px; object-fit: cover; background: var(--soft, #f3f3f1); border: 1px solid var(--line, #e5e7eb); display: block; }

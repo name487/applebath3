@@ -3,10 +3,11 @@
     $money = fn (?int $amount): string => $amount ? \App\Support\Money::format($amount) : '₹0';
     $bill = $order->bill ?? [];
     $priced = ! empty($bill['subtotal']);
+    $pictures = $order->itemPictures();
 @endphp
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;border-top:1px solid #e6e9e7;">
-    @foreach ($order->items as $item)
-        @php($picture = \App\Support\MailImage::src($message ?? null, $item['image'] ?? null, 80))
+    @foreach ($order->items as $index => $item)
+        @php($picture = \App\Support\MailImage::src($message ?? null, $pictures[$index] ?? null, 80))
         <tr>
             <td width="84" valign="top" style="padding:14px 14px 14px 0;width:84px;">
                 @if ($picture)

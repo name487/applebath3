@@ -133,4 +133,30 @@ class Product extends Model
     {
         return $price === 0 || in_array($price, array_map('intval', $this->prices), true);
     }
+
+    /**
+     * The photo of what a customer picked: the option picture of a chosen option (such as
+     * the A4 package or the matt black finish) when the product has one, else the main photo.
+     *
+     * @param  string  $options  The choices as an order or cart line lists them, e.g. "Ivory, A4".
+     */
+    public function pictureFor(string $options): ?string
+    {
+        $picked = array_map('trim', explode(',', $options));
+        $pictures = $this->variation_images ?? [];
+
+        if ($pictures !== [] && $this->series) {
+            foreach (OptionSet::whereIn('slug', $this->series)->get() as $set) {
+                foreach ($set->options as $option) {
+                    $key = OptionSet::boxKey($option['box'] ?: $option['name']);
+
+                    if (in_array($option['name'], $picked, true) && isset($pictures[$key]) && is_file(public_path($pictures[$key]))) {
+                        return $pictures[$key];
+                    }
+                }
+            }
+        }
+
+        return $this->images[0] ?? null;
+    }
 }

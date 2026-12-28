@@ -86,9 +86,10 @@
     <section class="acc-panel">
         <h2>Products</h2>
         <ul class="order-items">
-            @foreach ($order->items as $item)
+            @php($pictures = $order->itemPictures())
+            @foreach ($order->items as $index => $item)
                 <li>
-                    @if (! empty($item['image']))<img src="{{ asset($item['image']) }}" alt="">@endif
+                    @if (! empty($pictures[$index]))<img src="{{ asset($pictures[$index]) }}" alt="">@endif
                     <div>
                         <a href="{{ route('product', ['id' => $item['id']]) }}">{{ $item['name'] }}</a> <b>× {{ $item['qty'] }}</b>
                         @if (filled($item['options'] ?? null))<small>{{ $item['options'] }}</small>@endif

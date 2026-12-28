@@ -26,6 +26,7 @@
         .center { text-align: center !important; }
         .items { margin-top: 10px; }
         .small { font-size: 9.5px; color: #666; }
+        .thumb { float: left; width: 44px; height: 44px; margin: 0 8px 0 0; border: 1px solid #e3e3e3; }
         .totals { width: 52%; margin: 10px 0 0 auto; }
         .totals td { padding: 3px 0; }
         .totals .grand td { font-size: 13px; font-weight: bold; border-top: 1px solid #cfcfcf; padding-top: 7px; }
@@ -115,7 +116,10 @@
         @foreach ($invoice['lines'] as $index => $line)
             <tr>
                 <td class="center">{{ $index + 1 }}</td>
-                <td>{{ $line['name'] }}@if ($line['options'] !== '')<br><span class="small">{{ $line['options'] }}</span>@endif</td>
+                <td>
+                    @if ($line['image'])<img class="thumb" src="{{ $line['image'] }}" alt="">@endif
+                    {{ $line['name'] }}@if ($line['options'] !== '')<br><span class="small">{{ $line['options'] }}</span>@endif
+                </td>
                 <td class="center">{{ $line['qty'] }}</td>
                 <td class="num">{{ $rupees($line['price']) }}</td>
                 <td class="num">{{ $rupees($line['amount']) }}</td>

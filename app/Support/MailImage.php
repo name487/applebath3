@@ -52,6 +52,42 @@ class MailImage
     }
 
     /**
+     * A picture written into the page itself (data: address), for PDFs, or null when the
+     * file is missing. Large and WebP pictures become a small JPEG first.
+     *
+     * @param  string|null  $path  A path inside public/, such as images/avivo/rio.webp.
+     */
+    public static function dataUri(?string $path, int $width = 120): ?string
+    {
+        $file = blank($path) ? null : public_path(ltrim((string) $path, '/'));
+
+        if (! $file || ! is_file($file)) {
+            return null;
+        }
+
+        try {
+            $jpeg = self::thumbnail($file, $width);
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return null;
+        }
+
+        if ($jpeg) {
+            return 'data:image/jpeg;base64,'.base64_encode($jpeg);
+        }
+
+        $type = match (strtolower(pathinfo($file, PATHINFO_EXTENSION))) {
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'jpg', 'jpeg' => 'image/jpeg',
+            default => null,
+        };
+
+        return $type ? "data:{$type};base64,".base64_encode((string) file_get_contents($file)) : null;
+    }
+
+    /**
      * A JPEG copy at most $width pixels wide (kept in storage/framework/cache/mail-images),
      * or null to send the original file as it is (PNG and small JPEG pictures).
      */

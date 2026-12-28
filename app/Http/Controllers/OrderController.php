@@ -37,7 +37,7 @@ class OrderController extends Controller
             'options' => $item['options'] ?? '',
             'qty' => (int) $item['qty'],
             'price' => (int) ($item['price'] ?? 0),
-            'image' => $products[$item['id']]->images[0] ?? null,
+            'image' => $products[$item['id']]->pictureFor((string) ($item['options'] ?? '')),
         ], $request->validated('items'));
 
         $bill = OrderBill::calculate($items, $request->validated('bill.code'));

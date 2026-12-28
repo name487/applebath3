@@ -83,7 +83,7 @@ class OrderTest extends TestCase
         $order = Order::sole();
         $this->assertSame(262314, $order->total);
         $this->assertSame('Rio', $order->items[0]['name']);
-        $this->assertSame('images/avivo/rio.webp', $order->items[0]['image']);
+        $this->assertSame('images/variations/rio-a1.jpg', $order->items[0]['image'], 'the picture of the A1 package the customer chose');
     }
 
     public function test_coupons_and_gst_follow_the_admin_settings(): void

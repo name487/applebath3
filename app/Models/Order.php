@@ -224,4 +224,21 @@ class Order extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
+    /**
+     * The photo of each item, by its place in the order: the picture of the option the
+     * customer chose, from the product as it is now, or the photo saved with the order
+     * when the product has since been removed.
+     *
+     * @return array<int, string|null>
+     */
+    public function itemPictures(): array
+    {
+        $products = Product::whereIn('slug', array_column($this->items ?? [], 'id'))->get()->keyBy('slug');
+
+        return array_map(
+            fn (array $item): ?string => isset($products[$item['id'] ?? '']) ? $products[$item['id']]->pictureFor((string) ($item['options'] ?? '')) : ($item['image'] ?? null),
+            $this->items ?? [],
+        );
+    }
 }

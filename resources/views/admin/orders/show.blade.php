@@ -36,11 +36,21 @@
                         <tr><th>Product</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr>
                     </thead>
                     <tbody>
-                        @foreach ($order->items as $item)
+                        @php($pictures = $order->itemPictures())
+                        @foreach ($order->items as $index => $item)
                             <tr>
                                 <td>
-                                    <a href="{{ route('product', ['id' => $item['id']]) }}" target="_blank" rel="noopener">{{ $item['name'] }}</a>
-                                    @if (filled($item['options'] ?? null))<div class="small muted">{{ $item['options'] }}</div>@endif
+                                    <div class="item-cell">
+                                        @if ($pictures[$index] ?? null)
+                                            <a href="{{ asset($pictures[$index]) }}" target="_blank" rel="noopener"><img class="item-thumb" src="{{ asset($pictures[$index]) }}" alt="" loading="lazy"></a>
+                                        @else
+                                            <span class="item-thumb"></span>
+                                        @endif
+                                        <div>
+                                            <a href="{{ route('product', ['id' => $item['id']]) }}" target="_blank" rel="noopener">{{ $item['name'] }}</a>
+                                            @if (filled($item['options'] ?? null))<div class="small muted">{{ $item['options'] }}</div>@endif
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="num">{{ $item['qty'] }}</td>
                                 <td class="num">{{ \App\Support\Money::format($item['price'] ?? 0) }}</td>
