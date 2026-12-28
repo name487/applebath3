@@ -120,6 +120,15 @@
                     <aside class="totals">
                         <h2>Your Order</h2>
                         <div id="summary"></div>
+                        <div class="checkout-coupon">
+                            <div class="coupon" id="couponForm">
+                                <input type="text" id="coupon" maxlength="20" placeholder="Coupon code" aria-label="Coupon code">
+                                <button type="button" class="btn ghost" id="applyCoupon">Apply</button>
+                            </div>
+                            <p class="coupon-on" id="couponOn" hidden>Coupon <b id="couponCode"></b> applied
+                                <button type="button" class="link" id="removeCoupon">Remove</button></p>
+                            <p class="coupon-note" id="couponNote" role="status"></p>
+                        </div>
                         <fieldset class="pay" id="payment">
                             <legend>Payment</legend>
                             @if ($onlinePayment)
@@ -165,8 +174,39 @@
             '</dd>' + SHOP.billRows(SHOP.bill(APP.total(c), SHOP.coupon()), form.elements.state.value) +
             '</dl><p><a href="{{ route('cart') }}">Edit cart</a></p>';
         paymentChoices(APP.total(c) > 0);
+        couponBox(SHOP.bill(APP.total(c), SHOP.coupon()));
         return true;
     }
+
+    /* coupon: applied here or in the cart, shown in the order summary and sent with the order */
+    var couponNote = '';
+    function couponBox(bill) {
+        document.getElementById('couponForm').hidden = !!bill.code;
+        document.getElementById('couponOn').hidden = !bill.code;
+        document.getElementById('couponCode').textContent = bill.code;
+        document.getElementById('couponNote').textContent = couponNote ||
+            (SHOP.coupon() && !bill.code ? SHOP.couponError(SHOP.coupon(), bill.subtotal) : '');
+    }
+    document.getElementById('applyCoupon').addEventListener('click', function() {
+        var code = document.getElementById('coupon').value.trim().toUpperCase();
+        couponNote = code ? SHOP.couponError(code, APP.total(SHOP.items())) : 'Enter a coupon code.';
+        if (!couponNote) {
+            SHOP.save('coupon', code);
+            document.getElementById('coupon').value = '';
+        }
+        render();
+    });
+    document.getElementById('removeCoupon').addEventListener('click', function() {
+        SHOP.save('coupon', '');
+        couponNote = '';
+        render();
+    });
+    document.getElementById('coupon').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('applyCoupon').click();
+        }
+    });
 
     /* Online payment needs a price: with a "Price on Request" product only cash on delivery is offered */
     function paymentChoices(priced) {

@@ -9,6 +9,7 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -245,5 +246,15 @@ class OrderTest extends TestCase
 
         $accountOrder = Order::factory()->for(Customer::factory())->create();
         (new OrderConfirmation($accountOrder))->assertSeeInHtml(route('account.orders.show', $accountOrder->reference));
+    }
+
+    public function test_a_coupon_shows_in_the_admin_order_list_and_the_checkout_has_a_coupon_box(): void
+    {
+        $this->get(route('checkout'))->assertOk()->assertSee('id="applyCoupon"', false);
+
+        $this->actingAs(User::factory()->create());
+        Order::factory()->create(['bill' => ['subtotal' => 17100, 'code' => 'WELCOME5', 'discount' => 855, 'rate' => 18, 'included' => false, 'gst' => 2924, 'total' => 19169], 'total' => 19169]);
+
+        $this->get(route('admin.orders.index'))->assertOk()->assertSee('Coupon WELCOME5: − ₹855');
     }
 }

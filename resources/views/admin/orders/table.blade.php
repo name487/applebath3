@@ -26,7 +26,7 @@
                             <td>{{ $order->city }}</td>
                             <td class="small">{{ collect($order->items)->map(fn ($item) => $item['name'].' × '.$item['qty'])->implode(', ') }}</td>
                         @endunless
-                        <td class="num">{{ \App\Support\Money::format($order->total) }}</td>
+                        <td class="num">{{ \App\Support\Money::format($order->total) }}@if (! empty($order->bill['discount']))<div class="small muted">Coupon {{ $order->bill['code'] }}: − {{ \App\Support\Money::format($order->bill['discount']) }}</div>@endif</td>
                         <td class="small">{{ $order->payment_method === \App\Enums\PaymentMethod::Razorpay ? 'Online' : 'COD' }}@if ($order->payment_status === \App\Enums\PaymentStatus::Paid) <span class="badge confirmed">Paid</span>@elseif ($order->awaitsOnlinePayment()) <span class="badge new">Awaiting</span>@endif</td>
                         <td><span class="badge {{ $order->status->value }}">{{ $order->status->label() }}</span></td>
                         <td class="small when">{{ $order->created_at->timezone(config('shop.timezone'))->format(($compact ?? false) ? 'j M' : 'j M Y, g:i a') }}</td>

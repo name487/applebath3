@@ -150,3 +150,7 @@ body { --edge: var(--line); }
   font-size: .78rem;
   font-weight: 400;
 }
+
+/* coupon box in the checkout order summary */
+.checkout-coupon { margin: 4px 0 18px; }
+.checkout-coupon .coupon-note:empty { display: none; }
