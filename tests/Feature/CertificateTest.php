@@ -120,4 +120,33 @@ class CertificateTest extends TestCase
         $this->get(route('admin.certificates.index'))->assertRedirect(route('admin.login'));
         $this->post(route('admin.certificates.store'), ['title' => 'x'])->assertRedirect(route('admin.login'));
     }
+
+    public function test_a_certificate_can_be_shown_several_times_and_copies_keep_their_files(): void
+    {
+        $this->actingAs(User::factory()->create());
+        Storage::disk('site_images')->put('certificates/iso.jpg', 'x');
+        Storage::disk('site_images')->put('certificates/iso.pdf', 'x');
+        Certificate::query()->delete();
+        $certificate = Certificate::factory()->create(['title' => 'ISO 9001', 'position' => 1,
+            'image' => 'images/uploads/certificates/iso.jpg', 'pdf' => 'images/uploads/certificates/iso.pdf']);
+
+        $this->get(route('admin.certificates.index'))->assertSee('Duplicate');
+        $this->post(route('admin.certificates.duplicate', $certificate))->assertRedirect(route('admin.certificates.index'));
+        $this->post(route('admin.certificates.duplicate', $certificate))->assertRedirect(route('admin.certificates.index'));
+
+        $this->assertSame(3, Certificate::where('title', 'ISO 9001')->count());
+        $this->assertSame([1, 2, 3], Certificate::orderBy('position')->pluck('position')->all());
+        $this->assertSame(3, substr_count($this->get(route('certificates'))->getContent(), 'images/uploads/certificates/iso.pdf" target="_blank" rel="noopener" title='));
+
+        // deleting a copy keeps the files the others still use
+        $this->delete(route('admin.certificates.destroy', Certificate::orderByDesc('position')->first()));
+        Storage::disk('site_images')->assertExists('certificates/iso.jpg');
+        Storage::disk('site_images')->assertExists('certificates/iso.pdf');
+
+        // the last one takes its files with it
+        Certificate::orderByDesc('position')->first()->delete();
+        $this->delete(route('admin.certificates.destroy', $certificate));
+        Storage::disk('site_images')->assertMissing('certificates/iso.jpg');
+        Storage::disk('site_images')->assertMissing('certificates/iso.pdf');
+    }
 }

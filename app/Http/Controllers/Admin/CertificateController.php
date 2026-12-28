@@ -65,7 +65,7 @@ class CertificateController extends Controller
 
         foreach ($old as $field => $path) {
             if ($path !== $certificate->{$field}) {
-                ImageUploader::delete($path);
+                $this->deleteUnusedFile($path);
             }
         }
 
@@ -73,15 +73,38 @@ class CertificateController extends Controller
     }
 
     /**
-     * Delete a certificate and its uploaded files.
+     * Add a copy of a certificate after the last one, using the same picture and PDF,
+     * to show it more than once on the website.
+     */
+    public function duplicate(Certificate $certificate): RedirectResponse
+    {
+        $copy = $certificate->replicate();
+        $copy->position = (int) Certificate::max('position') + 1;
+        $copy->save();
+
+        return redirect()->route('admin.certificates.index')->with('status', "A copy of {$certificate->title} was added.");
+    }
+
+    /**
+     * Delete a certificate, and its uploaded files unless a copy still uses them.
      */
     public function destroy(Certificate $certificate): RedirectResponse
     {
         $certificate->delete();
-        ImageUploader::delete($certificate->image);
-        ImageUploader::delete($certificate->pdf);
+        $this->deleteUnusedFile($certificate->image);
+        $this->deleteUnusedFile($certificate->pdf);
 
         return redirect()->route('admin.certificates.index')->with('status', "{$certificate->title} was deleted.");
+    }
+
+    /**
+     * Delete an uploaded file that no certificate uses any more.
+     */
+    private function deleteUnusedFile(?string $path): void
+    {
+        if ($path && ! Certificate::where('image', $path)->orWhere('pdf', $path)->exists()) {
+            ImageUploader::delete($path);
+        }
     }
 
     /**

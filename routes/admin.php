@@ -75,6 +75,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('subcategories', SubcategoryController::class)->except(['index', 'show']);
         Route::resource('coupons', CouponController::class)->except(['show']);
+        Route::post('certificates/{certificate}/duplicate', [CertificateController::class, 'duplicate'])->name('certificates.duplicate');
         Route::resource('certificates', CertificateController::class)->except(['show']);
         Route::resource('banners', BannerController::class)->except(['show']);
 
