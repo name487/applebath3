@@ -69,6 +69,7 @@ return [
         'password' => env('SHIPROCKET_PASSWORD'),
         'base_url' => rtrim(env('SHIPROCKET_BASE', 'https://apiv2.shiprocket.in/v1/external'), '/'),
         'pickup_location' => env('SHIPROCKET_PICKUP_LOCATION', 'work'),
+        'channel_id' => env('SHIPROCKET_CHANNEL_ID'),
         'pickup_pincode' => env('SHIPROCKET_PICKUP_PINCODE'),
         'pickup_city' => env('SHIPROCKET_PICKUP_CITY'),
         'pickup_state' => env('SHIPROCKET_PICKUP_STATE'),

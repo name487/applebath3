@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Razorpay;
+use App\Support\ShiprocketSettings;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,6 +21,7 @@ class CheckoutController extends Controller
             'installationDays' => $this->installationDays(),
             'customerDetails' => $request->user('customer')?->checkoutDetails() ?? [],
             'onlinePayment' => Razorpay::isConfigured(),
+            'codEnabled' => ShiprocketSettings::codEnabled() || ! Razorpay::isConfigured(),
         ]);
     }
 

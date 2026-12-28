@@ -23,6 +23,8 @@ use Illuminate\Support\Str;
     'payment_method', 'payment_status', 'payment_token', 'razorpay_order_id', 'razorpay_payment_id', 'paid_at',
     'shiprocket_order_id', 'shiprocket_shipment_id', 'awb_code', 'courier_name', 'shipping_status', 'label_url',
     'pickup_scheduled_at', 'delivered_at',
+    'delivery_address', 'courier_id', 'shipping_charge', 'estimated_delivery', 'tracking_history', 'invoice_url', 'manifest_url',
+    'return_shiprocket_order_id', 'return_shipment_id', 'return_awb_code', 'return_status',
 ])]
 #[Hidden(['payment_token'])]
 class Order extends Model
@@ -61,6 +63,12 @@ class Order extends Model
             'shiprocket_shipment_id' => 'integer',
             'pickup_scheduled_at' => 'datetime',
             'delivered_at' => 'datetime',
+            'delivery_address' => 'array',
+            'courier_id' => 'integer',
+            'shipping_charge' => 'float',
+            'tracking_history' => 'array',
+            'return_shiprocket_order_id' => 'integer',
+            'return_shipment_id' => 'integer',
         ];
     }
 

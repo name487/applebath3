@@ -247,6 +247,6 @@ class ShiprocketTest extends TestCase
     {
         $product = Product::where('slug', 'rio')->first();
 
-        $this->get(route('admin.products.edit', $product))->assertSee('Packed size for delivery');
+        $this->get(route('admin.products.edit', $product))->assertSee('Delivery and tax codes')->assertSee('HSN code')->assertSee('Packed size');
     }
 }

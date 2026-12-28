@@ -5,6 +5,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ShippingWebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -99,6 +100,8 @@ Route::middleware('throttle:20,1')->prefix('orders/{reference}/payment')->name('
 });
 
 Route::post('/razorpay/webhook', [PaymentController::class, 'webhook'])->name('razorpay.webhook');
+/* Shiprocket tracking updates. Shiprocket refuses webhook addresses with "shiprocket" in them. */
+Route::post('/delivery-updates', ShippingWebhookController::class)->name('shipping.webhook');
 
 /*
 |--------------------------------------------------------------------------

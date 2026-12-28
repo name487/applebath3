@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ProductPageController;
 use App\Http\Controllers\Admin\ServiceRequestController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ShipmentController;
+use App\Http\Controllers\Admin\ShippingController;
 use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -54,7 +55,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('pickup', [ShipmentController::class, 'schedulePickup'])->name('pickup');
             Route::post('label', [ShipmentController::class, 'label'])->name('label');
             Route::post('track', [ShipmentController::class, 'track'])->name('track');
+            Route::post('rates', [ShipmentController::class, 'rates'])->name('rates');
+            Route::post('invoice', [ShipmentController::class, 'invoice'])->name('invoice');
+            Route::post('manifest', [ShipmentController::class, 'manifest'])->name('manifest');
+            Route::post('cancel-shipment', [ShipmentController::class, 'cancelShipment'])->name('cancel-shipment');
+            Route::put('address', [ShipmentController::class, 'updateAddress'])->name('address');
+            Route::post('return', [ShipmentController::class, 'createReturn'])->name('return');
+            Route::post('return/courier', [ShipmentController::class, 'returnCourier'])->name('return.courier');
             Route::delete('/', [ShipmentController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('shipping')->name('shipping.')->controller(ShippingController::class)->group(function () {
+            Route::get('/', 'report')->name('report');
+            Route::get('failed-deliveries', 'failedDeliveries')->name('ndr');
+            Route::post('failed-deliveries/{awb}', 'answerFailedDelivery')->name('ndr.answer');
+            Route::get('settings', 'settings')->name('settings');
+            Route::put('settings', 'updateSettings')->name('settings.update');
+            Route::post('settings/test', 'testConnection')->name('settings.test');
+            Route::post('settings/webhook-token', 'newWebhookToken')->name('settings.webhook');
+            Route::post('settings/pickup', 'addPickupLocation')->name('settings.pickup');
+            Route::post('settings/pickup/use', 'useLocation')->name('settings.pickup.use');
+            Route::get('logs', 'logs')->name('logs');
         });
 
         Route::get('requests', [ServiceRequestController::class, 'index'])->name('requests.index');

@@ -221,6 +221,9 @@ class SaveProductRequest extends FormRequest
             'new_images' => ['array', 'max:12'],
             'new_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'drawing_count' => ['required', 'integer', 'min:0', 'max:20'],
+            'sku' => ['nullable', 'string', 'max:50', 'regex:/^[A-Za-z0-9._\/-]+$/'],
+            'hsn_code' => ['nullable', 'digits_between:4,8'],
+            'gst_rate' => ['nullable', 'numeric', 'min:0', 'max:28'],
             'ship_weight' => ['nullable', 'numeric', 'min:0.1', 'max:2000'],
             'ship_length' => ['nullable', 'integer', 'min:1', 'max:1000'],
             'ship_breadth' => ['nullable', 'integer', 'min:1', 'max:1000'],
@@ -268,6 +271,8 @@ class SaveProductRequest extends FormRequest
     {
         return [
             'bad_specs.max' => 'Each specification needs a name and a value.',
+            'sku.regex' => 'Use letters, numbers, dots, dashes, underscores and slashes in the SKU.',
+            'hsn_code.digits_between' => 'The HSN code has 4 to 8 digits.',
             'new_colors.*.hex.regex' => 'Pick the new colour with the colour box.',
             'sizes.*.mm.required' => 'Each size line needs the size in mm first.',
             'prices.*.min' => 'Prices must be whole rupees above 0.',

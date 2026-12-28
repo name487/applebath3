@@ -13,7 +13,7 @@ Built with Laravel 13 on PHP 8.3.
 - Product catalogue with categories and sub-categories, search, quick view and product pages with sizes, colours and A Series hydromassage packages
 - Wishlist and cart, stored in the visitor's browser
 - Checkout with GST, coupon codes, a choice of installation day, and payment online (Razorpay) or cash on delivery
-- Delivery through Shiprocket: create the shipment, assign a courier, book the pickup, print the label and track the parcel from the admin panel
+- Delivery through Shiprocket: compare couriers and rates, create the shipment, choose a courier, book the pickup, print the label, invoice and manifest, track the parcel (also by webhook), handle failed deliveries, RTO and returns, with an API log
 - Guides: Find Your Fit, Hydrotherapy, Steam, Customize, Plumbing Guide, Product Care, Warranty
 - Company pages: About, Our Story, Projects, Certificates, News, For Professionals, Contact
 - Google Translate in the top bar
@@ -58,7 +58,8 @@ Set these in `.env`:
 | `RAZORPAY_KEY`, `RAZORPAY_SECRET` | Razorpay API keys (Account & Settings > API keys). Test keys start with `rzp_test_`. Without them checkout offers cash on delivery only |
 | `RAZORPAY_WEBHOOK_SECRET` | The secret of the Razorpay webhook (see [Payments](#payments)) |
 | `SHIPROCKET_EMAIL`, `SHIPROCKET_PASSWORD` | The Shiprocket API user (Settings > API). Put a password with `#`, `$` or `&` in single quotes |
-| `SHIPROCKET_PICKUP_LOCATION` | The name of the pickup address in Shiprocket that orders are collected from. Default: `work` |
+| `SHIPROCKET_PICKUP_LOCATION` | The name of the pickup address in Shiprocket that orders are collected from. Default: `work`. Can be changed under Shipping, Settings |
+| `SHIPROCKET_CHANNEL_ID` | Optional Shiprocket channel ID. Can be set under Shipping, Settings |
 | `SHIPROCKET_WAREHOUSE_*`, `SHIPROCKET_COMPANY_NAME` | The warehouse address, used by `php artisan shiprocket:check --add-pickup` to create that pickup address |
 | `SHIPROCKET_DEFAULT_WEIGHT`, `_LENGTH`, `_BREADTH`, `_HEIGHT` | Packed size (kg and cm) for products without their own. Defaults: 40 kg, 175 × 85 × 65 cm |
 
@@ -155,15 +156,36 @@ Switch to live keys (`rzp_live_...`) when you are ready to take real payments.
 
 ## Delivery (Shiprocket)
 
-1. Fill in the `SHIPROCKET_*` settings, then run `php artisan shiprocket:check`. It signs in and lists your pickup addresses. If the one named in `SHIPROCKET_PICKUP_LOCATION` is missing, run `php artisan shiprocket:check --add-pickup` to create it from the warehouse address.
-2. Set each product's **packed size for delivery** in the admin panel (weight and box size). Products without one use the defaults.
-3. On an order, under **Delivery (Shiprocket)**:
-   - **Create Shiprocket order**: check the weight and box size first. Cash-on-delivery orders are sent as COD for the order total, paid orders as prepaid. Orders still waiting for online payment, and cancelled orders, cannot be sent.
-   - **Assign courier**: Shiprocket picks the courier and gives the tracking number (AWB). The customer is emailed it unless you untick the box.
-   - **Schedule pickup**, **Print label**, **Refresh tracking** and **Cancel in Shiprocket**.
-4. The customer sees the courier, tracking number and a **Track your parcel** link on their order page.
+Everything is under **Shipping** in the admin panel (Overview, Failed deliveries, Settings, API log) and on each order.
 
-Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page.
+### Settings (Shipping, Settings)
+
+- **API user**: in Shiprocket go to Settings, API, Configure, and create an API user with an email that has no Shiprocket account yet. Enter its email and password here (the password is stored encrypted). The `SHIPROCKET_EMAIL` and `SHIPROCKET_PASSWORD` in `.env` are used when these are empty. **Test connection** signs in. The sign-in token lasts 10 days and renews by itself.
+- **Pickup addresses** saved in Shiprocket are listed. Add one (nickname, contact person, phone, email, address, city, state, PIN) or click **Use this**. The nickname in use is sent with every order. Shiprocket may ask you to verify a new address's phone number.
+- **Channel ID** (optional), **Use Shiprocket** on/off, and **Offer cash on delivery** on/off. COD can only be turned off when online payment is set up. Carts with a "Price on Request" product can still be sent as order requests.
+- **Webhook**: copy the URL (`/delivery-updates`) and the security token into Shiprocket, Settings, API, Webhooks. Tracking updates then arrive by themselves, and a delivered parcel marks the order delivered.
+
+### Products
+
+Under **Delivery and tax codes** on each product: **SKU**, **HSN code** and **GST %** (empty uses the shop rate), plus the packed weight and box size (empty uses the defaults). The SKU and HSN are sent to Shiprocket, and the HSN also prints on the tax invoice.
+
+### On an order (Delivery (Shiprocket))
+
+- **Check couriers and rates**: every courier for the customer's PIN code with its rate, delivery time and rating, and Shiprocket's recommendation.
+- **Create Shiprocket order**: sends the order number and date, pickup nickname, billing and delivery address, items (name, SKU, quantity, price, coupon discount share, GST %, HSN), Prepaid or COD, the total and the package size. Orders waiting for online payment, and cancelled orders, cannot be sent.
+- **Choose** a courier from the rates, or **Assign recommended courier**. This gives the tracking number (AWB) and saves the courier and shipping charge. The customer is emailed the tracking number.
+- **Schedule pickup** (saves the pickup date), **Print label**, **Print manifest**, **Shiprocket invoice**, and **Refresh tracking** (status, expected delivery date and tracking history).
+- **Cancel shipment only** (the order can get another courier) or **Cancel order in Shiprocket**.
+- **Change the delivery address**, here and in Shiprocket, before a courier is assigned.
+- **Return**: after delivery, or when a return request is open, **Create return in Shiprocket**, then **Book the return pickup**. For a replacement, send the new product as a new order once the return is on its way.
+
+### Failed deliveries, RTO and reports
+
+- **Failed deliveries** lists the parcels the courier could not deliver (NDR), with the reason and attempts. Choose **Deliver again** or **Return to us (RTO)**.
+- **Overview** counts orders not yet sent, on the way, delivered and returned (RTO). It also shows shipping charges, and COD still to collect or delivered but not yet marked paid. COD remittance statements and weight disputes are in the Shiprocket dashboard, under Billing.
+- **API log** keeps every call to Shiprocket and every webhook for 90 days, with what was sent and answered (never the password). Each order links to its own calls. Old entries are removed by `php artisan model:prune` (run daily by the scheduler).
+
+Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page. `php artisan shiprocket:check` still signs in and lists the pickup addresses from the command line.
 
 ## Returns, refunds and cancellations
 

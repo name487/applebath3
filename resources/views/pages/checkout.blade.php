@@ -135,7 +135,7 @@
                                 <label class="pay-option"><input type="radio" name="payment_method" value="razorpay" checked>
                                     <span><b>Pay online</b><small>UPI, cards, net banking and wallets, secured by Razorpay</small></span></label>
                             @endif
-                            <label class="pay-option"><input type="radio" name="payment_method" value="cod" @checked(! $onlinePayment)>
+                            <label class="pay-option" id="cod-option" @unless ($codEnabled) data-off hidden @endunless><input type="radio" name="payment_method" value="cod" @checked(! $onlinePayment)>
                                 <span><b>Cash on delivery</b><small>Pay the courier in cash or UPI when your order arrives</small></span></label>
                             <p class="note" id="pay-note" hidden>Some products are priced on request, so online payment is not available.
                                 Place the order and our team will confirm the price before delivery.</p>
@@ -213,6 +213,12 @@
         var online = form.querySelector('input[name="payment_method"][value="razorpay"]'),
             cod = form.querySelector('input[name="payment_method"][value="cod"]');
         document.getElementById('pay-note').hidden = priced || !online;
+        /* cash on delivery turned off: only shown for carts with a "Price on Request" product */
+        var codOption = document.getElementById('cod-option');
+        if (codOption.hasAttribute('data-off')) {
+            codOption.hidden = priced;
+            if (priced && online) online.checked = true;
+        }
         if (!online) return;
         online.disabled = !priced;
         if (!priced) cod.checked = true;

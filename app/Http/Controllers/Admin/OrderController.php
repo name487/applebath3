@@ -7,8 +7,10 @@ use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Mail\OrderStatusChanged;
 use App\Models\Order;
+use App\Models\ShiprocketLog;
 use App\Support\MailAfterResponse;
 use App\Support\Shiprocket;
+use App\Support\ShiprocketSettings;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -39,6 +41,11 @@ class OrderController extends Controller
             'statuses' => OrderStatus::cases(),
             'package' => Shiprocket::packageFor($order),
             'shiprocketReady' => Shiprocket::isConfigured(),
+            'shiprocketOn' => ShiprocketSettings::all()['enabled'],
+            'pickupLocation' => ShiprocketSettings::all()['pickup_location'],
+            'rates' => session("shiprocket_rates.{$order->id}"),
+            'delivery' => Shiprocket::deliveryAddress($order),
+            'logCount' => ShiprocketLog::where('order_id', $order->id)->count(),
         ]);
     }
 

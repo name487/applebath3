@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use App\Enums\PaymentMethod;
 use App\Models\Product;
+use App\Support\Razorpay;
+use App\Support\ShiprocketSettings;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Http\FormRequest;
@@ -95,6 +97,14 @@ class StoreOrderRequest extends FormRequest
                 }
 
                 $products = $this->products();
+
+                /* With cash on delivery turned off, priced carts are paid online. Carts with a
+                   "Price on Request" product still come in as order requests. */
+                $priced = collect($this->input('items'))->every(fn ($item): bool => (int) ($item['price'] ?? 0) > 0);
+                if ($priced && ! ShiprocketSettings::codEnabled() && Razorpay::isConfigured()
+                    && PaymentMethod::tryFrom((string) $this->input('payment_method')) !== PaymentMethod::Razorpay) {
+                    $validator->errors()->add('payment_method', 'Cash on delivery is not available at the moment. Please pay online.');
+                }
 
                 foreach ($this->input('items') as $index => $item) {
                     $product = $products->get($item['id']);

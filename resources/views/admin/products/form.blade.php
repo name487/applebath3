@@ -427,7 +427,13 @@
 
 
         <section class="card">
-            <h2>Packed size for delivery</h2>
+            <h2>Delivery and tax codes</h2>
+            <div class="row2">
+                <div class="field"><label for="sku">SKU</label><input id="sku" name="sku" maxlength="50" value="{{ old('sku', $product->sku) }}" placeholder="{{ $product->slug ?: 'e.g. AV-RIO' }}"><div class="hint">Your stock code. Leave empty to use the web name. The chosen option is added, e.g. AV-RIO-a1.</div></div>
+                <div class="field"><label for="hsn_code">HSN code</label><input id="hsn_code" name="hsn_code" maxlength="12" inputmode="numeric" value="{{ old('hsn_code', $product->hsn_code) }}" placeholder="e.g. 3922"><div class="hint">Sent to Shiprocket and couriers with the parcel.</div></div>
+                <div class="field"><label for="gst_rate">GST %</label><input id="gst_rate" name="gst_rate" type="number" step="0.01" min="0" max="28" value="{{ old('gst_rate', $product->gst_rate) }}" placeholder="{{ \App\Models\Setting::group('shop')['gst_rate'] }}"><div class="hint">Leave empty for the shop rate under Settings.</div></div>
+            </div>
+            <h3 style="margin-top:6px">Packed size</h3>
             <p class="hint">The box as the courier sees it, used for Shiprocket. Leave empty to use the default
                 ({{ config('services.shiprocket.default_package.weight') }} kg,
                 {{ config('services.shiprocket.default_package.length') }} × {{ config('services.shiprocket.default_package.breadth') }} × {{ config('services.shiprocket.default_package.height') }} cm).</p>

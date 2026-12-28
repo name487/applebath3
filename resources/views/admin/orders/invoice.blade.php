@@ -119,6 +119,7 @@
                 <td>
                     @if ($line['image'])<img class="thumb" src="{{ $line['image'] }}" alt="">@endif
                     {{ $line['name'] }}@if ($line['options'] !== '')<br><span class="small">{{ $line['options'] }}</span>@endif
+                    @if ($line['hsn'] !== '')<br><span class="small">HSN {{ $line['hsn'] }}</span>@endif
                 </td>
                 <td class="center">{{ $line['qty'] }}</td>
                 <td class="num">{{ $rupees($line['price']) }}</td>

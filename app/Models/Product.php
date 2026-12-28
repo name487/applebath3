@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable([
-    'slug', 'name', 'category_id', 'shape', 'series', 'sizes', 'images', 'drawing_count',
+    'slug', 'sku', 'name', 'category_id', 'shape', 'series', 'sizes', 'images', 'drawing_count',
     'description', 'specs', 'tags', 'prices', 'is_active', 'position',
-    'ship_weight', 'ship_length', 'ship_breadth', 'ship_height',
+    'ship_weight', 'ship_length', 'ship_breadth', 'ship_height', 'hsn_code', 'gst_rate',
     'colors', 'warranty', 'warranty_lines', 'care_text', 'variation_images',
     'details_text', 'faq', 'show_comparison', 'comparison', 'pick_size',
 ])]
@@ -52,6 +52,7 @@ class Product extends Model
             'drawing_count' => 'integer',
             'is_active' => 'boolean',
             'ship_weight' => 'float',
+            'gst_rate' => 'float',
             'colors' => 'array',
             'variation_images' => 'array',
             'faq' => 'array',

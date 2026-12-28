@@ -23,6 +23,7 @@
                 ['admin.enquiries.index', 'Enquiries', 'enquiries', 'admin.enquiries.*', $newEnquiries],
                 ['admin.requests.index', 'Returns', 'returns', 'admin.requests.*', $openRequests],
                 ['admin.customers.index', 'Customers', 'customers', 'admin.customers.*', null],
+                ['admin.shipping.report', 'Shipping', 'truck', 'admin.shipping.*', null],
             ]],
             ['Catalogue', [
                 ['admin.products.index', 'Products', 'products', 'admin.products.*', null],

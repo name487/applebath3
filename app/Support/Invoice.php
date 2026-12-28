@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\Setting;
 
 /**
@@ -16,7 +17,7 @@ class Invoice
     /**
      * @return array{
      *     number: string, date: string, seller: array<string, string>, buyer: array<string, string|null>,
-     *     lines: list<array{name: string, image: string|null, options: string, qty: int, price: int, amount: int}>,
+     *     lines: list<array{name: string, hsn: string, image: string|null, options: string, qty: int, price: int, amount: int}>,
      *     subtotal: int, discount: int, code: string, taxable: int, rate: float|int, included: bool,
      *     taxes: list<array{label: string, amount: int}>, gst: int, total: int, words: string, footer: string,
      *     logo: string|null
@@ -48,6 +49,8 @@ class Invoice
 
         $logo = public_path('images/brand/avivo-logo.png');
 
+        $hsn = Product::whereIn('slug', array_column($order->items, 'id'))->pluck('hsn_code', 'slug')->filter()->all();
+
         return [
             'number' => (string) $order->invoiceLabel(),
             'date' => ($order->invoiced_at ?? now())->timezone(config('shop.timezone'))->format('j M Y'),
@@ -65,6 +68,7 @@ class Invoice
             ],
             'lines' => array_map(fn (array $item, ?string $picture): array => [
                 'name' => $item['name'],
+                'hsn' => (string) ($hsn[$item['id'] ?? ''] ?? ''),
                 'image' => MailImage::dataUri($picture, 120),
                 'options' => (string) ($item['options'] ?? ''),
                 'qty' => (int) $item['qty'],
