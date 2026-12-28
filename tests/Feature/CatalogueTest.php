@@ -28,22 +28,26 @@ class CatalogueTest extends TestCase
     }
 
     /**
-     * The globals without the products and sub-categories added later from
-     * database/data/shower-trays-and-saunas.json, to compare with the original website.
+     * The globals without the categories, products and sub-categories added later from the
+     * files in database/data (shower trays, saunas, accessories, steam rooms), to compare
+     * with the original website.
      *
      * @param  array<string, mixed>  $globals
      * @return array<string, mixed>
      */
     private function withoutAdditions(array $globals): array
     {
-        $additions = json_decode(file_get_contents(database_path('data/shower-trays-and-saunas.json')), true);
-        $products = array_column($additions['products'], 'slug');
-        $subs = array_column($additions['subcategories'], 'slug');
+        $additions = collect(['shower-trays-and-saunas', 'accessories-and-steam-rooms'])
+            ->map(fn (string $file) => json_decode(file_get_contents(database_path("data/{$file}.json")), true));
+        $products = $additions->flatMap(fn (array $data) => array_column($data['products'], 'slug'))->all();
+        $subs = $additions->flatMap(fn (array $data) => array_column($data['subcategories'], 'slug'))->all();
+        $categories = $additions->flatMap(fn (array $data) => array_column($data['categories'] ?? [], 'slug'))->all();
 
         $globals['PRODUCTS'] = array_values(array_filter($globals['PRODUCTS'], fn (array $product) => ! in_array($product['id'], $products, true)));
         $globals['PRICES'] = array_diff_key($globals['PRICES'], array_flip($products));
         $globals['SUBMATCH'] = array_diff_key($globals['SUBMATCH'], array_flip($subs));
         $globals['SUBIMAGES'] = array_diff_key($globals['SUBIMAGES'], array_flip($subs));
+        $globals['CATEGORIES'] = array_values(array_filter($globals['CATEGORIES'], fn (array $category) => ! in_array($category['id'], $categories, true)));
         $globals['CATEGORIES'] = array_map(fn (array $category) => [
             ...$category,
             'subs' => array_values(array_filter($category['subs'], fn (array $sub) => ! in_array($sub[0], $subs, true))),
@@ -56,6 +60,10 @@ class CatalogueTest extends TestCase
     {
         $original = json_decode(file_get_contents(base_path('tests/Fixtures/original-catalogue.json')), true);
         $globals = $this->withoutAdditions($this->globals());
+
+        // the empty "Bathtub Accessories" placeholder under Bathtubs became its own category
+        $original['CATEGORIES'][0]['subs'] = array_values(array_filter($original['CATEGORIES'][0]['subs'], fn (array $sub) => $sub[0] !== 'accessories'));
+        unset($original['SUBMATCH']['accessories'], $original['SUBIMAGES']['accessories']);
 
         foreach (['PRODUCTS', 'PRICES', 'CATEGORIES', 'SUBMATCH', 'SUBIMAGES', 'SHAPES', 'SITE'] as $name) {
             $this->assertEquals($original[$name], $globals[$name], "window.{$name} differs from the original data");
@@ -127,7 +135,7 @@ class CatalogueTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(55 + 12, Product::count());
-        $this->assertSame(6, Category::count());
+        $this->assertSame(55 + 12 + 48, Product::count());
+        $this->assertSame(7, Category::count());
     }
 }

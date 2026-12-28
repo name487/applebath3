@@ -58,10 +58,11 @@ class ProductPageContentTest extends TestCase
     {
         $original = json_decode(file_get_contents(base_path('tests/Fixtures/original-product-options.json')), true);
         $globals = $this->globals();
+        $originalSets = array_keys($original['PACKAGES']);
 
-        $this->assertSame($original['PACKAGES'], $globals['PACKAGES']);
-        $this->assertSame($original['SERIES_NAMES'], $globals['SERIES_NAMES']);
-        $this->assertSame($original['PACK_TITLES'], $globals['PACK_TITLES']);
+        $this->assertSame($original['PACKAGES'], array_intersect_key($globals['PACKAGES'], array_flip($originalSets)));
+        $this->assertSame($original['SERIES_NAMES'], array_intersect_key($globals['SERIES_NAMES'], array_flip($originalSets)));
+        $this->assertSame($original['PACK_TITLES'], array_intersect_key($globals['PACK_TITLES'], array_flip($originalSets)));
         $this->assertSame($original['VARIATION_IMAGES'], $globals['VARIATION_IMAGES']);
         $this->assertSame($original['COLORS']['swatch'], $globals['COLORS']['swatch']);
 
@@ -339,6 +340,7 @@ class ProductPageContentTest extends TestCase
         $rio = Product::where('slug', 'rio')->sole();
         $set = OptionSet::where('slug', $rio->series[0])->sole();
         $original = $set->options;
+        $sets = OptionSet::count();
 
         $this->get(route('admin.products.edit', $rio))->assertSee('Choices of '.$set->name)->assertSee('Change them only for this product');
 
@@ -346,7 +348,7 @@ class ProductPageContentTest extends TestCase
         $this->put(route('admin.products.update', $rio), $this->productForm($rio, ['set_options' => [$set->slug => $this->choicesForm($set)]]))
             ->assertSessionHasNoErrors();
         $this->assertSame([$set->slug], $rio->fresh()->series);
-        $this->assertSame(4, OptionSet::count());
+        $this->assertSame($sets, OptionSet::count());
 
         // a shared set is copied for this product only, by default
         $choices = $this->choicesForm($set);

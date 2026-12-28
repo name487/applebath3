@@ -3,32 +3,48 @@
 namespace App\Support;
 
 use App\Models\Category;
+use App\Models\OptionSet;
 use App\Models\Product;
 use App\Models\Subcategory;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Adds products and sub-categories from a data file, such as
+ * Adds categories, option sets, sub-categories and products from a data file, such as
  * database/data/shower-trays-and-saunas.json. Only what is missing is added, matched by
- * web address (slug): products and sub-categories staff have already edited are never
- * changed. Items whose category does not exist yet are skipped.
+ * web address (slug): anything staff have already edited is never changed. Items whose
+ * category does not exist are skipped.
  */
 class CatalogueAdditions
 {
     /**
-     * @return array{subcategories: int, products: int} how many were added
+     * @return array{categories: int, option_sets: int, subcategories: int, products: int} how many were added
      */
     public static function import(string $file): array
     {
         $data = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
-        $categories = Category::pluck('id', 'slug');
-        $added = ['subcategories' => 0, 'products' => 0];
+        $added = ['categories' => 0, 'option_sets' => 0, 'subcategories' => 0, 'products' => 0];
 
-        if ($categories->isEmpty()) {
+        if (! Category::exists()) {
             return $added;
         }
 
-        DB::transaction(function () use ($data, $categories, &$added): void {
+        DB::transaction(function () use ($data, &$added): void {
+            foreach ($data['categories'] ?? [] as $category) {
+                if (! Category::where('slug', $category['slug'])->exists()) {
+                    Category::create([...$category, 'position' => (int) Category::max('position') + 1]);
+                    $added['categories']++;
+                }
+            }
+
+            foreach ($data['option_sets'] ?? [] as $set) {
+                if (! OptionSet::where('slug', $set['slug'])->exists()) {
+                    OptionSet::create([...$set, 'position' => (int) OptionSet::max('position') + 1]);
+                    $added['option_sets']++;
+                }
+            }
+
+            $categories = Category::pluck('id', 'slug');
+
             foreach ($data['subcategories'] ?? [] as $subcategory) {
                 $categoryId = $categories[$subcategory['category']] ?? null;
 

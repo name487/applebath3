@@ -1,0 +1,1758 @@
+{
+ "categories": [
+  {
+   "slug": "bathtub-accessories",
+   "name": "Bathtub Accessories",
+   "image": "images/bathtub-accessories/headrest-pu-001.webp"
+  }
+ ],
+ "option_sets": [
+  {
+   "slug": "faucet-finish",
+   "name": "Faucet finish (Set B)",
+   "display_name": "Finish",
+   "box_title": "Select Finish",
+   "layout": "list",
+   "options": [
+    {
+     "name": "Chrome",
+     "box": null,
+     "price": 0,
+     "features": []
+    },
+    {
+     "name": "Rose Gold",
+     "box": null,
+     "price": 1,
+     "features": []
+    },
+    {
+     "name": "Gold",
+     "box": null,
+     "price": 1,
+     "features": []
+    },
+    {
+     "name": "Matt Black",
+     "box": null,
+     "price": 1,
+     "features": []
+    }
+   ]
+  }
+ ],
+ "subcategories": [
+  {
+   "category": "bathtub-accessories",
+   "slug": "headrests",
+   "name": "Headrests",
+   "image": "images/bathtub-accessories/headrest-pu-007.webp",
+   "match_shapes": [
+    "headrests"
+   ],
+   "match_series": [],
+   "products": []
+  },
+  {
+   "category": "bathtub-accessories",
+   "slug": "bath-handles",
+   "name": "Handles",
+   "image": "images/bathtub-accessories/bathtub-handle-aphpu-002.webp",
+   "match_shapes": [
+    "bath-handles"
+   ],
+   "match_series": [],
+   "products": []
+  },
+  {
+   "category": "bathtub-accessories",
+   "slug": "bath-faucets",
+   "name": "Faucets",
+   "image": "images/bathtub-accessories/free-standing-faucet-set-a-chrome.webp",
+   "match_shapes": [
+    "bath-faucets"
+   ],
+   "match_series": [],
+   "products": []
+  },
+  {
+   "category": "bathtub-accessories",
+   "slug": "overflow-sets",
+   "name": "Overflow Sets",
+   "image": "images/bathtub-accessories/overflow-set-m-6.webp",
+   "match_shapes": [
+    "overflow-sets"
+   ],
+   "match_series": [],
+   "products": []
+  }
+ ],
+ "placeholder_prices": [
+  "deck-faucet-set-no-1",
+  "deck-faucet-set-no-2",
+  "deck-faucet-set-no-3",
+  "deck-faucet-set-no-4",
+  "archies",
+  "vivanta",
+  "alexa",
+  "vivon",
+  "glassia",
+  "allura",
+  "ovino",
+  "mellisa",
+  "allegra",
+  "arcelor",
+  "ameo-i",
+  "ameo-ii",
+  "ameo-iii",
+  "lopa-quadrant",
+  "lopa-square",
+  "lola",
+  "elle",
+  "amilya"
+ ],
+ "products": [
+  {
+   "slug": "headrest-pu-001",
+   "name": "Bathtub Headrest PU-001",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-001.webp",
+    "images/bathtub-accessories/headrest-pu-001-front.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A soft headrest that sits on the rim of the bathtub, without a vacuum point.",
+   "specs": {
+    "Model": "PU-001",
+    "Material": "PU foam",
+    "Fixing": "Without vacuum point"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    2600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-001\nA soft headrest that sits on the rim of the bathtub, without a vacuum point.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-002",
+   "name": "Bathtub Headrest PU-002",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-002.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A soft PU headrest for the rim of free-standing and built-in bathtubs.",
+   "specs": {
+    "Model": "PU-002",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    3200
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-002\nA soft PU headrest for the rim of free-standing and built-in bathtubs.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-003",
+   "name": "Bathtub Headrest PU-003",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-003.webp",
+    "images/bathtub-accessories/headrest-pu-003-size.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rounded pebble-shaped headrest for the corner of the bathtub.",
+   "specs": {
+    "Model": "PU-003",
+    "Material": "PU foam",
+    "Size": "250 x 180 x 50 mm"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    3600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-003\nA rounded pebble-shaped headrest for the corner of the bathtub.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-004",
+   "name": "Bathtub Headrest PU-004",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-004.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A wide curved headrest that supports the neck and head.",
+   "specs": {
+    "Model": "PU-004",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    3600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-004\nA wide curved headrest that supports the neck and head.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-005",
+   "name": "Bathtub Headrest PU-005",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-005.webp",
+    "images/bathtub-accessories/headrest-pu-005-shape.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A wedge-shaped headrest made for the backrest of rectangular jacuzzi bathtubs.",
+   "specs": {
+    "Model": "PU-005",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    5500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-005\nA wedge-shaped headrest made for the backrest of rectangular jacuzzi bathtubs.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-006",
+   "name": "Bathtub Headrest PU-006",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-006.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A curved headrest made for round and corner jacuzzi bathtubs.",
+   "specs": {
+    "Model": "PU-006",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    9900
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-006\nA curved headrest made for round and corner jacuzzi bathtubs.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-007",
+   "name": "Bathtub Headrest PU-007",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-007.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A headrest held between two chrome posts on the rim of the bathtub.",
+   "specs": {
+    "Model": "PU-007",
+    "Material": "PU foam",
+    "Fixing": "Two chrome posts"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    7500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-007\nA headrest held between two chrome posts on the rim of the bathtub.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-008",
+   "name": "Bathtub Headrest PU-008",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-008.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A curved headrest that follows the slope of the bathtub's backrest.",
+   "specs": {
+    "Model": "PU-008",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    6500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-008\nA curved headrest that follows the slope of the bathtub's backrest.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "headrest-pu-009",
+   "name": "Bathtub Headrest PU-009",
+   "category": "bathtub-accessories",
+   "shape": "headrests",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/headrest-pu-009.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A large curved headrest for round bathtubs and spas.",
+   "specs": {
+    "Model": "PU-009",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "headrest",
+    "pillow",
+    "bath pillow",
+    "accessories"
+   ],
+   "prices": [
+    12600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Headrest PU-009\nA large curved headrest for round bathtubs and spas.\n- Soft and comfortable to rest on\n- Easy to install\n- Rust-free PU foam\n- Sits close to the tub, durable and strong\n- Long service life\n- High elasticity and non-slip surface\n- Weather and water resistant"
+  },
+  {
+   "slug": "bathtub-handle-aphpu-001",
+   "name": "Bathtub Handle APHPU-001",
+   "category": "bathtub-accessories",
+   "shape": "bath-handles",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/bathtub-handle-aphpu-001.webp",
+    "images/bathtub-accessories/bathtub-handle-aphpu-001-chrome.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A grab handle fitted to the side of the bathtub, for a safe grip getting in and out.",
+   "specs": {
+    "Model": "APHPU-001",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "handle",
+    "grab handle",
+    "grab bar",
+    "accessories"
+   ],
+   "prices": [
+    2600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Bathtub handle APHPU-001\nA grab handle fitted to the side of the bathtub, for a safe grip getting in and out.\n- Comfortable, non-slip grip even with wet hands\n- Rust-free PU foam\n- Easy to install\n- Durable and strong\n- Weather and water resistant"
+  },
+  {
+   "slug": "bathtub-handle-aphpu-002",
+   "name": "Bathtub Handle APHPU-002",
+   "category": "bathtub-accessories",
+   "shape": "bath-handles",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/bathtub-handle-aphpu-002.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A grab handle fitted to the side of the bathtub, for a safe grip getting in and out.",
+   "specs": {
+    "Model": "APHPU-002",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "handle",
+    "grab handle",
+    "grab bar",
+    "accessories"
+   ],
+   "prices": [
+    3200
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Bathtub handle APHPU-002\nA grab handle fitted to the side of the bathtub, for a safe grip getting in and out.\n- Comfortable, non-slip grip even with wet hands\n- Rust-free PU foam\n- Easy to install\n- Durable and strong\n- Weather and water resistant"
+  },
+  {
+   "slug": "bathtub-handle-aphpu-003",
+   "name": "Bathtub Handle APHPU-003",
+   "category": "bathtub-accessories",
+   "shape": "bath-handles",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/bathtub-handle-aphpu-003.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A grab handle fitted to the side of the bathtub, for a safe grip getting in and out.",
+   "specs": {
+    "Model": "APHPU-003",
+    "Material": "PU foam"
+   },
+   "tags": [
+    "handle",
+    "grab handle",
+    "grab bar",
+    "accessories"
+   ],
+   "prices": [
+    2600
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Bathtub handle APHPU-003\nA grab handle fitted to the side of the bathtub, for a safe grip getting in and out.\n- Comfortable, non-slip grip even with wet hands\n- Rust-free PU foam\n- Easy to install\n- Durable and strong\n- Weather and water resistant"
+  },
+  {
+   "slug": "deck-faucet-set-no-1",
+   "name": "Deck-Mounted Bath Faucet Set No-1",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/deck-faucet-set-no-1.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Deck-mounted faucet set with spout, three controls and a hand shower, for jacuzzi and acrylic bathtubs.",
+   "specs": {
+    "Model": "Faucet Set No-1",
+    "Mounting": "Deck mounted",
+    "Finish": "Chrome"
+   },
+   "tags": [
+    "faucet",
+    "tap",
+    "mixer",
+    "deck mounted",
+    "accessories"
+   ],
+   "prices": [
+    18500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Deck-mounted faucet set No-1\nDeck-mounted faucet set with spout, three controls and a hand shower, for jacuzzi and acrylic bathtubs.\n- Mounts on the rim of the bathtub\n- Hot and cold water controls\n- Hand shower with flexible hose\n- Chrome finish"
+  },
+  {
+   "slug": "deck-faucet-set-no-2",
+   "name": "Deck-Mounted Bath Faucet Set No-2",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/deck-faucet-set-no-2.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Deck-mounted faucet set with square controls, spout and a slim hand shower.",
+   "specs": {
+    "Model": "Faucet Set No-2",
+    "Mounting": "Deck mounted",
+    "Finish": "Chrome"
+   },
+   "tags": [
+    "faucet",
+    "tap",
+    "mixer",
+    "deck mounted",
+    "accessories"
+   ],
+   "prices": [
+    22500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Deck-mounted faucet set No-2\nDeck-mounted faucet set with square controls, spout and a slim hand shower.\n- Mounts on the rim of the bathtub\n- Hot and cold water controls\n- Hand shower with flexible hose\n- Chrome finish"
+  },
+  {
+   "slug": "deck-faucet-set-no-3",
+   "name": "Deck-Mounted Bath Faucet Set No-3",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/deck-faucet-set-no-3.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Deck-mounted faucet set with a wide waterfall spout, cross-head controls and hand shower.",
+   "specs": {
+    "Model": "Faucet Set No-3",
+    "Mounting": "Deck mounted",
+    "Finish": "Chrome"
+   },
+   "tags": [
+    "faucet",
+    "tap",
+    "mixer",
+    "deck mounted",
+    "accessories"
+   ],
+   "prices": [
+    26500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Deck-mounted faucet set No-3\nDeck-mounted faucet set with a wide waterfall spout, cross-head controls and hand shower.\n- Mounts on the rim of the bathtub\n- Hot and cold water controls\n- Hand shower with flexible hose\n- Chrome finish"
+  },
+  {
+   "slug": "deck-faucet-set-no-4",
+   "name": "Deck-Mounted Bath Faucet Set No-4",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/deck-faucet-set-no-4.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Deck-mounted faucet set with an arched waterfall spout, lever controls and hand shower.",
+   "specs": {
+    "Model": "Faucet Set No-4",
+    "Mounting": "Deck mounted",
+    "Finish": "Chrome"
+   },
+   "tags": [
+    "faucet",
+    "tap",
+    "mixer",
+    "deck mounted",
+    "accessories"
+   ],
+   "prices": [
+    24500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Deck-mounted faucet set No-4\nDeck-mounted faucet set with an arched waterfall spout, lever controls and hand shower.\n- Mounts on the rim of the bathtub\n- Hot and cold water controls\n- Hand shower with flexible hose\n- Chrome finish"
+  },
+  {
+   "slug": "free-standing-faucet-set-a-chrome",
+   "name": "Free-Standing Bath Faucet Set A, Chrome",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/free-standing-faucet-set-a-chrome.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A free-standing bathtub filler with a gooseneck spout and hand shower, in chrome.",
+   "specs": {
+    "Model": "Faucet Set A",
+    "Finish": "Chrome",
+    "Flow": "45 litres a minute",
+    "Connection": "1/2 inch, under floor"
+   },
+   "tags": [
+    "faucet",
+    "free standing",
+    "bath filler",
+    "floor mounted",
+    "accessories",
+    "chrome"
+   ],
+   "prices": [
+    42500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Free-standing faucet set A, chrome\nA gooseneck spout and hand shower on a floor-mounted column. Made for our extra-wide bathtubs, this filler has a flow of 45 litres a minute, almost twice that of a standard bathtub filler, so the tub fills quickly. It pairs well with any free-standing bathtub.\n- Solid brass spout, stainless steel body and zinc handles\n- Hand shower with a 59 inch (1.5 m) hose\n- Mounts under the floor, with a 1/2 inch connection\n- Includes the under-floor rough-in valve"
+  },
+  {
+   "slug": "free-standing-faucet-set-a-rose-gold",
+   "name": "Free-Standing Bath Faucet Set A, Rose Gold",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/free-standing-faucet-set-a-rose-gold.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A free-standing bathtub filler with a gooseneck spout and hand shower, in rose gold.",
+   "specs": {
+    "Model": "Faucet Set A",
+    "Finish": "Rose Gold",
+    "Flow": "45 litres a minute",
+    "Connection": "1/2 inch, under floor"
+   },
+   "tags": [
+    "faucet",
+    "free standing",
+    "bath filler",
+    "floor mounted",
+    "accessories",
+    "rose gold"
+   ],
+   "prices": [
+    48500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Free-standing faucet set A, rose gold\nA gooseneck spout and hand shower on a floor-mounted column. Made for our extra-wide bathtubs, this filler has a flow of 45 litres a minute, almost twice that of a standard bathtub filler, so the tub fills quickly. It pairs well with any free-standing bathtub.\n- Solid brass spout, stainless steel body and zinc handles\n- Hand shower with a 59 inch (1.5 m) hose\n- Mounts under the floor, with a 1/2 inch connection\n- Includes the under-floor rough-in valve"
+  },
+  {
+   "slug": "free-standing-faucet-set-a-matt-black",
+   "name": "Free-Standing Bath Faucet Set A, Matt Black",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/free-standing-faucet-set-a-matt-black.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A free-standing bathtub filler with a gooseneck spout and hand shower, in matt black.",
+   "specs": {
+    "Model": "Faucet Set A",
+    "Finish": "Matt Black",
+    "Flow": "45 litres a minute",
+    "Connection": "1/2 inch, under floor"
+   },
+   "tags": [
+    "faucet",
+    "free standing",
+    "bath filler",
+    "floor mounted",
+    "accessories",
+    "matt black"
+   ],
+   "prices": [
+    48500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Free-standing faucet set A, matt black\nA gooseneck spout and hand shower on a floor-mounted column. Made for our extra-wide bathtubs, this filler has a flow of 45 litres a minute, almost twice that of a standard bathtub filler, so the tub fills quickly. It pairs well with any free-standing bathtub.\n- Solid brass spout, stainless steel body and zinc handles\n- Hand shower with a 59 inch (1.5 m) hose\n- Mounts under the floor, with a 1/2 inch connection\n- Includes the under-floor rough-in valve"
+  },
+  {
+   "slug": "free-standing-faucet-set-b",
+   "name": "Free-Standing Bath Faucet Set B",
+   "category": "bathtub-accessories",
+   "shape": "bath-faucets",
+   "series": [
+    "faucet-finish"
+   ],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/free-standing-faucet-set-b.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A classic free-standing bathtub filler with telephone-style hand shower, in chrome, rose gold, gold or matt black.",
+   "specs": {
+    "Model": "Faucet Set B",
+    "Finishes": "Chrome, rose gold, gold, matt black",
+    "Flow": "45 litres a minute",
+    "Connection": "1/2 inch, under floor"
+   },
+   "tags": [
+    "faucet",
+    "free standing",
+    "bath filler",
+    "classic",
+    "accessories"
+   ],
+   "prices": [
+    42500,
+    48500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Free-standing faucet set B\nA classic floor-mounted filler with cross-head handles and a telephone-style hand shower. Made for our extra-wide bathtubs, this filler has a flow of 45 litres a minute, almost twice that of a standard bathtub filler, so the tub fills quickly. It pairs well with any free-standing bathtub.\n- Solid brass spout, stainless steel body and zinc handles\n- Hand shower with a 59 inch (1.5 m) hose\n- Mounts under the floor, with a 1/2 inch connection\n- Includes the under-floor rough-in valve"
+  },
+  {
+   "slug": "overflow-set-m-1",
+   "name": "Bathtub Overflow Set M-1",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-1.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Bathtub overflow set with a flexible connecting pipe.",
+   "specs": {
+    "Model": "M-1",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    2200
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-1\nBathtub overflow set with a flexible connecting pipe.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "overflow-set-m-3",
+   "name": "Bathtub Overflow Set M-3",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-3.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Pop-up coupling overflow set in brass, without a flexible connecting pipe.",
+   "specs": {
+    "Model": "M-3",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    2500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-3\nPop-up coupling overflow set in brass, without a flexible connecting pipe.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "overflow-set-m-4",
+   "name": "Bathtub Overflow Set M-4",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-4.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Chain plug overflow set in brass, without a flexible connecting pipe.",
+   "specs": {
+    "Model": "M-4",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    2500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-4\nChain plug overflow set in brass, without a flexible connecting pipe.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "overflow-set-m-5",
+   "name": "Bathtub Overflow Set M-5",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-5.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Brass overflow set with a flexible connecting pipe, drain pipe and 'P' cup.",
+   "specs": {
+    "Model": "M-5",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    4200
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-5\nBrass overflow set with a flexible connecting pipe, drain pipe and 'P' cup.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "overflow-set-m-6",
+   "name": "Bathtub Overflow Set M-6",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-6.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Pop-up overflow set with a white PVC hose and brass mechanism.",
+   "specs": {
+    "Model": "M-6",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    7500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-6\nPop-up overflow set with a white PVC hose and brass mechanism.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "overflow-set-m-7",
+   "name": "Bathtub Overflow Set M-7",
+   "category": "bathtub-accessories",
+   "shape": "overflow-sets",
+   "series": [],
+   "sizes": [],
+   "images": [
+    "images/bathtub-accessories/overflow-set-m-7.webp"
+   ],
+   "drawing_count": 0,
+   "description": "Pop-up overflow set with a copper hose and brass mechanism.",
+   "specs": {
+    "Model": "M-7",
+    "Material": "Brass"
+   },
+   "tags": [
+    "overflow",
+    "waste",
+    "drain",
+    "pop up",
+    "accessories"
+   ],
+   "prices": [
+    8500
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Overflow set M-7\nPop-up overflow set with a copper hose and brass mechanism.\n- Brass mechanism\n- For acrylic bathtubs\n- Chrome cover"
+  },
+  {
+   "slug": "archies",
+   "name": "Archies Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "950 x 950 x 2100",
+     "ft": "3.2' x 3.2' x 7'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/archies.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A quadrant steam shower cabin with body jets, seat and hand shower.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "950 x 950 x 2100 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    145000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Archies Steam Cabin\nA quadrant steam shower cabin with body jets, seat and hand shower.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "vivanta",
+   "name": "Vivanta Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1000 x 1000 x 2150",
+     "ft": "3.4' x 3.4' x 7'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/vivanta.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square steam shower cabin with a hinged glass door and shower panel.",
+   "specs": {
+    "Shape": "Square",
+    "Size": "1000 x 1000 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    155000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Vivanta Steam Cabin\nA square steam shower cabin with a hinged glass door and shower panel.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "alexa",
+   "name": "Alexa Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1000 x 1000 x 2150",
+     "ft": "3.4' x 3.4' x 7.2'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/alexa.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A quadrant steam shower cabin with a black frame and stainless steel shower panel.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "1000 x 1000 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    150000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Alexa Steam Cabin\nA quadrant steam shower cabin with a black frame and stainless steel shower panel.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "vivon",
+   "name": "Vivon Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1000 x 1000 x 2150",
+     "ft": "3.4' x 3.4' x 7.2'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/vivon.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square steam shower cabin with a black frame and stainless steel shower panel.",
+   "specs": {
+    "Shape": "Square",
+    "Size": "1000 x 1000 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    150000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Vivon Steam Cabin\nA square steam shower cabin with a black frame and stainless steel shower panel.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "glassia",
+   "name": "Glassia Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1200 x 850 x 2180",
+     "ft": "4' x 3' x 7'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/glassia.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rectangular steam shower cabin with blue glass, body jets and twin sliding doors.",
+   "specs": {
+    "Shape": "Rectangular",
+    "Size": "1200 x 850 x 2180 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    185000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Glassia Steam Cabin\nA rectangular steam shower cabin with blue glass, body jets and twin sliding doors.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "allura",
+   "name": "Allura Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1200 x 1200 x 2180",
+     "ft": "4' x 4' x 7'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/allura.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A spacious quadrant steam shower cabin with a wooden seat and body jets.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "1200 x 1200 x 2180 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    195000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Allura Steam Cabin\nA spacious quadrant steam shower cabin with a wooden seat and body jets.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "ovino",
+   "name": "Ovino Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1350 x 1350 x 2250",
+     "ft": "4.6' x 4.6' x 7.5'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/ovino.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A corner steam cabin with a whirlpool tub base and central shower column.",
+   "specs": {
+    "Shape": "Corner, with tub",
+    "Size": "1350 x 1350 x 2250 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    245000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Ovino Steam Cabin\nA corner steam cabin with a whirlpool tub base and central shower column.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "mellisa",
+   "name": "Mellisa Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1700 x 850 x 2200",
+     "ft": "5.5' x 3' x 7.4'",
+     "label": "1700"
+    },
+    {
+     "mm": "1500 x 850 x 2200",
+     "ft": "5' x 3' x 7.4'",
+     "label": "1500"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/mellisa.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A long steam cabin with a bathtub base, body jets and twin sliding doors.",
+   "specs": {
+    "Shape": "Rectangular, with tub",
+    "Size": "1700 x 850 x 2200, 1500 x 850 x 2200 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    235000,
+    215000
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Mellisa Steam Cabin\nA long steam cabin with a bathtub base, body jets and twin sliding doors.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "allegra",
+   "name": "Allegra Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1500 x 1500 x 2250",
+     "ft": "5' x 5' x 7.5'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/allegra.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A large corner steam cabin with a deep whirlpool tub base.",
+   "specs": {
+    "Shape": "Corner, with tub",
+    "Size": "1500 x 1500 x 2250 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    275000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Allegra Steam Cabin\nA large corner steam cabin with a deep whirlpool tub base.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "arcelor",
+   "name": "Arcelor Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1700 x 1200 x 2150",
+     "ft": "5.6' x 4' x 7.3'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/arcelor.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rectangular steam cabin with a whirlpool bathtub base and mirror.",
+   "specs": {
+    "Shape": "Rectangular, with tub",
+    "Size": "1700 x 1200 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    295000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Arcelor Steam Cabin\nA rectangular steam cabin with a whirlpool bathtub base and mirror.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "ameo-i",
+   "name": "Ameo I Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1500 x 1500 x 2150",
+     "ft": "5' x 5' x 7.3'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/ameo-i.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A corner steam cabin with a whirlpool tub, in white.",
+   "specs": {
+    "Shape": "Corner, with tub",
+    "Size": "1500 x 1500 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    325000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Ameo I Steam Cabin\nA corner steam cabin with a whirlpool tub, in white.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "ameo-ii",
+   "name": "Ameo II Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1500 x 1500 x 2150",
+     "ft": "5' x 5' x 7.3'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/ameo-ii.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A corner steam cabin with a whirlpool tub, in black, with a screen and mirror.",
+   "specs": {
+    "Shape": "Corner, with tub",
+    "Size": "1500 x 1500 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    345000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Ameo II Steam Cabin\nA corner steam cabin with a whirlpool tub, in black, with a screen and mirror.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "ameo-iii",
+   "name": "Ameo III Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1500 x 1500 x 2150",
+     "ft": "5' x 5' x 7.3'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/ameo-iii.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A corner steam cabin with a whirlpool tub, in bronze.",
+   "specs": {
+    "Shape": "Corner, with tub",
+    "Size": "1500 x 1500 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    345000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Ameo III Steam Cabin\nA corner steam cabin with a whirlpool tub, in bronze.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "lopa-quadrant",
+   "name": "Lopa Quadrant Shower Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 1950",
+     "ft": "3' x 3' x 6.5'",
+     "label": "Lopa-I"
+    },
+    {
+     "mm": "1000 x 1000 x 1950",
+     "ft": "3.4' x 3.4' x 6.5'",
+     "label": "Lopa-II"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/lopa-quadrant.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A quadrant shower cabin with sliding doors and a shower tray.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "900 x 900 x 1950, 1000 x 1000 x 1950 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    38500,
+    42500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Lopa Quadrant Shower Cabin\nA quadrant shower cabin with sliding doors and a shower tray.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "lopa-square",
+   "name": "Lopa Square Shower Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 1950",
+     "ft": "3' x 3' x 6.5'",
+     "label": "Lopa-III"
+    },
+    {
+     "mm": "1000 x 1000 x 1950",
+     "ft": "3.4' x 3.4' x 6.5'",
+     "label": "Lopa-IV"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/lopa-square.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square shower cabin with sliding doors and a shower tray.",
+   "specs": {
+    "Shape": "Square",
+    "Size": "900 x 900 x 1950, 1000 x 1000 x 1950 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    38500,
+    42500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Lopa Square Shower Cabin\nA square shower cabin with sliding doors and a shower tray.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "lola",
+   "name": "Lola Shower Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 1950",
+     "ft": "3' x 3' x 6.5'",
+     "label": "Lola-I"
+    },
+    {
+     "mm": "1000 x 1000 x 1950",
+     "ft": "3.4' x 3.4' x 6.5'",
+     "label": "Lola-II"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/lola.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square shower cabin with a slim frame and sliding doors.",
+   "specs": {
+    "Shape": "Square",
+    "Size": "900 x 900 x 1950, 1000 x 1000 x 1950 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    36500,
+    40500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Lola Shower Cabin\nA square shower cabin with a slim frame and sliding doors.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "elle",
+   "name": "Elle Shower Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 1950",
+     "ft": "3' x 3' x 6.5'",
+     "label": "Elle-I"
+    },
+    {
+     "mm": "1000 x 1000 x 1950",
+     "ft": "3.4' x 3.4' x 6.5'",
+     "label": "Elle-II"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/elle.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A quadrant shower cabin with a chrome frame and curved sliding doors.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "900 x 900 x 1950, 1000 x 1000 x 1950 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    39500,
+    43500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Elle Shower Cabin\nA quadrant shower cabin with a chrome frame and curved sliding doors.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "amilya",
+   "name": "Amilya Steam Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 2150",
+     "ft": "3' x 3' x 7.2'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/amilya.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A compact quadrant steam shower cabin with body jets.",
+   "specs": {
+    "Shape": "Quadrant",
+    "Size": "900 x 900 x 2150 mm"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    135000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Amilya Steam Cabin\nA compact quadrant steam shower cabin with body jets.\n- Toughened glass with an aluminium frame\n- Acrylic base tray\n- Overhead and hand shower\n- Steam generator and features on request\n- Delivery and installation by our team"
+  },
+  {
+   "slug": "tilo",
+   "name": "Tilo Combi Steam & Sauna Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1820 x 1070 x 2200",
+     "ft": "6' x 3.5' x 7.4'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/tilo.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rectangular cabin with a wooden sauna on one side and a steam shower on the other.",
+   "specs": {
+    "Type": "Combi steam and sauna",
+    "Size": "1820 x 1070 x 2200 mm",
+    "Steam generator": "3 kW"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    565000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Tilo Combi Steam & Sauna Cabin\nA rectangular cabin with a wooden sauna on one side and a steam shower on the other.\n- Steam and sauna in one cabin\n- Feather-touch digital control panel\n- Wooden bench, bucket and ladle, sauna light\n- Sauna heater with light\n- 3 kW steam generator with electronic control\n- Toughened glass, vanity mirror and shelf\n- Body massage jets, overhead rain shower and hand shower\n- Single-lever mixer with diverter and foot massager\n- Exhaust fan, speaker, hands-free phone and FM radio\n- Provision for medicated steam, ozonizer\n- Overheat thermostat and earth leakage protection"
+  },
+  {
+   "slug": "silo",
+   "name": "Silo Combi Steam & Sauna Cabin",
+   "category": "steam-rooms",
+   "shape": "steam-cabin",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "1600 x 1200 x 2200",
+     "ft": "5.4' x 4' x 7.4'"
+    }
+   ],
+   "images": [
+    "images/steam-rooms/silo.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A rectangular cabin with a wooden sauna on one side and a steam shower on the other.",
+   "specs": {
+    "Type": "Combi steam and sauna",
+    "Size": "1600 x 1200 x 2200 mm",
+    "Steam generator": "3 kW"
+   },
+   "tags": [
+    "steam room",
+    "steam cabin",
+    "shower cabin",
+    "steam bath"
+   ],
+   "prices": [
+    565000
+   ],
+   "pick_size": false,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Silo Combi Steam & Sauna Cabin\nA rectangular cabin with a wooden sauna on one side and a steam shower on the other.\n- Steam and sauna in one cabin\n- Feather-touch digital control panel\n- Wooden bench, bucket and ladle, sauna light\n- Sauna heater with light\n- 3 kW steam generator with electronic control\n- Toughened glass, vanity mirror and shelf\n- Body massage jets, overhead rain shower and hand shower\n- Single-lever mixer with diverter and foot massager\n- Exhaust fan, speaker, hands-free phone and FM radio\n- Provision for medicated steam, ozonizer\n- Overheat thermostat and earth leakage protection"
+  },
+  {
+   "slug": "alto-shower-enclosure",
+   "name": "Alto Semi-Circular Shower Enclosure",
+   "category": "shower-enclosures",
+   "shape": "shower-enclosure",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 150",
+     "ft": "3' x 3'",
+     "label": "I"
+    },
+    {
+     "mm": "1000 x 1000 x 150",
+     "ft": "3.4' x 3.4'",
+     "label": "II"
+    }
+   ],
+   "images": [
+    "images/shower-enclosures/alto-shower-enclosure.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A semi-circular corner shower enclosure with an aluminium chrome frame, 6 mm toughened glass and an acrylic shower tray.",
+   "specs": {
+    "Shape": "Corner",
+    "Frame": "Aluminium, chrome finish",
+    "Glass": "6 mm toughened",
+    "Tray": "Acrylic, with SS frame"
+   },
+   "tags": [
+    "shower enclosure",
+    "shower cubicle",
+    "glass partition"
+   ],
+   "prices": [
+    42500,
+    46500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Alto Semi-Circular Shower Enclosure\nA semi-circular corner shower enclosure with an aluminium chrome frame, 6 mm toughened glass and an acrylic shower tray.\n- Strong aluminium frame in chrome\n- 6 mm toughened safety glass\n- Acrylic shower tray with SS frame\n- 900 or 1000 mm"
+  },
+  {
+   "slug": "santro-shower-enclosure",
+   "name": "Santro Square Shower Enclosure",
+   "category": "shower-enclosures",
+   "shape": "shower-enclosure",
+   "series": [],
+   "sizes": [
+    {
+     "mm": "900 x 900 x 150",
+     "ft": "3' x 3'",
+     "label": "I"
+    },
+    {
+     "mm": "1000 x 1000 x 150",
+     "ft": "3.4' x 3.4'",
+     "label": "II"
+    }
+   ],
+   "images": [
+    "images/shower-enclosures/santro-shower-enclosure.webp"
+   ],
+   "drawing_count": 0,
+   "description": "A square shower enclosure with an aluminium chrome frame, 6 mm toughened glass and an acrylic shower tray.",
+   "specs": {
+    "Shape": "Square",
+    "Frame": "Aluminium, chrome finish",
+    "Glass": "6 mm toughened",
+    "Tray": "Acrylic, with SS frame"
+   },
+   "tags": [
+    "shower enclosure",
+    "shower cubicle",
+    "glass partition"
+   ],
+   "prices": [
+    42500,
+    46500
+   ],
+   "pick_size": true,
+   "colors": [],
+   "warranty": "none",
+   "details_text": "# Santro Square Shower Enclosure\nA square shower enclosure with an aluminium chrome frame, 6 mm toughened glass and an acrylic shower tray.\n- Strong aluminium frame in chrome\n- 6 mm toughened safety glass\n- Acrylic shower tray with SS frame\n- 900 or 1000 mm"
+  }
+ ]
+}

@@ -201,6 +201,15 @@ Links can be a page on this site starting with `/` (for example `/products?cat=b
 
 They have placeholder prices, one for each size (a second migration adds them only to products that still have no price). Replace them with the real prices under **Products** before customers can order. The **Sauna** page (`/sauna`) explains traditional and infrared saunas and lists every sauna's sizes from the products.
 
+### Bathtub accessories, steam cabins and shower enclosures
+
+`php artisan migrate` also adds, from `database/data/accessories-and-steam-rooms.json` and the July 2026 price list:
+
+- a **Bathtub Accessories** category (26 products): headrests PU-001 to PU-009, handles APHPU-001 to 003, faucet sets (deck-mounted No-1 to No-4, free-standing Set A in three finishes and Set B with a finish choice) and overflow sets M-1 to M-7
+- 20 **steam cabins** (Archies to Amilya, and the Silo and Tilo combi cabins) and 2 **shower enclosures** (Alto, Santro)
+
+It also gives the shower trays their price-list prices (the rectangular tray becomes 1200 x 900 x 150 mm), unless you already changed them. The empty "Bathtub Accessories" placeholder under Bathtubs is removed. The deck-mounted faucet sets and the steam cabins other than Silo and Tilo have placeholder prices, as the price list gives none: replace them under **Products**.
+
 A product's option set choices (names, price numbers and features) can be changed on the product itself, under **Prices**. If other products use the same set, choose whether the change is for this product only (it gets its own copy of the set) or for all of them.
 
 To show a picture beside text in a product's **Description** tab, click in the text where it should go, choose the picture under the text box and click **Insert picture**. The lines below it show beside the picture, up to the next picture or a line with only `---`.

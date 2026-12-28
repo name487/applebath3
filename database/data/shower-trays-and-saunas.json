@@ -145,9 +145,9 @@
     "square"
    ],
    "prices": [
-    14500,
-    16500,
-    21500
+    19800,
+    21600,
+    28800
    ],
    "pick_size": true,
    "colors": [
@@ -165,7 +165,7 @@
    "series": [],
    "sizes": [
     {
-     "mm": "1200 x 1200"
+     "mm": "1200 x 900 x 150"
     }
    ],
    "images": [
@@ -186,7 +186,7 @@
     "rectangular"
    ],
    "prices": [
-    18500
+    26100
    ],
    "pick_size": false,
    "colors": [
@@ -228,8 +228,8 @@
     "quadrant"
    ],
    "prices": [
-    15500,
-    17500
+    19800,
+    21600
    ],
    "pick_size": true,
    "colors": [

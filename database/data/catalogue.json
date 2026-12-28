@@ -185,16 +185,6 @@
       "match_series": [],
       "products": [],
       "position": 8
-    },
-    {
-      "category": "bathtubs",
-      "slug": "accessories",
-      "name": "Bathtub Accessories",
-      "image": "images/categories/accessories.jpg",
-      "match_shapes": [],
-      "match_series": [],
-      "products": [],
-      "position": 9
     }
   ],
   "products": [

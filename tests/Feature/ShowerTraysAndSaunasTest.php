@@ -51,7 +51,7 @@ class ShowerTraysAndSaunasTest extends TestCase
 
         $this->assertTrue($details['square-shower-tray']['pickSize']);
         $this->assertFalse($details['rectangular-shower-tray']['pickSize'], 'one size needs no choice');
-        $this->assertSame([14500, 16500, 21500], $this->globals()['PRICES']['square-shower-tray']);
+        $this->assertSame([19800, 21600, 28800], $this->globals()['PRICES']['square-shower-tray']);
         $this->assertSame(65000, $this->globals()['PRICES']['portable-sauna']);
         $this->assertStringContainsString('- Anti-slip dots or lines, as you prefer', $details['square-shower-tray']['about']);
         $this->assertSame(['White', 'Ivory'], $this->globals()['COLORS']['products']['square-shower-tray']);
@@ -82,7 +82,7 @@ class ShowerTraysAndSaunasTest extends TestCase
 
         $added = CatalogueAdditions::import(database_path('data/shower-trays-and-saunas.json'));
 
-        $this->assertSame(['subcategories' => 0, 'products' => 1], $added);
+        $this->assertSame(['categories' => 0, 'option_sets' => 0, 'subcategories' => 0, 'products' => 1], $added);
         $this->assertSame('Portable Sauna Deluxe', Product::where('slug', 'portable-sauna')->value('name'));
         $this->assertSame([45000], Product::where('slug', 'portable-sauna')->value('prices'));
         $this->assertSame(9, Subcategory::whereHas('category', fn ($query) => $query->whereIn('slug', ['shower-trays', 'sauna-rooms']))->count());

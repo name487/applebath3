@@ -68,6 +68,7 @@ class CatalogueSeeder extends Seeder
         });
 
         CatalogueAdditions::import(database_path('data/shower-trays-and-saunas.json'));
+        CatalogueAdditions::import(database_path('data/accessories-and-steam-rooms.json'));
 
         Catalogue::flush();
     }

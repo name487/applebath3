@@ -133,11 +133,11 @@
                             <span class="tile-count" data-cat="bathtubs" data-sub="walk-in">Coming soon</span>
                         </div>
                     </a>
-                    <a class="tile" href="{{ route('products') }}?cat=bathtubs&amp;sub=accessories">
-                        <img src="{{ asset('images/categories/accessories.jpg') }}" alt="" loading="lazy">
+                    <a class="tile" href="{{ route('products') }}?cat=bathtub-accessories">
+                        <img src="{{ asset('images/bathtub-accessories/headrest-pu-001.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Bathtub Accessories</h3>
-                            <span class="tile-count" data-cat="bathtubs" data-sub="accessories">Coming soon</span>
+                            <span class="tile-count" data-cat="bathtub-accessories">Coming soon</span>
                         </div>
                     </a>
                     <a class="tile" href="{{ route('products') }}?cat=shower-trays">
@@ -148,7 +148,7 @@
                         </div>
                     </a>
                     <a class="tile" href="{{ route('products') }}?cat=shower-enclosures">
-                        <img src="{{ asset('images/categories/shower-enclosure.jpg') }}" alt="" loading="lazy">
+                        <img src="{{ asset('images/shower-enclosures/alto-shower-enclosure.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Shower Enclosures / Cabins</h3>
                             <span class="tile-count" data-cat="shower-enclosures">Coming soon</span>
@@ -162,7 +162,7 @@
                         </div>
                     </a>
                     <a class="tile" href="{{ route('products') }}?cat=steam-rooms">
-                        <img src="{{ asset('images/categories/steam-room.jpg') }}" alt="" loading="lazy">
+                        <img src="{{ asset('images/steam-rooms/allegra.webp') }}" alt="" loading="lazy">
                         <div>
                             <h3>Steam Rooms / Cabins</h3>
                             <span class="tile-count" data-cat="steam-rooms">Coming soon</span>
