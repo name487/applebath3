@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['guard.forms' => GuardForms::class]);
         /* blocked addresses and bots are turned away before they count against the rate limits */
         $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: GuardForms::class);
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*', 'clear-cache', 'route-cache', 'config-cache', 'view-clear')
             ? route('admin.login')
             : route('login'));
         $middleware->redirectUsersTo(fn (Request $request) => $request->is('admin', 'admin/*')

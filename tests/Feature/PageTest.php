@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\Catalogue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -100,5 +101,23 @@ class PageTest extends TestCase
 
         $this->get('/admin/orders/999999')->assertNotFound()->assertSee('Back to the admin panel');
         $this->get('/admin/no-such-page')->assertNotFound()->assertSee('Back to the admin panel');
+    }
+
+    public function test_the_cache_addresses_are_for_signed_in_staff_only(): void
+    {
+        foreach (['/clear-cache', '/route-cache', '/config-cache', '/view-clear'] as $path) {
+            $this->get($path)->assertRedirect(route('admin.login'));
+        }
+
+        Artisan::shouldReceive('call')->once()->with('cache:clear');
+        Artisan::shouldReceive('call')->once()->with('route:cache');
+        Artisan::shouldReceive('call')->once()->with('config:cache');
+        Artisan::shouldReceive('call')->once()->with('view:clear');
+
+        $this->actingAs(User::factory()->create());
+        $this->get('/clear-cache')->assertOk()->assertSee('Application cache has been cleared');
+        $this->get('/route-cache')->assertOk()->assertSee('Routes have been cached');
+        $this->get('/config-cache')->assertOk()->assertSee('Config has been cached');
+        $this->get('/view-clear')->assertOk()->assertSee('View cache has been cleared');
     }
 }

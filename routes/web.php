@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ShippingWebhookController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
@@ -153,6 +154,46 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
 
 require __DIR__.'/account.php';
 require __DIR__.'/admin.php';
+
+/*
+|--------------------------------------------------------------------------
+| Caches (for hosting without a command line)
+|--------------------------------------------------------------------------
+|
+| Only for staff signed in to the admin panel; visitors are sent to the admin
+| sign-in. Run route-cache and config-cache again after every update.
+|
+*/
+
+Route::middleware('auth:web')->group(function () {
+    // Clear application cache:
+    Route::get('/clear-cache', function () {
+        Artisan::call('cache:clear');
+
+        return 'Application cache has been cleared';
+    })->name('cache.clear');
+
+    // Cache routes (makes the site faster; run again after changing routes):
+    Route::get('/route-cache', function () {
+        Artisan::call('route:cache');
+
+        return 'Routes have been cached';
+    })->name('cache.routes');
+
+    // Cache config (makes the site faster; run again after changing .env):
+    Route::get('/config-cache', function () {
+        Artisan::call('config:cache');
+
+        return 'Config has been cached';
+    })->name('cache.config');
+
+    // Clear view cache:
+    Route::get('/view-clear', function () {
+        Artisan::call('view:clear');
+
+        return 'View cache has been cleared';
+    })->name('cache.views');
+});
 
 /* Any other address: the 404 page, with the session (sign-in, cart) like every other page. */
 Route::fallback(fn () => response()->view('errors.404', [], 404));
