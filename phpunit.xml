@@ -32,5 +32,13 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- tests never see real payment or delivery credentials from .env -->
+        <env name="RAZORPAY_KEY" value="" force="true"/>
+        <env name="RAZORPAY_SECRET" value="" force="true"/>
+        <env name="RAZORPAY_WEBHOOK_SECRET" value="" force="true"/>
+        <env name="SHIPROCKET_EMAIL" value="" force="true"/>
+        <env name="SHIPROCKET_PASSWORD" value="" force="true"/>
+        <env name="SHIPROCKET_CHANNEL_ID" value="" force="true"/>
+        <env name="SHIPROCKET_PICKUP_PINCODE" value="" force="true"/>
     </php>
 </phpunit>

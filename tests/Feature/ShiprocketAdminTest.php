@@ -91,6 +91,8 @@ class ShiprocketAdminTest extends TestCase
 
     public function test_cash_on_delivery_can_be_turned_off_only_with_online_payment(): void
     {
+        // without Razorpay, whatever the .env on this computer says
+        config(['services.razorpay.key' => null, 'services.razorpay.secret' => null]);
         $this->put(route('admin.shipping.settings.update'), ['pickup_location' => 'work', 'cod_enabled' => '0'])->assertSessionHasErrors('cod_enabled');
 
         config(['services.razorpay.key' => 'rzp_test_x', 'services.razorpay.secret' => 'secret']);
