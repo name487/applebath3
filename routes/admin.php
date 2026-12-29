@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductPageController;
+use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\ServiceRequestController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ShipmentController;
@@ -36,7 +37,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest:web')->group(function () {
         Route::get('login', [LoginController::class, 'create'])->name('login');
-        Route::post('login', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+        Route::post('login', [LoginController::class, 'store'])->middleware(['guard.forms', 'throttle:admin-login'])->name('login.store');
     });
 
     Route::middleware('auth:web')->group(function () {
@@ -108,6 +109,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('{post}', [PostController::class, 'update'])->name('update');
             Route::delete('{post}', [PostController::class, 'destroy'])->name('destroy');
         });
+
+        Route::get('security', [SecurityController::class, 'index'])->name('security.index');
+        Route::post('security/clean', [SecurityController::class, 'clean'])->name('security.clean');
+        Route::post('security/{suspiciousIp}/block', [SecurityController::class, 'block'])->name('security.block');
+        Route::post('security/{suspiciousIp}/unblock', [SecurityController::class, 'unblock'])->name('security.unblock');
+        Route::delete('security/{suspiciousIp}', [SecurityController::class, 'destroy'])->name('security.destroy');
 
         Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');

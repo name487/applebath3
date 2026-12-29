@@ -26,15 +26,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:customer')->group(function () {
     Route::get('register', [RegisterController::class, 'create'])->name('register');
-    Route::post('register', [RegisterController::class, 'store'])->middleware('throttle:5,1')->name('register.store');
+    Route::post('register', [RegisterController::class, 'store'])->middleware(['guard.forms', 'throttle:register'])->name('register.store');
 
     Route::get('login', [LoginController::class, 'create'])->name('login');
-    Route::post('login', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+    Route::post('login', [LoginController::class, 'store'])->middleware(['guard.forms', 'throttle:login'])->name('login.store');
 
     Route::get('forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
-    Route::post('forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
+    Route::post('forgot-password', [PasswordResetController::class, 'email'])->middleware(['guard.forms', 'throttle:password-reset'])->name('password.email');
     Route::get('reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
-    Route::post('reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:5,1')->name('password.store');
+    Route::post('reset-password', [PasswordResetController::class, 'update'])->middleware(['guard.forms', 'throttle:password-reset'])->name('password.store');
 });
 
 Route::middleware('auth:customer')->group(function () {
@@ -52,19 +52,19 @@ Route::middleware('auth:customer')->group(function () {
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{reference}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('orders/{reference}/requests', [ServiceRequestController::class, 'store'])
-            ->middleware('throttle:10,1')->name('orders.requests.store');
+            ->middleware(['guard.forms', 'throttle:service-requests'])->name('orders.requests.store');
         Route::delete('orders/{reference}/requests/{serviceRequest}', [ServiceRequestController::class, 'destroy'])
             ->name('orders.requests.destroy');
 
         Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
 
-        Route::put('wishlist', [WishlistController::class, 'update'])->middleware('throttle:60,1')->name('wishlist.update');
+        Route::put('wishlist', [WishlistController::class, 'update'])->middleware('throttle:account')->name('wishlist.update');
 
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
-        Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::put('profile', [ProfileController::class, 'update'])->middleware('throttle:account')->name('profile.update');
         Route::delete('profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
         Route::get('password', [PasswordController::class, 'edit'])->name('password.edit');
-        Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+        Route::put('password', [PasswordController::class, 'update'])->middleware(['throttle:account'])->name('password.update');
     });
 });

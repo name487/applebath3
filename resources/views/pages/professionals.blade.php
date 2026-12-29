@@ -58,6 +58,7 @@
                 </div>
                 <div>
                     <form id="enquiry" class="box">
+@formguard
                         <h2>Project enquiry</h2>
                         <div class="pro-fields">
                             <div class="field"><label>Name *<input name="Name" autocomplete="name" required></label>
@@ -87,6 +88,7 @@
                         <p class="form-note" role="status"></p>
                     </form>
                     <form id="trade" class="box">
+@formguard
                         <h2>Open a trade account</h2>
                         <div class="pro-fields">
                             <div class="field"><label>Name *<input name="Name" autocomplete="name" required></label>

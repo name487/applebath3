@@ -298,3 +298,10 @@ dl.facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: 
 .ship-sub { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .ship-sub summary { cursor: pointer; font-weight: 600; }
 .filters input[type=checkbox] { flex: none; min-width: 0; width: auto; }
+
+/* the honeypot field: people never see it, bots fill it in */
+.hp-field { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+/* Security page */
+.ip-events { margin: 6px 0 0; padding-left: 16px; color: var(--muted); }
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.row-actions form { margin: 0; }

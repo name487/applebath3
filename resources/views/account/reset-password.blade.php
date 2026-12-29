@@ -7,6 +7,7 @@
 @section('content')
     <form class="acc-panel" method="POST" action="{{ route('password.store') }}">
         @csrf
+        @formguard
         <input type="hidden" name="token" value="{{ $token }}">
         <h2>Choose a new password</h2>
         <div class="field"><label for="email">Email address</label>

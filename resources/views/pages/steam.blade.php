@@ -33,6 +33,7 @@
                     <p><a class="btn" href="{{ route('products') }}?cat=steam-generators">View steam generators</a></p>
                 </div>
                 <form id="form" class="box">
+@formguard
                     <h2>Steam enquiry</h2>
                     <div class="field"><label>Your Name *<input name="Name" required></label></div>
                     <div class="field"><label>Phone Number *<input name="Phone" type="tel" required></label></div>

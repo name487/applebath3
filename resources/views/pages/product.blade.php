@@ -56,6 +56,7 @@
                     <p class="note" id="deliveryNote"></p>
                     <p class="desc" id="desc"></p>
 
+                    <template id="formguard">@formguard</template>
                     <form id="options">
                         <fieldset class="opt colors" id="colorBox">
                             <legend>Select Color</legend>

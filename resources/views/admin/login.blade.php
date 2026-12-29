@@ -25,6 +25,7 @@
         <div class="login-form">
             <form method="POST" action="{{ route('admin.login.store') }}" class="login">
                 @csrf
+        @formguard
                 <h1>Staff sign in</h1>
                 <p class="lead">Welcome back. Sign in to the admin panel.</p>
                 <div class="field">

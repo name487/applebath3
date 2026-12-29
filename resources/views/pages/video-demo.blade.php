@@ -32,6 +32,7 @@
                     <img src="{{ asset('images/banners/spa.webp') }}" alt="Bathtub with water" style="border-radius:10px">
                 </div>
                 <form id="form" class="box">
+@formguard
                     <div class="field"><label>Your Name *<input name="Name" required></label></div>
                     <div class="field"><label>Phone Number *<input name="Phone" type="tel" required></label></div>
                     <div class="field"><label>Bathtub<select name="Bathtub" id="tub">

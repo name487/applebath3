@@ -177,6 +177,7 @@
         @if ($allowed)
             <form class="request-form" method="POST" action="{{ route('account.orders.requests.store', $order->reference) }}" enctype="multipart/form-data">
                 @csrf
+        @formguard
                 <p class="note">
                     @if ($order->returnDeadline() && $order->returnDeadline()->isFuture())
                         Returns and replacements can be asked for until {{ $order->returnDeadline()->timezone(config('shop.timezone'))->format('j M Y') }}.

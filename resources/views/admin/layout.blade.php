@@ -41,6 +41,7 @@
             ['Setup', [
                 ['admin.settings.edit', 'Settings', 'settings', 'admin.settings.*', null],
                 ['admin.users.index', 'Staff', 'staff', 'admin.users.*', null],
+                ['admin.security.index', 'Security', 'shield', 'admin.security.*', $blockedIps],
             ]],
         ];
         $isOn = function ($pattern): bool {

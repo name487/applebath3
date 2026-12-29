@@ -6,19 +6,27 @@ use App\Enums\EnquiryStatus;
 use App\Enums\OrderStatus;
 use App\Enums\PostType;
 use App\Enums\ServiceRequestStatus;
+use App\Http\Middleware\GuardForms;
 use App\Models\Banner;
 use App\Models\Certificate;
 use App\Models\Enquiry;
 use App\Models\Order;
 use App\Models\Post;
 use App\Models\ServiceRequest;
+use App\Models\SuspiciousIp;
 use App\Support\Catalogue;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +43,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->rateLimits();
+        Blade::directive('formguard', fn (): string => '<?php echo \\App\\Http\\Middleware\\GuardForms::fields(); ?>');
+
         View::composer(['partials.header', 'partials.footer', 'account.*'], function ($view): void {
             $catalogue = Catalogue::payload();
 
@@ -70,6 +81,7 @@ class AppServiceProvider extends ServiceProvider
                 'newOrders' => Order::where('status', OrderStatus::New)->count(),
                 'newEnquiries' => Enquiry::where('status', EnquiryStatus::New)->count(),
                 'openRequests' => ServiceRequest::where('status', ServiceRequestStatus::Pending)->count(),
+                'blockedIps' => SuspiciousIp::where(fn ($query) => $query->where('blocked_forever', true)->orWhere('blocked_until', '>', now()))->count(),
             ]);
         });
 
@@ -108,5 +120,50 @@ class AppServiceProvider extends ServiceProvider
                     'note' => 'The link works for '.config('auth.passwords.customers.expire').' minutes. If you did not ask for this, you can ignore this email: your password stays the same.',
                 ]);
         });
+    }
+
+    /**
+     * How many forms one address may send. A visitor who goes over is saved under
+     * Security in the admin panel, and blocked after a few times.
+     */
+    private function rateLimits(): void
+    {
+        $refuse = fn (Request $request, array $headers): Response => tap(
+            GuardForms::refuse($request, 429, 'Too many attempts. Please wait a minute and try again.'),
+            function (Response $response) use ($request, $headers): void {
+                SuspiciousIp::record($request, 'rate_limit');
+                $response->headers->add($headers);
+            },
+        );
+        $ip = fn (Request $request): string => (string) $request->ip();
+        $emailAndIp = fn (Request $request): string => Str::lower((string) $request->input('email')).'|'.$request->ip();
+
+        RateLimiter::for('enquiries', fn (Request $request): array => [
+            Limit::perMinute(5)->by('enquiries:'.$ip($request))->response($refuse),
+            Limit::perDay(40)->by('enquiries-day:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('orders', fn (Request $request): array => [
+            Limit::perMinute(10)->by('orders:'.$ip($request))->response($refuse),
+            Limit::perDay(60)->by('orders-day:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('payments', fn (Request $request): Limit => Limit::perMinute(20)->by('payments:'.$ip($request))->response($refuse));
+        RateLimiter::for('login', fn (Request $request): array => [
+            Limit::perMinute(5)->by('login:'.$emailAndIp($request))->response($refuse),
+            Limit::perMinute(20)->by('login-ip:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('register', fn (Request $request): array => [
+            Limit::perMinute(5)->by('register:'.$ip($request))->response($refuse),
+            Limit::perHour(20)->by('register-hour:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('password-reset', fn (Request $request): array => [
+            Limit::perMinute(5)->by('reset:'.$emailAndIp($request))->response($refuse),
+            Limit::perHour(20)->by('reset-hour:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('admin-login', fn (Request $request): array => [
+            Limit::perMinute(5)->by('admin-login:'.$emailAndIp($request))->response($refuse),
+            Limit::perMinute(15)->by('admin-login-ip:'.$ip($request))->response($refuse),
+        ]);
+        RateLimiter::for('service-requests', fn (Request $request): Limit => Limit::perMinute(10)->by('requests:'.$ip($request))->response($refuse));
+        RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(60)->by('account:'.($request->user('customer')?->id ?? $ip($request)))->response($refuse));
     }
 }

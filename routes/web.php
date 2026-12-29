@@ -74,13 +74,15 @@ Route::get('/catalogue-script', [CatalogueController::class, 'script'])->name('c
 | Form submissions
 |--------------------------------------------------------------------------
 |
-| Checkout and the contact forms post here. Each visitor may send 10 a minute.
+| Checkout and the contact forms post here. Each address may send 10 orders and
+| 5 messages a minute; the hidden honeypot field and the form timer catch bots
+| (see App\Http\Middleware\GuardForms).
 |
 */
 
-Route::middleware('throttle:10,1')->group(function () {
-    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
-    Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+Route::middleware('guard.forms')->group(function () {
+    Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:orders')->name('orders.store');
+    Route::post('/enquiries', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('enquiries.store');
 });
 
 /*
@@ -93,7 +95,7 @@ Route::middleware('throttle:10,1')->group(function () {
 |
 */
 
-Route::middleware('throttle:20,1')->prefix('orders/{reference}/payment')->name('payments.')->group(function () {
+Route::middleware(['guard.forms', 'throttle:payments'])->prefix('orders/{reference}/payment')->name('payments.')->group(function () {
     Route::post('start', [PaymentController::class, 'start'])->name('start');
     Route::post('verify', [PaymentController::class, 'verify'])->name('verify');
     Route::post('cod', [PaymentController::class, 'cashOnDelivery'])->name('cod');

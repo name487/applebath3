@@ -7,6 +7,7 @@
 @section('content')
     <form class="acc-panel" method="POST" action="{{ route('login.store') }}">
         @csrf
+        @formguard
         <h2>Welcome back</h2>
         <p class="note">Sign in to see your orders and check out faster.</p>
         <div class="field"><label for="email">Email address</label>

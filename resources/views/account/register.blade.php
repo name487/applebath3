@@ -7,6 +7,7 @@
 @section('content')
     <form class="acc-panel" method="POST" action="{{ route('register.store') }}">
         @csrf
+        @formguard
         <h2>Create your account</h2>
         <p class="note">Follow your orders, keep your delivery details for checkout and see your enquiries in one place.</p>
         <div class="field"><label for="name">Full name <b>*</b></label>

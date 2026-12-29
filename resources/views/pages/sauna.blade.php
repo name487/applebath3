@@ -114,6 +114,7 @@
                         condition, are pregnant or take medication, ask your doctor before using a sauna.</p>
                 </div>
                 <form id="form" class="box">
+@formguard
                     <h2>Sauna enquiry</h2>
                     <div class="field"><label>Your Name *<input name="Name" required></label></div>
                     <div class="field"><label>Phone Number *<input name="Phone" type="tel" required></label></div>

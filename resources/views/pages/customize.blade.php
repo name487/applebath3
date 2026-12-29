@@ -27,6 +27,7 @@
             <div class="wrap two">
                 <div>
                     <form id="form" class="box">
+@formguard
                         <div class="row2">
                             <div class="field"><label for="n">Your Name *</label><input id="n" name="Name" required>
                             </div>

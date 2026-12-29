@@ -7,6 +7,7 @@
 @section('content')
     <form class="acc-panel" method="POST" action="{{ route('password.email') }}">
         @csrf
+        @formguard
         <h2>Reset your password</h2>
         <p class="note">Enter the email address of your account and we will send you a link to choose a new password.</p>
         <div class="field"><label for="email">Email address</label>

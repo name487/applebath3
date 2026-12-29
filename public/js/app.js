@@ -184,11 +184,17 @@
   }
   /* Save the enquiry on the server, which emails it to us. If the server cannot be reached,
      fall back to WhatsApp or the visitor's email app. */
+  /* the honeypot and form timer travel next to the message, not inside it */
+  var GUARD = ['website_url', 'form_time'];
   function bindForm(form, subject, extra) {
+    /* forms built by script take the hidden fields from <template id="formguard"> */
+    var guard = document.getElementById('formguard');
+    if (guard && !form.querySelector('[name="form_time"]')) form.appendChild(guard.content.cloneNode(true));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var fields = {}, lines = [], note = form.querySelector('.form-note'), button = form.querySelector('[type="submit"]');
+      var fields = {}, lines = [], note = form.querySelector('.form-note'), button = form.querySelector('[type="submit"]'), hidden = {};
       new FormData(form).forEach(function (v, k) {
+        if (GUARD.indexOf(k) >= 0) { hidden[k] = String(v); return; }
         v = String(v).trim();
         if (!v) return;
         fields[k] = fields[k] ? fields[k] + ', ' + v : v;
@@ -198,7 +204,7 @@
       if (more) fields['Enquiry'] = more;
       if (button) button.disabled = true;
       if (note) note.textContent = 'Sending...';
-      post('enquiries', { subject: subject, page: location.pathname + location.search, fields: fields }, function (status, body) {
+      post('enquiries', { subject: subject, page: location.pathname + location.search, fields: fields, website_url: hidden.website_url || '', form_time: hidden.form_time || '' }, function (status, body) {
         if (button) button.disabled = false;
         if (status === 201) {
           form.reset();

@@ -32,6 +32,7 @@
                     <p class="account-hint"><a href="{{ route('login') }}">Sign in</a> or <a href="{{ route('register') }}">create an account</a> to fill in your details and follow your orders. You can also order as a guest.</p>
                 @endguest
                 <form id="form" class="checkout">
+@formguard
                     <div>
                         <h2>Billing &amp; Delivery Details</h2>
                         <div class="row2">
@@ -327,9 +328,10 @@
         };
         form.onsubmit = function(e) {
             e.preventDefault();
-            var details = {};
+            var details = {}, guard = {};
             new FormData(form).forEach(function(v, k) {
-                if (String(v).trim()) details[k] = String(v).trim();
+                if (k === 'website_url' || k === 'form_time') guard[k] = String(v);
+                else if (String(v).trim()) details[k] = String(v).trim();
             });
             /* a time of day means nothing without a day */
             if (!details.day) delete details.slot;
@@ -370,7 +372,9 @@
                 details: details,
                 items: order.items,
                 bill: order.bill,
-                payment_method: method
+                payment_method: method,
+                website_url: guard.website_url || '',
+                form_time: guard.form_time || ''
             }, function(status, body) {
                 button.disabled = false;
                 button.textContent = 'Place Order';

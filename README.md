@@ -187,6 +187,18 @@ Under **Delivery and tax codes** on each product: **SKU**, **HSN code** and **GS
 
 Shiprocket's error messages (an invalid PIN code, a missing pickup address, low wallet balance) are shown on the order page. `php artisan shiprocket:check` still signs in and lists the pickup addresses from the command line.
 
+## Form protection
+
+Every website form is protected: checkout, the enquiry forms, sign in, sign up, password reset, return requests and the admin sign-in.
+
+- **Rate limits** per address. A minute allows 5 enquiries (40 a day), 10 orders (60 a day), 5 sign-in tries per email, 5 sign-ups and 5 password resets. The admin sign-in also allows 5 tries per email.
+- **Honeypot**: a hidden "website" field that people never see. A form with it filled in is refused.
+- **Form timer**: a form sent within 2 seconds of the page opening is refused, and so is one whose timer was changed.
+
+Each catch is saved under **Security** in the admin panel: the address, the reason, the page, the browser and the last 20 events. An address caught 5 times in a day cannot send forms for 24 hours. It can still browse the website. Staff can **Block** an address for good, **Unblock** it or **Remove** it. **Remove old entries** clears addresses not seen for 30 days.
+
+If the website runs behind a proxy or CDN (such as Cloudflare or a load balancer), set Laravel's trusted proxies so the real visitor address is used. Otherwise every visitor can share the proxy's address.
+
 ## Returns, refunds and cancellations
 
 Signed-in customers can ask for help from their order page (**Need help with this order?**):
