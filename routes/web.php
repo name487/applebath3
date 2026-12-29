@@ -153,3 +153,6 @@ Route::get('/{page}.php', function (Request $request, string $page) use ($oldAdd
 
 require __DIR__.'/account.php';
 require __DIR__.'/admin.php';
+
+/* Any other address: the 404 page, with the session (sign-in, cart) like every other page. */
+Route::fallback(fn () => response()->view('errors.404', [], 404));

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use App\Support\Catalogue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -78,5 +79,26 @@ class PageTest extends TestCase
         ], false);
         $response->assertDontSee('value="Tue, 29 Dec 2026"', false);
         $response->assertDontSee('value="Sun, 3 Jan 2027"', false);
+    }
+
+    public function test_an_unknown_address_shows_the_404_page(): void
+    {
+        $this->get('/no-such-page')->assertNotFound()
+            ->assertSee('Page not found')
+            ->assertSee("We couldn't find that page", false)
+            ->assertSee('name="q"', false)
+            ->assertSee('Bathtubs')
+            ->assertSee('id="site-header"', false);
+
+        $this->get('/products/rio/extra')->assertNotFound()->assertSee('Page not found');
+        $this->get('/contact.php')->assertRedirect(route('contact'));
+    }
+
+    public function test_a_missing_record_shows_the_404_page_too(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/admin/orders/999999')->assertNotFound()->assertSee('Back to the admin panel');
+        $this->get('/admin/no-such-page')->assertNotFound()->assertSee('Back to the admin panel');
     }
 }

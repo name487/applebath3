@@ -1766,3 +1766,12 @@ body {
 
 /* the honeypot field: people never see it, bots fill it in */
 .hp-field { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* page not found (404) */
+.not-found { max-width: 720px; text-align: center; }
+.not-found-code { font-family: 'Marcellus', serif; font-size: clamp(5rem, 16vw, 9rem); line-height: 1; margin: 0 0 6px; color: var(--gold-deep, #b07a18); opacity: .85; }
+.not-found h2 { margin: 0 0 10px; }
+.not-found-search { display: flex; gap: 10px; margin: 22px auto; max-width: 560px; }
+.not-found-search input { flex: 1; min-width: 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 40px; font: inherit; }
+.not-found-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
+@media (max-width: 560px) { .not-found-search { flex-direction: column; } }
