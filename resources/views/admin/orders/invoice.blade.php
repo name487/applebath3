@@ -25,8 +25,12 @@
         .num { text-align: right !important; }
         .center { text-align: center !important; }
         .items { margin-top: 10px; }
+        .items td { vertical-align: middle; }
         .small { font-size: 9.5px; color: #666; }
-        .thumb { float: left; width: 44px; height: 44px; margin: 0 8px 0 0; border: 1px solid #e3e3e3; }
+        .thumb { display: block; width: 44px; height: 44px; border: 1px solid #e3e3e3; }
+        .grid td .item { width: 100%; border-collapse: collapse; }
+        .grid td .item td { border: 0; padding: 0; vertical-align: middle; }
+        .grid td .item .item-photo { width: 52px; padding-right: 8px; }
         .totals { width: 52%; margin: 10px 0 0 auto; }
         .totals td { padding: 3px 0; }
         .totals .grand td { font-size: 13px; font-weight: bold; border-top: 1px solid #cfcfcf; padding-top: 7px; }
@@ -117,9 +121,16 @@
             <tr>
                 <td class="center">{{ $index + 1 }}</td>
                 <td>
-                    @if ($line['image'])<img class="thumb" src="{{ $line['image'] }}" alt="">@endif
-                    {{ $line['name'] }}@if ($line['options'] !== '')<br><span class="small">{{ $line['options'] }}</span>@endif
-                    @if ($line['hsn'] !== '')<br><span class="small">HSN {{ $line['hsn'] }}</span>@endif
+                    {{-- photo and text in their own cells, so the row is always as tall as the photo --}}
+                    <table class="item">
+                        <tr>
+                            @if ($line['image'])<td class="item-photo"><img class="thumb" src="{{ $line['image'] }}" alt=""></td>@endif
+                            <td class="item-text">
+                                {{ $line['name'] }}@if ($line['options'] !== '')<br><span class="small">{{ $line['options'] }}</span>@endif
+                                @if ($line['hsn'] !== '')<br><span class="small">HSN {{ $line['hsn'] }}</span>@endif
+                            </td>
+                        </tr>
+                    </table>
                 </td>
                 <td class="center">{{ $line['qty'] }}</td>
                 <td class="num">{{ $rupees($line['price']) }}</td>
